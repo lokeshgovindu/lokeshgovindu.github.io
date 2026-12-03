@@ -1,5 +1,24 @@
 [
   {
+    "tag_name": "2026.4.1",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-03T03:58:41Z",
+    "html_url": "https://sourceforge.net/projects/pastejump/files/",
+    "assets": [
+      {
+        "name": "PasteJump-2026.4.1.361-win-x64-net10.zip",
+        "browser_download_url": "https://github.com/lokeshgovindu/PasteJump-releases/releases/download/2026.4.1/PasteJump-2026.4.1.361-win-x64-net10.zip",
+        "digest": "sha256:3b57434d389f33d5a849baff9494eed3b0f7c66e6ebc31088daaee1517737698"
+      },
+      {
+        "name": "PasteJump-2026.4.1.361-win-x64-unpacked.zip",
+        "browser_download_url": "https://github.com/lokeshgovindu/PasteJump-releases/releases/download/2026.4.1/PasteJump-2026.4.1.361-win-x64-unpacked.zip",
+        "digest": "sha256:8f36ffaa45cccfcf6a15bcb56c338aedb70a345bcfedeedd8da2f7f81ac17f90"
+      }
+    ]
+  },
+{
     "tag_name": "2026.4",
     "draft": false,
     "prerelease": false,
