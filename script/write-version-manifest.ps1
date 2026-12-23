@@ -31,8 +31,8 @@
     Which application. Defaults to all of them.
 
 .PARAMETER StableOnly
-    Write only releases fit to offer everyone, dropping prereleases. Needed for PerchBar, whose check
-    has no prerelease flag of its own and takes the first entry as the answer.
+    Write only releases fit to offer everyone, dropping prereleases. Needed for PerchBar and MonitorDial,
+    whose checks have no prerelease flag of their own and take the first entry as the answer.
 
 .PARAMETER Check
     Do not write. Compare what would be written against what is on disk and fail if they differ - so
@@ -49,8 +49,8 @@
 
 [CmdletBinding()]
 param(
-    [ValidateSet('PasteJump', 'KeyPressOSD', 'PerchBar')]
-    [string[]] $App = @('PasteJump', 'KeyPressOSD', 'PerchBar'),
+    [ValidateSet('PasteJump', 'KeyPressOSD', 'PerchBar', 'MonitorDial')]
+    [string[]] $App = @('PasteJump', 'KeyPressOSD', 'PerchBar', 'MonitorDial'),
 
     [switch] $StableOnly,
 
@@ -81,6 +81,11 @@ $Applications = @{
         DownloadPage = 'https://sourceforge.net/projects/perchbar/files/'
         # Its check has no notion of a prerelease and takes the first entry, so it must not be offered
         # one.
+        StableOnly   = $true
+    }
+    MonitorDial = @{
+        DownloadPage = 'https://sourceforge.net/projects/monitordial/files/'
+        # Like PerchBar's, its check takes the first entry and has no notion of a prerelease.
         StableOnly   = $true
     }
 }

@@ -1,0 +1,21 @@
+[
+  {
+    "tag_name": "2026.1.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-23T10:32:06Z",
+    "html_url": "https://sourceforge.net/projects/monitordial/files/",
+    "assets": [
+      {
+        "name": "MonitorDial_2026.1.0.57_x64.zip",
+        "browser_download_url": "",
+        "digest": "sha256:ce4bf8d289cf3b3d443632a0d47bf96bfb7396a24dcfbb26e446eb6303b10271"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "browser_download_url": "",
+        "digest": "sha256:0945ba9614085dd81a0c040b6bd75dae94796d1038e2b201d75d9d9e3b360dbe"
+      }
+    ]
+  }
+]
