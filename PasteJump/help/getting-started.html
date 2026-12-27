@@ -57,7 +57,7 @@ travels with it:</p>
 plus the manual, the licence and a readme. Nothing to install.</td>
 <td>Nothing</td></tr>
 <tr><td class="name">&hellip;<code>-win-x64-net10.zip</code></td>
-<td>PasteJump's own files only, 15 of them, about 3 MB. The shape where a .NET security update reaches
+<td>PasteJump's own files only, 15 of them, about 4 MB. The shape where a .NET security update reaches
 PasteJump from Windows rather than from a new release.</td>
 <td>The .NET&nbsp;10 Desktop Runtime</td></tr>
 </table>
@@ -75,8 +75,8 @@ bundle is already compressed. If you still have one, unzip the archive above ove
 
 <h2>First run</h2>
 
-<p><b>Unzip it wherever you like and run <code>PasteJump.exe</code>.</b> Nothing is written outside the
-folder you unzipped into, unless you move the data location yourself.</p>
+<p><b>Unzip it wherever you like and run <code>PasteJump.exe</code>.</b> Everything it keeps goes into the
+folder you unzipped into, unless it cannot write there or you choose another place yourself.</p>
 
 <div class="note">
 <p><b>Windows will warn you the first time.</b> The builds are not signed with a paid certificate, so
@@ -104,20 +104,19 @@ See <a href="tray-icon.html">The tray icon</a>.</p>
 <li>Copy two or three different things, in the ordinary way &mdash; <code>Ctrl</code>+<code>C</code> in any
 program.</li>
 <li>Click into somewhere you can type.</li>
-<li><b>Hold <code>Ctrl</code> and tap <code>V</code> twice.</b> An overlay appears showing the clip one back
-from the newest.</li>
-<li><b>Keep <code>Ctrl</code> held and tap <code>V</code> again</b> to walk further back.</li>
-<li><b>Release <code>Ctrl</code>.</b> That clip is pasted.</li>
+<li><b>Hold <code>Ctrl</code> and tap <code>V</code>.</b> An overlay appears, showing the newest clip.</li>
+<li><b>Keep <code>Ctrl</code> held and tap <code>V</code> again.</b> Each tap goes one clip further back.</li>
+<li><b>Release <code>Ctrl</code>.</b> The clip being shown is pasted.</li>
 </ol>
 
 <div class="shot">
 <img src="images/overlay.png?v=78dca9e0" alt="The paste overlay showing a text clip and its position in the stack">
-<p>What you see at step 3: the clip about to be pasted, where it sits in the stack, and the keys available
-while <code>Ctrl</code> is still held.</p>
+<p>What you see while <code>Ctrl</code> is held: the clip about to be pasted, where it sits in the stack, and the keys you can
+use.</p>
 </div>
 
-<p>One tap of <code>V</code> with <code>Ctrl</code> held is an ordinary paste, exactly as before, so the
-chord you already use has not changed meaning. The overlay only appears from the second tap onwards.</p>
+<p>A quick <code>Ctrl</code>+<code>V</code> is an ordinary paste, exactly as before, so the chord you already use
+has not changed meaning. The overlay is there only for as long as you hold <code>Ctrl</code>.</p>
 
 <p><code>Esc</code> cancels while the overlay is up and pastes nothing.
 <a href="gesture.html">The gesture</a> is the one page worth reading in full &mdash; everything else in this

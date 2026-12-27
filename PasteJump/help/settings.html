@@ -98,7 +98,8 @@ one.</td></tr>
 <tr><td class="name">Clips Kept in the Stack</td><td>How many clips <code>Ctrl</code>+<code>V</code> can
 reach. Pinned clips are exempt. The limit can be switched off, but leaving it on is wise: images arrive
 uncompressed, so a handful of screenshots costs more than thousands of text clips. With
-<a href="channels.html">channels</a>, each has this many of its own.</td></tr>
+<a href="channels.html">channels</a>, each has this many of its own. A lower limit that would remove clips says how many,
+and asks, before it is applied.</td></tr>
 </table>
 
 <h2>History</h2>
@@ -141,7 +142,7 @@ Clipjump</a>.</td></tr>
 <h2>Paste Mode</h2>
 
 <div class="shot">
-<img src="images/settings-paste-mode.png?v=e73f7b9d" alt="The Paste Mode tab of the Settings dialog">
+<img src="images/settings-paste-mode.png?v=8e305985" alt="The Paste Mode tab of the Settings dialog">
 <p>How the gesture behaves. The two controls at the top are greyed out &mdash; they are disabled in this release.</p>
 </div>
 
@@ -237,11 +238,12 @@ from the list's, because large tiles usually want fewer.</td></tr>
 take the letter that opens paste mode &mdash; both are refused when you press OK, with the clash named, rather
 than being resolved for you. Swapping two letters over is fine: the check runs once at the end, not as you type.</p>
 
-<p>One action arrives <b>(off)</b>: <i>Mark the clip to be pasted joined with the others</i>. It is the one action
-whose key earned a place in the overlay's hint and then went unused, so it now costs nothing until you want it
-&mdash; give it any free letter here and it behaves exactly as
+<p>Two actions arrive <b>(off)</b>. <i>Mark the clip to be pasted joined with the others</i> costs nothing until you
+want it &mdash; give it any free letter here and it behaves exactly as
 <a href="gesture.html">pasting several clips as one</a> describes. Nothing else about joining depends on it: the
-history window joins by selection, with no key at all.</p>
+history window joins by selection, with no key at all. <i>Type the clip out as keystrokes</i> is for places that refuse a
+paste, and is off because some programs lose characters of what is typed; see <a href="gesture.html">the
+gesture</a>.</p>
 
 <p>The first row, <b>Step to an older clip</b>, is greyed out. That key both opens the gesture and steps through
 it, so it has its own setting under <b>Paste Mode</b> &mdash; and that one is not adjustable in this release. It
@@ -260,8 +262,7 @@ than an omission: no set of keys you choose can leave you unable to step through
 <div class="note">
 <p><b>An action switched off does nothing; it does not hand its key back.</b> While the overlay is up the
 gesture owns the keyboard, so an unbound letter is still held back from the application underneath &mdash; the
-same rule that stops <code>Ctrl</code>+<code>S</code> saving while you browse clips. What changes is that the
-letter becomes typeable in <a href="gesture.html">search</a>, like any other unbound letter.</p>
+same rule that stops <code>Ctrl</code>+<code>S</code> saving while you browse clips.</p>
 </div>
 
 <p>Moving an action off a letter frees that letter for the paste-mode trigger, and the foot of the tab says how
@@ -276,8 +277,10 @@ answers "what else fires this action" and this list answers "what is fixed".</p>
 
 <table>
 <tr><th>Key</th><th>Action</th></tr>
-<tr><td class="key">&darr; &rarr;</td><td>Step to an older clip</td></tr>
-<tr><td class="key">&uarr; &larr;</td><td>Step back to a newer clip</td></tr>
+<tr><td class="key">&darr; &rarr;</td><td>Step to an older clip; in the thumbnails view <code>&darr;</code> goes down a
+row</td></tr>
+<tr><td class="key">&uarr; &larr;</td><td>Step back to a newer clip; in the thumbnails view <code>&uarr;</code> goes up a
+row</td></tr>
 <tr><td class="key">Home</td><td>Jump to the newest clip</td></tr>
 <tr><td class="key">End</td><td>Jump to the oldest clip</td></tr>
 <tr><td class="key">Tab</td><td>Show the next channel, once there is more than one</td></tr>
@@ -307,7 +310,7 @@ keyboard.</p>
 
 <div class="shot">
 <img src="images/running-app-picker.png?v=7857dca9" alt="The picker listing programs that currently have a window">
-<p><b>Add from running programs&hellip;</b> lists everything with a window open, so you can pick a program without
+<p><b>Add from Running&hellip;</b> lists everything with a window open, so you can pick a program without
 knowing where it is installed. Only the file name is added, so the exclusion applies whenever that program
 runs &mdash; not just to the copy running now.</p>
 </div>
@@ -319,16 +322,16 @@ running windows, or by typing the executable name.</p>
 <h2>Appearance</h2>
 
 <div class="shot">
-<img src="images/settings-appearance.png?v=d43ad9f7" alt="The Appearance tab of the Settings dialog">
-<p>Theme, list density, and everything about the overlay drawn during the gesture.</p>
+<img src="images/settings-appearance.png?v=44f3beb1" alt="The Appearance tab of the Settings dialog">
+<p>The theme, and everything about the overlay drawn during the gesture.</p>
 </div>
 
 <table>
 <tr><th>Setting</th><th>What it does</th></tr>
 <tr><td class="name">Theme</td><td>Light, Dark, Same as Windows &mdash; the default &mdash; or any of eighteen
 others, or one you write yourself. <b>It applies as you move through the list</b>, so you can judge it; Cancel puts
-the old one back. See <a href="themes.html">Themes</a>. Note the tray icon does not follow this &mdash; it follows
-the Windows <i>taskbar</i> colour, which is a separate Windows setting.</td></tr>
+the old one back. See <a href="themes.html">Themes</a>. The tray icon does not follow this: its colour says
+whether PasteJump is watching, paused or disabled.</td></tr>
 <tr><td class="name">Edit&hellip; / Duplicate&hellip; / Reload / Folder</td><td>For working on themes: open this one's file,
 start a new one from the colours on screen, re-read the folder after saving an edit, or open the folder itself.
 Again, <a href="themes.html">Themes</a> has the detail.</td></tr>
@@ -343,16 +346,17 @@ difference it has always had: the detail line stays a point smaller than the cli
 at. Well above 24 it stops being a strip beside your work and starts covering what you are pasting into, which is
 why that is the ceiling.</td></tr>
 <tr><td class="name">What the Overlay Shows</td><td>Switches for everything the overlay says beyond the clip itself,
-all on to begin with: the position in the stack, the paste format, tags, the application it was copied from, the
+all on to begin with: the position in the stack, what kind of clip it is, the paste format, tags, the application it was copied from, the
 <code>PINNED</code> marker, when the clip was copied, and the key reminder along the bottom. The row under the preview is chosen <b>per kind of
 clip</b> in a small grid &mdash; details and size, against Text, Image and File &mdash; because the three do not
 report the same thing: text gives lines and characters, an image its resolution, a copied file its line count. So
 &quot;resolution for pictures, nothing for text&quot; is expressible. A clip that is neither text nor an image follows
 the File column. With both boxes off for a kind, that row disappears for clips of that kind rather than leaving an
-empty strip &mdash; unless <b>When It Was Copied</b> is on, which sits at the right of that same row for every kind
-and keeps it. <b>What cannot be switched off</b> is anything that changes what
-releasing <code>Ctrl</code> will do &mdash; the <code>POP</code> chip, the <b>JOIN</b> count, the kind filter and the
-Cancel or Delete banner &mdash; because hiding one of those would arm a deletion you could not see. See
+empty strip &mdash; unless <b>What Kind of Clip It Is</b> or <b>When It Was Copied</b> is on, which are in that same row
+for every kind and keep it. <b>What cannot be switched off</b> is anything that changes what
+releasing <code>Ctrl</code> will do, or which clips you are looking at &mdash; the <code>POP</code> and
+<code>LOCKED</code> chips, the <b>JOIN</b> count, the kind filter, the channel and the Cancel or Delete banner &mdash;
+because hiding one of those could arm a deletion you could not see. See
 <a href="gesture.html">the gesture</a>.</td></tr>
 <tr><td class="name">Characters of Text Shown</td><td>How much of a text clip the overlay shows before
 eliding it. About what is worth reading in the second the gesture lasts, so it is far smaller than the
@@ -364,9 +368,9 @@ application tells Windows where it is. Most modern ones do not &mdash; see
 <b>At the text caret, or the pointer</b> is what PasteJump did before, and puts it wherever the mouse was last
 left; <b>At the mouse pointer</b> uses the pointer even when there is a caret; <b>Centred on the window</b>
 ignores the caret entirely; <b>In the bottom-right corner</b> puts it where Windows puts its own notifications,
-on the monitor you are working on; and <b>At a fixed position</b> pins it to the coordinates below. Whatever you
-choose, the overlay steps aside from anything Windows draws above it, such as the Start menu &mdash; there is
-no position on top of one that could be seen.</td></tr>
+on the monitor you are working on; and <b>At a fixed position</b> pins it to the coordinates below. The two
+that centre it on the window step aside to a corner for the Start menu, and for other windows that stay on top, which it
+could be hidden behind; the others put it where they say.</td></tr>
 <tr><td class="name">Fixed Position (x, y)</td><td>Only used when the setting above is
 <b>At a fixed position</b>. Physical pixels from the top-left of the primary monitor. Both halves are
 required: one without the other would track the caret in one axis and not the other, so a half-filled
@@ -394,15 +398,15 @@ notification is off, or when the copy happened on a monitor you were not looking
 <h2>System</h2>
 
 <div class="shot">
-<img src="images/settings-system.png?v=7b45b5ed" alt="The System tab of the Settings dialog">
+<img src="images/settings-system.png?v=33732199" alt="The System tab of the Settings dialog">
 <p>Start-up, the paste timing, the external editors, and where the data lives.</p>
 </div>
 
 <table>
 <tr><th>Setting</th><th>What it does</th></tr>
-<tr><td class="name">Start PasteJump When I Sign In</td><td>Adds a shortcut to your Startup folder. No
-scheduled task and no elevation, so it cannot see keystrokes in windows running as
-administrator.</td></tr>
+<tr><td class="name">Start PasteJump When I Sign In</td><td>Adds a shortcut to your Startup folder. With
+<b>Always Run as Administrator</b> ticked on the <a href="tray-icon.html">tray menu</a>, a scheduled task does it
+instead.</td></tr>
 <tr><td class="name">Say So When PasteJump Starts</td><td>A brief notice in the corner naming the version and the key
 that opens the gesture: at every start, only after an update, or never. PasteJump has no window at start-up, so this is
 the only sign that it is running. It never takes the keyboard. <b>Show Me</b> shows it now.</td></tr>
@@ -412,9 +416,8 @@ open their menu on a left click, so which one feels right depends on what you ar
 always opens the menu</b> whatever this says &mdash; that is the one convention every tray program shares, and it
 is the way back from any choice made here.</td></tr>
 <tr><td class="name">Update Channel</td><td>Which releases <b>Check for Updates</b> will offer: Stable,
-Stable (delayed 1 week), or Developer. Stable is the default and never offers a pre-release; choose Developer
-to be told about pre-releases as they appear. If no stable release exists yet, the check says so rather than
-claiming nothing has been published. The delayed channel holds a
+Stable (delayed 1 week), or Developer (includes pre-releases). Stable is the default and never offers a pre-release; choose Developer
+to be told about pre-releases as they appear. The delayed channel holds a
 release back for a week so somebody else meets a bad one first. The check only
 tells you: nothing is downloaded or installed until you press <b>Update</b>. See <a href="tray-icon.html">The tray
 icon</a>.</td></tr>
@@ -442,7 +445,8 @@ years of images. That last one reveals a box and a Browse button; the folder is 
 before the change is accepted, so a path that cannot be used is refused rather than leaving PasteJump unable
 to open its database after the restart.</td></tr>
 <tr><td class="name">Store Settings In</td><td>Where <code>PasteJump.json</code> lives. Rarely worth
-moving: keeping it beside the program is what lets a portable copy carry its own configuration.</td></tr>
+moving: keeping it beside the program is what lets a portable copy carry its own configuration. Clicking the path under
+either of these two opens the folder.</td></tr>
 </table>
 
 <div class="note">
@@ -454,7 +458,7 @@ settings file, because one of them decides where that file is &mdash; they are i
 </div>
 
 <div class="shot">
-<img src="images/settings-custom-folder.png?v=c61e0962" alt="The System tab with both halves set to a folder of your own">
+<img src="images/settings-custom-folder.png?v=31bef411" alt="The System tab with both halves set to a folder of your own">
 <p>Choosing <b>A folder I choose&hellip;</b> reveals the path and a Browse button. Each half is independent, so the
 clips can live on another drive while the settings stay beside the program.</p>
 </div>
@@ -469,7 +473,7 @@ safe either.</p>
 <h2>Advanced</h2>
 
 <div class="shot">
-<img src="images/settings-advanced.png?v=3c7fa158" alt="The Advanced tab of the Settings dialog">
+<img src="images/settings-advanced.png?v=82dcb4f7" alt="The Advanced tab of the Settings dialog">
 <p>Every setting with the value a fresh install would have. Changed rows are banded and carry a Reset button.</p>
 </div>
 
@@ -483,16 +487,18 @@ tells you where to. The filter box matches on name, value <i>or</i> tab &mdash; 
 <code>appearance</code> lists everything that tab owns.</p>
 
 <p>A setting whose <b>Where</b> says <b>Advanced</b> has no control on any tab and is edited in
-<code>PasteJump.json</code>. Two of them are there because they are matters of taste or repairs for one stubborn
-application rather than settings that change what the program does:</p>
+<code>PasteJump.json</code>. Four of them only remember the size of the history window. The others are matters of taste, or
+repairs for one stubborn application:</p>
 
 <table>
 <tr><th>Name</th><th>What it does</th></tr>
 <tr><td class="name">overlayDeletedFlashMs</td><td>How many milliseconds the overlay shows <b>DELETED</b> after the
 <code>Delete</code> key. <code>0</code> never shows it.</td></tr>
-<tr><td class="name">typeOutCharDelayMs</td><td>Milliseconds of pause between batches of twenty characters when a
-clip is typed out. <code>0</code>, the default, types them back to back, which is what nearly
+<tr><td class="name">typeOutCharDelayMs</td><td>Milliseconds of pause after each character when a
+clip is typed out. <code>0</code>, the default, adds none, which is what nearly
 everything accepts; raise it only for a window that drops input arriving faster than a person could type.</td></tr>
+<tr><td class="name">clipboardSettleMs, clipboardRepublishMs</td><td>For programs that put one copy on the clipboard in
+several steps. See <a href="troubleshooting.html">Troubleshooting</a>.</td></tr>
 </table>
 
 <p><b>Settings that hold several values are broken out.</b> Three of them do: the paste-mode key bindings, the
@@ -505,7 +511,7 @@ for the same reason.</p>
 
 <p>Values are read-only here, deliberately: one place to edit each setting is what stops two editors disagreeing
 about what is valid. Change them on the tab named in <b>Where</b>, or in <code>PasteJump.json</code> while
-PasteJump is closed. Two things can be done from this page:</p>
+PasteJump is closed. Four things can be done from this page:</p>
 
 <ul>
 <li><b>Export&hellip;</b> writes every setting to a JSON file you choose, for moving a configuration to another machine

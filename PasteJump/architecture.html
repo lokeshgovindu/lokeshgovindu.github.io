@@ -353,8 +353,8 @@ footer {
   <div class="facts">
     <span><b>.NET 10</b> &middot; WPF, win-x64</span>
     <span><b>4</b> projects</span>
-    <span><b>1,071</b> tests</span>
-    <span><b>2026.1.0.<i>n</i></b> &middot; n = commit count</span>
+    <span><b>1,900+</b> tests</span>
+    <span><b>2026.5.1.<i>n</i></b> &middot; n = commit count</span>
   </div>
 </header>
 
@@ -402,8 +402,8 @@ footer {
       <p><code>PasteJump.Core</code> references neither WPF nor Win32 and never needs a message loop. Win32
       access is expressed as interfaces in <code>Core/Abstractions</code> and implemented in
       <code>Interop</code>. Anything that lands somewhere untestable gets moved, not covered by a UI test
-      &mdash; which is why the capture service and the whole state machine are plain classes with 997 tests
-      around them.</p>
+      &mdash; which is why the capture service and the whole state machine are plain classes with most of
+      the tests around them.</p>
     </div>
   </div>
 </section>
@@ -596,7 +596,7 @@ classDiagram
     &lt;&lt;interface&gt;&gt;
     +Snapshot() Clip[]
     +Delete(long)
-    +DeleteAllUnpinned()
+    +DeleteAllUnpinned(ClipChannel, double newest)
     +SetPinned(long, bool)
     +MoveToFront(long)
     +Channels ClipChannel[]
@@ -665,7 +665,7 @@ classDiagram
       <tbody>
         <tr><td><code>IClipboardAccess</code></td><td><code>Win32ClipboardAccess</code></td><td>Reads every format in one pass, with a <em>bounded</em> retry (~620&nbsp;ms). The original spun on <code>OpenClipboard</code> forever, turning another app's misbehaviour into a hang.</td></tr>
         <tr><td><code>IPasteSender</code></td><td><code>InputSender</code></td><td><code>SendInput</code> with a real scan code and our own <code>dwExtraInfo</code> signature &mdash; that signature is how the hook ignores <em>our</em> injection without ignoring RDP, VMs or macro keyboards.</td></tr>
-        <tr><td><code>IForegroundWindowInfo</code></td><td><code>ForegroundWindowInfo</code></td><td>Names the window being pasted into, so the settle delay can be per application and the ignore list can be checked <em>before</em> reading a password manager's clipboard.</td></tr>
+        <tr><td><code>IForegroundWindowInfo</code></td><td><code>ForegroundWindowInfo</code></td><td>Names the window being pasted into, so the settle delay can be per application, and the program in front, so the ignore list can be checked <em>before</em> reading a password manager's clipboard.</td></tr>
         <tr><td><code>IClipCatalog</code></td><td><code>ClipStoreCatalog</code></td><td>Keeps &ldquo;delete all unpinned&rdquo; as one rule in the store rather than restated by whoever draws the dialog.</td></tr>
         <tr><td><code>IPasteModeHost</code></td><td><code>PasteJumpPasteHost</code></td><td>Every side effect of the state machine, all of it queued onto the Dispatcher &mdash; the reason the controller can run inside a keyboard hook at all.</td></tr>
       </tbody>
@@ -706,7 +706,7 @@ sequenceDiagram
   WIN-&gt;&gt;MON: WM_CLIPBOARDUPDATE, the second step
   MON-&gt;&gt;CAP: OnClipboardChanged()
   Note over CAP: Coalesced, and the window RESTARTS.&lt;br/&gt;Bounded at 4 extensions so an app&lt;br/&gt;rewriting on a timer cannot defer for ever.
-  CAP-&gt;&gt;CAP: sequence number moved? excluded process?
+  CAP-&gt;&gt;CAP: sequence number moved? made in, or owned by, an excluded process?
   CAP-&gt;&gt;CB: TryRead()
   CB--&gt;&gt;CAP: ClipboardSnapshot: payloads, text, kind, hasOwner
   CAP-&gt;&gt;SW: IsOwnWrite(snapshot.SelfWriteKey)
@@ -736,7 +736,7 @@ sequenceDiagram
       <tbody>
         <tr><td>Settle window, restarting</td><td class="num">120 ms &times; 4</td><td>One copy stored as two clips, or announced as a repeat of itself.</td></tr>
         <tr><td>Sequence number unchanged</td><td class="num">&mdash;</td><td>Paying to open the clipboard for a duplicate notification.</td></tr>
-        <tr><td>Excluded process, checked <em>first</em></td><td class="num">&mdash;</td><td>Pulling a password manager's clipboard into memory before deciding to discard it.</td></tr>
+        <tr><td>Excluded process, checked <em>first</em> and once more after the read</td><td class="num">&mdash;</td><td>Pulling a password manager's clipboard into memory before deciding to discard it. Both the program in front and the clipboard's owner count, since the one in front is looked at a moment late.</td></tr>
         <tr><td>Marked private by the source, before anything is logged</td><td class="num"><code>PrivateSkipCount</code></td><td>A password from KeePass or Bitwarden stored in the clear, or its length and hash prefix written to <code>capture.log</code>.</td></tr>
         <tr><td>Bookkeeping-only payloads</td><td class="num">2 retries, 350 ms</td><td>An 8-byte <code>DataObject</code> stored as a <code>[binary]</code> clip &mdash; and, worse, promoting an unrelated old blob to the front of the stack.</td></tr>
         <tr><td><code>IsOwnWrite(SelfWriteKey)</code></td><td class="num">5 s TTL</td><td>A paste being captured straight back as a new clip. Content-addressed, so there is no timing race.</td></tr>
@@ -758,7 +758,7 @@ sequenceDiagram
     the overlay, the clipboard write, the keystroke &mdash; comes after the answer, through
     <code>Dispatcher.BeginInvoke</code>. Note also the last two messages: our own
     paste comes back round as a clipboard change, and the capture path has to recognise it. That return
-    edge is where the bug reported this morning lived.</p>
+    edge is where the bug in the case study lived.</p>
   </div>
 
   <figure>
@@ -794,7 +794,7 @@ sequenceDiagram
     H-&gt;&gt;OV: BeginInvoke: place and show
     OV-&gt;&gt;W: caret, else foreground centre, else corner if topmost
   end
-  REC--&gt;&gt;HK: swallowed, so Edge never sees the V
+  REC--&gt;&gt;HK: swallowed, so the app never sees the V
 
   U-&gt;&gt;HK: V again, and again
   HK-&gt;&gt;CTL: Advance, then Render, then ShowOverlay
@@ -806,7 +806,7 @@ sequenceDiagram
   CTL-&gt;&gt;H: PasteClip(clip, formatter)
   H-&gt;&gt;H: BuildPayloads, apply formatter
   H-&gt;&gt;H: NoteWrite(snapshot.SelfWriteKey)
-  Note over H: The fix. Key the round trip, not the bytes:&lt;br/&gt;Windows refills CF_TEXT, CF_OEMTEXT and&lt;br/&gt;CF_LOCALE from the PASTING thread's locale.
+  Note over H: Key the round trip, not the bytes:&lt;br/&gt;Windows refills CF_TEXT, CF_OEMTEXT and&lt;br/&gt;CF_LOCALE from the PASTING thread's locale.
   H-&gt;&gt;W: TryWrite(payloads), up to 4 attempts
   W--&gt;&gt;H: written
   H-&gt;&gt;H: wait the settle delay for this app, default 25 ms
@@ -882,6 +882,8 @@ stateDiagram-v2
   Browsing --&gt; Browsing : ? lists every key in the overlay
   Browsing --&gt; Idle : Ctrl up commits, unless locked
   Browsing --&gt; Browsing : Enter pastes and keeps the session open
+  Browsing --&gt; Idle : Enter when locked, with X on something else, carries that out
+  Browsing --&gt; Browsing : Tab next channel, N moves the clip there, W changes the view
   Browsing --&gt; Idle : Esc aborts, clipboard restored
   Browsing --&gt; Idle : H, O, T, E, F1 end the session, then open a window
   Browsing --&gt; Idle : Y types the clip out, clipboard untouched
@@ -957,6 +959,7 @@ erDiagram
     TEXT captured_utc
     TEXT preview "indexed by history_fts"
     TEXT blob_hash "full text beyond the preview cap"
+    TEXT source_exe "the clipboard's owner"
     TEXT imported_from
   }
 </pre>
@@ -968,7 +971,7 @@ erDiagram
 
   <div class="col">
     <h3>Three hashes that answer three different questions</h3>
-    <p>They were two until this morning, and the missing third is what the case study below is about.</p>
+    <p>They were two until 2026-08-21, and the missing third is what the case study below is about.</p>
   </div>
   <div class="tablewrap">
     <table>
@@ -983,7 +986,7 @@ erDiagram
         <tr>
           <td><code>DedupKey</code></td>
           <td>Did the user copy this again?</td>
-          <td>Trimmed text alone for text clips; the content hash otherwise.</td>
+          <td>The text alone, without spaces at its end, for text clips; for others the content hash without the OLE markers.</td>
           <td>Word and Excel stamp their rich formats with generator ids, so a bytes-exact key never fires and the stack fills with apparent duplicates.</td>
         </tr>
         <tr>
@@ -1096,7 +1099,7 @@ erDiagram
       empty payload set would identify every such clip as the same one, and a paste would suppress the
       capture of an unrelated copy.</li>
       <li><b>Prove it can fail.</b> Ten tests, including the reported case with the measured bytes. Against
-      a build that keys on the content hash, three of them fail; the suite is 1,071 green with the fix in.
+      a build that keys on the content hash, three of them fail.
       <span class="where">tests/PasteJump.Core.Tests/SynthesisedTextFormatsTests.cs</span></li>
     </ol>
 
@@ -1112,8 +1115,8 @@ erDiagram
 
 <footer>
   <p>PasteJump &middot; keyboard-driven multiple clipboards for Windows &middot; a ground-up reimplementation
-  of Clipjump, from observed behaviour. Detail lives in <code>CLAUDE.md</code> (the landmine sections),
-  <code>PLAN.md</code> (design and the state-machine spec) and <code>TASKS.md</code> (what is open).</p>
+  of Clipjump, from observed behaviour. What each key and setting does is in the
+  <a href="help/overview.html">manual</a>.</p>
 </footer>
 
 </div>

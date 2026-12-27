@@ -71,8 +71,8 @@ so claiming that chord would swallow a keystroke you were using to type a charac
 
 <ul>
 <li><b>The window is running as administrator.</b> A non-elevated keyboard hook cannot see keystrokes in
-elevated windows, so the gesture cannot start there. This is a Windows security boundary, not a
-setting.</li>
+elevated windows, so the gesture cannot start there. <b>Always Run as Administrator</b> on the tray menu gets past
+that.</li>
 <li><b>Another program's hook is ahead of ours.</b> As above.</li>
 <li><b>Security policy is intercepting that application's keyboard.</b> See the next section.</li>
 </ul>
@@ -181,7 +181,10 @@ again.</td></tr>
 was upgraded in place.</td></tr>
 <tr><td class="name">SUPPRESSED as a repeat</td><td>You copied the same thing twice; this is what shows the
 &quot;Same as the last copy&quot; notice.</td></tr>
-<tr><td class="name">skipped: &hellip;</td><td>An excluded application, our own write, or a failed read.</td></tr>
+<tr><td class="name">read &hellip; nothing read</td><td>Another program had the clipboard open, or was too slow to hand
+over what is on it. It is tried again.</td></tr>
+<tr><td class="name">skipped: &hellip;</td><td>An excluded application, a copy marked as private, or our own
+write.</td></tr>
 <tr><td class="name">UNEXPECTED &hellip;</td><td>Something went wrong that PasteJump has no answer for, such as a full
 disk. It carries on, and this line is the one to send when reporting it.</td></tr>
 <tr><td class="name">settings: NOT SAVED</td><td>The settings file could not be written. What you changed applies until
@@ -191,12 +194,16 @@ PasteJump closes.</td></tr>
 <div class="note"><b>What it does not contain</b> Nothing you copied. It records kinds, byte and format counts, the
 source program, and for text a length and a short hash &mdash; never the text itself.</div>
 
+<p><code>logs\gesture.log</code> beside it is the same for the keyboard and the mouse: what the gesture did with
+<code>V</code>, <code>Ctrl</code>, <code>Shift</code>, <code>Alt</code> and the Windows key, and in which program. Any other
+key is written down only as <i>other</i>, so nothing you typed can be read from it. Both files start again when they are
+full, at 512 KB and 2 MB.</p>
+
 <h2>A clip says <code>[binary: something]</code></h2>
 
-<p>That is a clip which is not text, an image or files, and the name is the clipboard format it holds. A common one
-is <code>System.Drawing.Bitmap</code>, which means the program put a .NET object on the clipboard instead of a
-picture &mdash; PasteJump stored faithfully what it was given, and the format name is there so the reason is visible
-on the row rather than only in the database.</p>
+<p>That is a clip which is not text, a picture or files, and the name is the clipboard format it holds: something one
+program copies for itself or its own kind, such as shapes in a drawing. PasteJump cannot show it, but it is kept as it was
+given, and pasting it hands it back to a program that understands it.</p>
 
 <h2>A copy was not recorded</h2>
 
@@ -228,13 +235,8 @@ shown at start-up says so rather than simply reporting that PasteJump is running
 <img src="images/startup-notice-paused.png?v=7dc99253" alt="The start-up notice reporting that capture is paused">
 </div>
 
-<p>And if the whole program was switched off, it says that instead, naming what it means for the chord:</p>
-
-<div class="shot shot-inline">
-<img src="images/startup-notice-disabled.png?v=faca9441" alt="The start-up notice reporting that PasteJump is disabled">
-</div>
-
-<p>Both are undone from the tray menu, where the row that switches the state back on is shown in bold:</p>
+<p>Disabling does not: PasteJump always starts switched on. Both are undone from the tray menu, where the row that
+switches the state back on is shown in bold:</p>
 
 <div class="shot">
 <img src="images/tray-menu.png?v=3c94dde4" alt="The tray menu, showing Pause Capture and Disable PasteJump">
@@ -263,7 +265,8 @@ keys</b> is built into the program and always available.</p>
 <ol>
 <li>Exit PasteJump from the tray menu.</li>
 <li>In the <code>data</code> folder, set aside <code>pastejump.db</code> &mdash; rename it rather than delete it,
-in case you want it back &mdash; and delete <code>pastejump.db-wal</code> and <code>pastejump.db-shm</code> if they
+in case you want it back, and leave it in that folder, since its pictures are kept for as long as it is there, or for a
+week if it is too damaged to be read &mdash; and delete <code>pastejump.db-wal</code> and <code>pastejump.db-shm</code> if they
 are there.</li>
 <li>Copy the backup you want from <code>data\backups</code> into <code>data</code> and rename it
 <code>pastejump.db</code>.</li>
@@ -274,10 +277,45 @@ are there.</li>
 lost either: they live in <code>data\blobs</code>, which a restore leaves alone, so a restored clip's picture is
 still there.</p>
 
+<h2 id="messages">What a message means</h2>
+
+<table>
+<tr><th>Message</th><th>What to do</th></tr>
+<tr><td class="name">The clips cannot be reached</td><td>The folder they are kept in is on a drive that is not connected,
+or cannot be written to. Connect it and choose OK. PasteJump does not start without it, since an empty stack from
+somewhere else would look as though everything was lost.</td></tr>
+<tr><td class="name">There are no clips where you keep them</td><td>The folder you chose for them is empty. It has been
+moved or renamed, or another drive has its letter now. Put it back and choose OK. Cancel starts with no clips, in that
+folder; the ones you had are still wherever the folder went.</td></tr>
+<tr><td class="name">PasteJump cannot tell where your clips are</td><td><code>data-location.json</code>, beside
+<code>PasteJump.exe</code>, is damaged or in use by another program. If you edited it by hand, a folder is written with two
+backslashes: <code>D:\\Clips</code>. Put it right and choose OK.</td></tr>
+<tr><td class="name">The settings cannot be reached</td><td>The same for the settings, when they are kept apart from the
+clips. Cancel starts PasteJump with the default ones. Yours are not touched, and are back once PasteJump is started with
+that drive connected.</td></tr>
+<tr><td class="name">Some settings could not be read</td><td>What could be read is used, and the rest is at its default, so
+look through Settings. No clips are deleted because of it. The message says what becomes of the file: a damaged one is kept
+under another name when the settings are next saved, and one that could not even be opened is left as it is.</td></tr>
+<tr><td class="name">The settings could not be saved</td><td>They apply until PasteJump closes. Usually the disk is full,
+or the file is read-only. After <b>The settings cannot be reached</b> it means that your own are not written over: start
+PasteJump again.</td></tr>
+<tr><td class="name">PasteJump reconnected its keyboard</td><td>Nothing. On a very busy PC Windows can stop sending
+PasteJump the keys; it noticed, and <code>Ctrl</code>+<code>V</code> works again. Said once each time it runs.</td></tr>
+<tr><td class="name">PasteJump ran into a problem</td><td>Something failed that it has no better answer for. It carries on.
+If it keeps happening, the capture log above has the line to send.</td></tr>
+</table>
+
+<h2>PasteJump is gone after an update was cut off</h2>
+
+<p>The last step of an update takes under a second. If the power fails in it, <code>PasteJump.exe</code> may be missing, or
+not start. Your clips and settings are not touched by an update. In PasteJump's folder is one called <code>.update</code>:
+copy everything that is in its <code>incoming</code> folder into PasteJump's own, replacing what is there. That completes the
+update. Or download PasteJump again and unzip it there.</p>
+
 <h2>Where the data is</h2>
 
 <p><code>data\pastejump.db</code> and <code>data\blobs</code>, beside the executable by default, or under
-<code>%LOCALAPPDATA%\PasteJump</code> if you moved them. The settings are <code>PasteJump.json</code> in
+<code>%LOCALAPPDATA%\PasteJump</code> if you moved them there or PasteJump cannot write to its own folder. The settings are <code>PasteJump.json</code> in
 whichever location <b>Store Settings In</b> names; the two pointers themselves live in
 <code>data-location.json</code> beside the executable. The Advanced tab shows all of these
 resolved.</p>

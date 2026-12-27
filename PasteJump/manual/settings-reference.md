@@ -14,7 +14,7 @@
 
 > **Note**
 >
-> **PasteJump reads the file at start-up and writes it on OK or Apply.** So edit it while PasteJump is not running, or your change will be overwritten the next time the dialog saves. A value it cannot read takes its default, and PasteJump says so when it starts; the others are not affected. The file as you left it is kept as `PasteJump.json.unreadable` the next time the settings are saved. A key it does not recognise is ignored, and is gone after the next save.
+> **PasteJump reads the file at start-up and writes it on OK or Apply.** So edit it while PasteJump is not running, or your change will be overwritten the next time the dialog saves. A value it cannot read takes its default, and PasteJump says so when it starts; the others are not affected. The file as you left it is kept as `PasteJump.json.unreadable` the next time the settings are saved, with a number if there is one already. A key it does not recognise is ignored, and is gone after the next save.
 
 > **Note**
 >
@@ -56,16 +56,17 @@
 | **`OpenSearchImmediately`** | bool | *type default* | Open directly into search. |
 | **`ResetFormatterOnEntry`** | bool | *type default* | Revert to the default formatter on each entry. |
 | **`DefaultFormatterId`** | string | *computed* | Formatter id applied to every paste unless the user cycles it with `Z`. |
+| **`PasteModeTriggerKey`** | string | *computed* | Letter that, held with Ctrl, opens paste mode. |
 | **`PasteKeystroke`** | PasteKeystroke | `CtrlV` | Chord sent to make the target application paste. |
 | **`WarnAboutClipboardManagerConflict`** | bool | `true` | Say so at start-up when another clipboard manager is running. |
 | **`WarnAboutFilteredKeyboard`** | bool | `true` | Say so when the keyboard hook is receiving nothing in one application while working in the others. |
 | **`TypeOutMaxChars`** | int | `10000` | The longest clip the type-out action - unbound by default - will type out, in characters. |
+| **`HistoryHotkey`** | string | *empty* | System-wide hotkey that opens the clipboard history window, e.g. `Ctrl+Shift+H`. |
 
 ## Keys
 
 | Name in the file | Type | Default | What it does |
 | --- | --- | --- | --- |
-| **`PasteModeTriggerKey`** | string | *computed* | Letter that, held with Ctrl, opens paste mode. |
 | **`PasteModeKeys`** | string | *computed* | Which letter fires which paste-mode action, as `name=letter` pairs: `back=C;newest=A;pin=P`. |
 
 ## Excluded Apps
@@ -119,7 +120,6 @@
 | **`RunAtLogon`** | bool | *type default* | Start with Windows via a shortcut in the user's Startup folder. |
 | **`TextEditor`** | string | *computed* | External editor used by the `O` key on a text clip. |
 | **`ImageEditor`** | string | *computed* | External editor used by the `O` key on an image clip. |
-| **`HistoryHotkey`** | string | *empty* | System-wide hotkey that opens the clipboard history window, e.g. `Ctrl+Shift+H`. |
 
 ## Advanced
 
@@ -132,7 +132,7 @@
 | **`ClipboardSettleMs`** | int | `120` | How long to let the clipboard settle after a change notification before reading it, in milliseconds. |
 | **`ClipboardRepublishMs`** | int | `1000` | How long after storing a clip a second publish of the same content counts as the same copy, in milliseconds. |
 | **`OverlayDeletedFlashMs`** | int | `1200` | How long the overlay shows `DELETED` after the `Delete` key, in milliseconds. `0` never shows it. |
-| **`TypeOutCharDelayMs`** | int | *type default* | Pause between batches of characters when a clip is typed out by the unbound type-out action, in milliseconds. |
+| **`TypeOutCharDelayMs`** | int | *type default* | Pause after each character when a clip is typed out by the unbound type-out action, in milliseconds. |
 
 ## Style
 

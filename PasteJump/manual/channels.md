@@ -42,13 +42,13 @@ Once there is more than one channel, the copy notification says which one a copy
 
 *Channels on the left, secrets on the right. The one new copies go to now says so.*
 
-The Channels window adds, renames and removes them. **Removing a channel does not remove its clips**: they go to the front of Default. If that takes Default over its limit on the number of clips, its oldest ones go, and you are told how many before you agree. The same if you let new copies go to a collection that already holds more than the limit, or move several clips to a channel that has no room for them. In the [history window](history-window.md) the Clips view shows one channel at a time, chosen beside the kind filter, and right-clicking a selection offers **Move to Channel**. History itself is one record of everything copied, whichever channel it went to.
+The Channels window adds, renames and removes them; a double-click on one opens it. Default is always there, and can be neither renamed nor removed. **Removing a channel does not remove its clips**: they go to the front of Default. If that takes Default over its limit on the number of clips, its oldest ones go, and you are told how many before you agree. The same if you let new copies go to a collection that already holds more than the limit, or move several clips to a channel that has no room for them. In the [history window](history-window.md) the Clips view shows one channel at a time, chosen beside the kind filter, and right-clicking a selection offers **Move to Channel**. History itself is one record of everything copied, whichever channel it went to.
 
 ## Secrets
 
-For passwords and anything else you paste but would rather not see. Add one in the same window: a name, and the password. It then has a place at the end of the round `Tab` makes. The overlay shows the name and a row of dots, always eight, so the length is not given away either. Search finds a secret by its name.
+For passwords and anything else you paste but would rather not see. Add one in the same window: a name of up to 60 characters, and the password. It then has a place at the end of the round `Tab` makes. The overlay shows the name and a row of dots, always eight, so the length is not given away either. Once you are on the secrets, search finds one by its name.
 
-- **Kept encrypted** — With your Windows login. The database, its daily backups, and any copy of them are useless to another Windows account or on another PC. The names are *not* encrypted.
+- **Kept encrypted** — The passwords are, with your Windows login: another Windows account cannot read them, and nor can another PC, from the database, its daily backups or any copy of them. The names are *not* encrypted, and neither are your clips and history.
 - **One line** — Up to 8,192 characters, but on one line. Pasting more than one into the box is refused and says so, rather than keeping the first and losing the rest.
 - **Never copied in** — Copying something never adds it to the secrets, and a secret is never in the clips, the history or the search index.
 - **Taken back** — Pasting puts it on the clipboard for three seconds, marked so that Windows' own clipboard history and other clipboard programs leave it alone. Then what was there before comes back. If you have copied something else by then, that is left as it is. If what was there before was itself a password from a password manager, it is cleared after another thirty seconds, since the manager can no longer do that itself. A copy from a private browser window looks the same to PasteJump, so that is cleared too.
@@ -65,13 +65,13 @@ For passwords and anything else you paste but would rather not see. Add one in t
 
 > **Warning**
 >
-> **This is not a password manager.** The encryption keeps a stolen copy of the database closed. It cannot keep out a program running as you, which can ask Windows for the same key. And there is no way to carry secrets to another PC or to recover them after Windows is reinstalled, so do not let this be the only place a password is written down.
+> **This is not a password manager.** The encryption keeps the passwords in a stolen copy of the database closed. It cannot keep out a program running as you, which can ask Windows for the same key. And there is no way to carry secrets to another PC or to recover them after Windows is reinstalled, so do not let this be the only place a password is written down.
 
 ## Copies marked private
 
 KeePass, KeePassXC and Bitwarden's desktop program mark what they copy, asking not to have it kept. PasteJump respects that and records nothing: no clip, no history, no notification. Browsers put a similar mark on what is copied in a private window, so those copies are left out too. The setting is **Leave Out Copies Marked as Private**, on the Capture tab. A program that does not mark its copies — some browser extensions do not — can be named on the [Excluded Apps](settings.md) tab instead.
 
-**You can still paste it.** A copy that was left out, for either reason, comes first when the overlay opens: it says *On the clipboard* and which program it came from, with dots in place of the text. So `Ctrl`+`V` pastes what you have just copied, as it always does. It is gone as soon as something else is copied.
+**You can still paste it.** A copy that was left out comes first when the overlay opens, whatever the reason: it was marked private, came from an excluded program, was made while PasteJump was paused, or could not be saved. It says *On the clipboard* and which program it came from, with dots in place of the text. So `Ctrl`+`V` pastes what you have just copied, as it always does. It is gone as soon as something else is copied.
 
 ![The overlay saying On the clipboard, copied in keepass.exe, not recorded, with a row of dots](../help/images/overlay-unrecorded.png)
 

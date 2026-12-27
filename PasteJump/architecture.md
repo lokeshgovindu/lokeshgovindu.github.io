@@ -16,8 +16,8 @@ session state, the store, and the thread budget that shapes all of it.
 |---|---|
 | Platform | .NET 10, WPF, `win-x64` |
 | Projects | 4 |
-| Tests | 1,071 Debug &middot; 1,069 Release |
-| Version | `2026.1.0.n`, where *n* is the commit count |
+| Tests | more than 1,900 |
+| Version | `2026.5.1.n`, where *n* is the commit count |
 
 **Contents**
 
@@ -58,7 +58,7 @@ breaking Ctrl+V system-wide is the worst thing this application could do.
 > **The rule that follows from all three.** `PasteJump.Core` references neither WPF nor Win32 and never needs a
 > message loop. Win32 access is expressed as interfaces in `Core/Abstractions` and implemented in `Interop`.
 > Anything that lands somewhere untestable gets moved, not covered by a UI test — which is why the capture
-> service and the whole state machine are plain classes with 997 tests around them.
+> service and the whole state machine are plain classes with most of the tests around them.
 
 ---
 
@@ -237,7 +237,7 @@ classDiagram
     <<interface>>
     +Snapshot() Clip[]
     +Delete(long)
-    +DeleteAllUnpinned()
+    +DeleteAllUnpinned(ClipChannel, double newest)
     +SetPinned(long, bool)
     +MoveToFront(long)
     +Channels ClipChannel[]
@@ -301,7 +301,7 @@ when a kind filter was on.
 |---|---|---|
 | `IClipboardAccess` | `Win32ClipboardAccess` | Reads every format in one pass, with a *bounded* retry (~620 ms). The original spun on `OpenClipboard` forever, turning another app's misbehaviour into a hang. |
 | `IPasteSender` | `InputSender` | `SendInput` with a real scan code and our own `dwExtraInfo` signature — that signature is how the hook ignores *our* injection without ignoring RDP, VMs or macro keyboards. |
-| `IForegroundWindowInfo` | `ForegroundWindowInfo` | Names the window being pasted into, so the settle delay can be per application and the ignore list can be checked *before* reading a password manager's clipboard. |
+| `IForegroundWindowInfo` | `ForegroundWindowInfo` | Names the window being pasted into, so the settle delay can be per application, and the program in front, so the ignore list can be checked *before* reading a password manager's clipboard. |
 | `IClipCatalog` | `ClipStoreCatalog` | Keeps "delete all unpinned" as one rule in the store rather than restated by whoever draws the dialog. |
 | `IPasteModeHost` | `PasteJumpPasteHost` | Every side effect of the state machine, all of it queued onto the Dispatcher — the reason the controller can run inside a keyboard hook at all. |
 
@@ -333,7 +333,7 @@ sequenceDiagram
   WIN->>MON: WM_CLIPBOARDUPDATE, the second step
   MON->>CAP: OnClipboardChanged()
   Note over CAP: Coalesced, and the window RESTARTS.<br/>Bounded at 4 extensions so an app<br/>rewriting on a timer cannot defer for ever.
-  CAP->>CAP: sequence number moved? excluded process?
+  CAP->>CAP: sequence number moved? made in, or owned by, an excluded process?
   CAP->>CB: TryRead()
   CB-->>CAP: ClipboardSnapshot: payloads, text, kind, hasOwner
   CAP->>SW: IsOwnWrite(snapshot.SelfWriteKey)
@@ -358,7 +358,7 @@ it. 120 ms was measured, not chosen: a WinForms `SetImage` holds the clipboard l
 |---|---|---|
 | Settle window, restarting | 120 ms × 4 | One copy stored as two clips, or announced as a repeat of itself. |
 | Sequence number unchanged | — | Paying to open the clipboard for a duplicate notification. |
-| Excluded process, checked *first* | — | Pulling a password manager's clipboard into memory before deciding to discard it. |
+| Excluded process, checked *first* and once more after the read | — | Pulling a password manager's clipboard into memory before deciding to discard it. Both the program in front and the clipboard's owner count, since the one in front is looked at a moment late. |
 | Marked private by the source, before anything is logged | `PrivateSkipCount` | A password from KeePass or Bitwarden stored in the clear, or its length and hash prefix written to `capture.log`. |
 | Bookkeeping-only payloads | 2 retries, 350 ms | An 8-byte `DataObject` stored as a `[binary]` clip — and, worse, promoting an unrelated old blob to the front of the stack. |
 | `IsOwnWrite(SelfWriteKey)` | 5 s TTL | A paste being captured straight back as a new clip. Content-addressed, so there is no timing race. |
@@ -479,6 +479,8 @@ stateDiagram-v2
   Browsing --> Browsing : ? lists every key in the overlay
   Browsing --> Idle : Ctrl up commits, unless locked
   Browsing --> Browsing : Enter pastes and keeps the session open
+  Browsing --> Idle : Enter when locked, with X on something else, carries that out
+  Browsing --> Browsing : Tab next channel, N moves the clip there, W changes the view
   Browsing --> Idle : Esc aborts, clipboard restored
   Browsing --> Idle : H, O, T, E, F1 end the session, then open a window
   Browsing --> Idle : Y types the clip out, clipboard untouched
@@ -544,6 +546,7 @@ erDiagram
     TEXT captured_utc
     TEXT preview "indexed by history_fts"
     TEXT blob_hash "full text beyond the preview cap"
+    TEXT source_exe "the clipboard's owner"
     TEXT imported_from
   }
 ```
@@ -559,7 +562,7 @@ to an unrelated format tomorrow.
 | Key | Question | Covers | Consequence of getting it wrong |
 |---|---|---|---|
 | `ContentHash` | Is this the same clip? | Every format's id, name and bytes. | It is a stored column and the lookup for enrichment. Too loose and two clips merge. |
-| `DedupKey` | Did the user copy this again? | Trimmed text alone for text clips; the content hash otherwise. | Word and Excel stamp their rich formats with generator ids, so a bytes-exact key never fires and the stack fills with apparent duplicates. |
+| `DedupKey` | Did the user copy this again? | The text alone, without spaces at its end, for text clips; for others the content hash without the OLE markers. | Word and Excel stamp their rich formats with generator ids, so a bytes-exact key never fires and the stack fills with apparent duplicates. |
 | `SelfWriteKey` | Is this clipboard *ours*? | Only the payloads Windows does not refill for itself. | Too tight and PasteJump captures its own paste as a new clip — see the case study. |
 
 ---

@@ -10,7 +10,7 @@ The mouse is only listened to while the overlay is open. At every other moment t
 
 ## The wheel
 
-Turn the wheel towards you for older clips and away from you for newer ones, then release `Ctrl` to paste. It steps exactly as `↓` and `↑` do, through search results too. Hold `Ctrl` with one hand and keep the other on the mouse. Inside the gesture `Ctrl`+wheel never reaches the program underneath, so it cannot zoom it while you are choosing a clip.
+Turn the wheel towards you for older clips and away from you for newer ones, then release `Ctrl` to paste. It steps one clip at a time in every view, through search results too. Hold `Ctrl` with one hand and keep the other on the mouse. Inside the gesture `Ctrl`+wheel never reaches the program underneath, so it cannot zoom it while you are choosing a clip.
 
 ## Clicking a clip
 

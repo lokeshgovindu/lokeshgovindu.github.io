@@ -14,7 +14,7 @@
 - **An image's reported size is larger than the file it came from,** and correctly so — the clipboard hands over raw pixels. See [Troubleshooting](troubleshooting.md).
 - **Full-text search only reaches as far as the stored preview.** Longer text is archived in full and comes back intact when copied, but is not searchable past the cap. Raise **Characters Kept per Entry** if that matters to you; it applies to new captures.
 - **File names past the preview cap are not searchable either,** and a file list stores no full-text archive the way long text does.
-- **Windows on ARM** needs a separate build; only 64-bit Intel/AMD is published today.
+- **Windows on ARM** has no build of its own. Windows runs the 64-bit Intel/AMD one there by translating it.
 - **The application icon is a generated placeholder,** drawn by a script rather than designed.
 
 ## Not implemented, on purpose
@@ -37,10 +37,10 @@ Clipjump had these. They were audited and dropped rather than missed:
 
 *Credits, with the third-party notices the build embeds.*
 
-The number reads `year.release.0.build`. The last part counts changes to the source, so it climbs by more than one between releases and is the part worth quoting when two copies of the same release behave differently.
+The number reads `year.release.patch.build`. The last part counts changes to the source, so it climbs by more than one between releases and is the part worth quoting when two copies of the same release behave differently.
 
 ## Credit
 
 The interaction design is [Avi Aryan](https://github.com/aviaryan)'s. **[Clipjump](https://clipjump.sourceforge.net/)** is an excellent AutoHotkey v1 utility whose last release was in 2016; PasteJump is an independent reimplementation of its observed behaviour and carries none of its code.
 
-**PasteJump is free of charge but not open source.** You may use it for anything, for as long as you like, on as many machines as you like, without paying and without registering; the source is not published, and "free" here means free of charge and nothing more. The full terms ship beside the program as `LICENSE.txt`. Releases before `2026.2.0.249` were published under the MIT licence, and that grant stands for those copies. Copyright © 2026 Lokesh Govindu.
+**PasteJump is free of charge but not open source.** You may use it for anything, for as long as you like, on as many machines as you like, without paying and without registering; the source is not published, and "free" here means free of charge and nothing more. The full terms ship beside the program as `LICENSE.txt`. Releases up to and including `2026.2.0.249` were published under the MIT licence, and that grant stands for those copies. Copyright © 2026 Lokesh Govindu.

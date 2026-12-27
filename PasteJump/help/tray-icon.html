@@ -49,8 +49,8 @@ interface when the gesture is not running.</p>
 <h2>Clicking it</h2>
 
 <table>
-<tr><td class="name">Left-click</td><td>Opens the clipboard history window. This is also what a double-click
-does, because it is the menu's default item.</td></tr>
+<tr><td class="name">Left-click</td><td>Opens the clipboard history window, unless you choose something else. A
+double-click does the same.</td></tr>
 <tr><td class="name">Right-click</td><td>Opens the menu below.</td></tr>
 </table>
 
@@ -94,7 +94,7 @@ would not distinguish the colours:</p>
 <tr><th>Icon</th><th>Meaning</th></tr>
 <tr><td class="name">Orange</td><td>Running normally: watching the clipboard, and the gesture works.</td></tr>
 <tr><td class="name">Blue, with pause bars</td><td>Capture is paused. Nothing new is recorded, but the
-gesture still pastes from the clips already held.</td></tr>
+gesture still pastes from the clips already held, and what you have just copied comes first.</td></tr>
 <tr><td class="name">Grey</td><td>Disabled. The keyboard hook is uninstalled, so
 <code>Ctrl</code>+<code>V</code> passes straight through as if PasteJump were not running.</td></tr>
 </table>
@@ -120,8 +120,7 @@ machine each time the menu opens, not from a saved preference, so it tells you w
 <tr><td class="name">About PasteJump&hellip;</td><td>Version, build stamp, the credits and the third-party notices.
 <b>Copy Details</b> there puts the version and environment on the clipboard, which is what to paste into a bug
 report.</td></tr>
-<tr><td class="name">Clipboard History&hellip;</td><td>The history window. The default item, so a double-click on the
-icon opens it. See <a href="history-window.html">The history window</a>.</td></tr>
+<tr><td class="name">Clipboard History&hellip;</td><td>The history window. See <a href="history-window.html">The history window</a>.</td></tr>
 <tr><td class="name">Channels and Secrets&hellip;</td><td>Adds and removes <a href="channels.html">channels and
 secrets</a>. This is the only way to them until you have a second channel.</td></tr>
 <tr><td class="name">Pause Capture (keep pasting)</td><td>Stops recording new clips; the gesture keeps working
@@ -142,17 +141,17 @@ Startup folder, or with <b>Always Run as Administrator</b> on, a scheduled task:
 starts as administrator when you sign in. Whether it is running as administrator <i>now</i> is said by the information
 that appears when the pointer rests on the icon. Turning it on needs the privileges it grants, so
 PasteJump relaunches under a UAC prompt once and the elevated copy registers the task &mdash; one prompt for
-both halves. This is the fix for the case in
-<a href="coexisting.html">Another clipboard manager</a> where <code>Ctrl</code>+<code>V</code> does nothing in
+both halves. If the password you give is another account's, nothing is changed: PasteJump would run as that account, with its clips.
+This is the fix for the case in <a href="troubleshooting.html">Troubleshooting</a> where <code>Ctrl</code>+<code>V</code> does nothing in
 one application.</td></tr>
 <tr><td class="name">Restart PasteJump</td><td>Stops and starts it, keeping elevation if it had it.</td></tr>
 <tr><td class="name">Exit PasteJump</td><td>Closes it. Your clips are on disk and are still there next
 time.</td></tr>
 </table>
 
-<p><b>A row in bold is a way back from an off state</b> &mdash; <i>Resume Capture</i> and
-<i>Enable PasteJump</i> appear that way, and both are bold when both apply, because a paused-and-disabled
-PasteJump genuinely has two things to switch back on.</p>
+<p><b><i>Resume Capture</i> and <i>Enable PasteJump</i> are in bold</b>, being the way back from an off state, and
+both are when both apply, because a paused-and-disabled PasteJump genuinely has two things to switch back on. So are
+<i>About</i> and any row that is ticked.</p>
 
 <h2>Knowing it has started</h2>
 
@@ -172,12 +171,12 @@ whatever you happen to be typing as you sign in.</p>
 yourself and want to see that each restart took.</td></tr>
 <tr><td class="name">Only after an update</td><td>Silent from day to day, and says so once after the version
 changes &mdash; which is the one moment the program has genuinely become something else.</td></tr>
-<tr><td class="name">Never</td><td>Say nothing, which is what every release before this one did.</td></tr>
+<tr><td class="name">Never</td><td>Say nothing.</td></tr>
 </table>
 
 <div class="note">
-<p>The notice tells you if PasteJump started <b>paused</b> or <b>disabled</b>, rather than simply claiming to
-be running. Pausing persists across a restart, so this is the one place that state is easy to miss.</p>
+<p>The notice tells you if PasteJump started <b>paused</b>, rather than simply claiming to be running. Pausing
+persists across a restart, so this is the one place that state is easy to miss.</p>
 </div>
 
 <h2>The notification after a copy</h2>
@@ -197,12 +196,13 @@ on its website and tells you whether the copy you are running is newer, older or
 the moment you sign in is doing something you did not request, and it would put a network round trip in front
 of the tray icon appearing.</p>
 
-<p>When a newer release exists you are offered it. Where the download can be fetched unattended, PasteJump can
-download and verify the archive for you; otherwise it opens the download page, because replacing a running
-program is not something it will do behind your back.</p>
+<p>When a newer release exists you are offered it. <b>Update</b> downloads it, checks it against its published SHA256
+and installs it when PasteJump restarts, which it asks about first; your clips and settings are left alone. Say no to
+restarting and the download is kept for the next time you check. <b>Open Page</b> shows the release in your browser
+instead.</p>
 
 <p><b>Which releases you are offered is a setting</b>, under <b>Settings, System, Update Channel</b> &mdash;
-Stable, Stable (delayed one week), or Developer. The three are described in
+Stable, Stable (delayed 1 week), or Developer (includes pre-releases). The three are described in
 <a href="settings.html">Settings</a>.</p>
 
 <div class="note">

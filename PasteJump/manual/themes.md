@@ -35,7 +35,7 @@
 
 **The theme applies as you move through the list**, including with the arrow keys, so you can see it rather than imagine it. Nothing is saved until you press OK or Apply — Cancel, `Esc` and the close button all put the previous theme back.
 
-Every window follows at once, including any open history window. The **notification-area icon does not**: it follows the Windows taskbar colour, which is a separate Windows setting.
+Every window follows at once, including any open history window. The **notification-area icon does not**: its colour says whether PasteJump is watching, paused or disabled.
 
 ## Writing your own
 

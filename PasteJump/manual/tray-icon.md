@@ -8,7 +8,7 @@
 
 ## Clicking it
 
-- **Left-click** — Opens the clipboard history window. This is also what a double-click does, because it is the menu's default item.
+- **Left-click** — Opens the clipboard history window, unless you choose something else. A double-click does the same.
 - **Right-click** — Opens the menu below.
 
 What a left click does is a setting, under **Settings, System** — it can open the history, open the menu, open Settings, or do nothing. **Right-clicking always opens the menu** whatever that is set to, which is the one convention every tray program shares and the way back from any choice made there.
@@ -39,7 +39,7 @@ The icon reports the state by colour *and* by glyph, so it still reads in greysc
 | Icon | Meaning |
 | --- | --- |
 | **Orange** | Running normally: watching the clipboard, and the gesture works. |
-| **Blue, with pause bars** | Capture is paused. Nothing new is recorded, but the gesture still pastes from the clips already held. |
+| **Blue, with pause bars** | Capture is paused. Nothing new is recorded, but the gesture still pastes from the clips already held, and what you have just copied comes first. |
 | **Grey** | Disabled. The keyboard hook is uninstalled, so `Ctrl`+`V` passes straight through as if PasteJump were not running. |
 
 > **Note**
@@ -55,7 +55,7 @@ The icon reports the state by colour *and* by glyph, so it still reads in greysc
 | Item | What it does |
 | --- | --- |
 | **About PasteJump…** | Version, build stamp, the credits and the third-party notices. **Copy Details** there puts the version and environment on the clipboard, which is what to paste into a bug report. |
-| **Clipboard History…** | The history window. The default item, so a double-click on the icon opens it. See [The history window](history-window.md). |
+| **Clipboard History…** | The history window. See [The history window](history-window.md). |
 | **Channels and Secrets…** | Adds and removes [channels and secrets](channels.md). This is the only way to them until you have a second channel. |
 | **Pause Capture (keep pasting)** | Stops recording new clips; the gesture keeps working on the clips already held. Reads **Resume Capture** while paused, in bold. |
 | **Settings…** | Every option, tab by tab. See [Settings](settings.md). |
@@ -64,11 +64,11 @@ The icon reports the state by colour *and* by glyph, so it still reads in greysc
 | **Check for Updates…** | Asks the website whether a newer release exists. See below. |
 | **Disable PasteJump (Ctrl+V passes through)** | Uninstalls the keyboard hook, so the chord behaves as it would with PasteJump closed. Reads **Enable PasteJump** while disabled, in bold. |
 | **Run at Startup** | **A ticked item**, not a command: the tick is the answer to "does this start with Windows". It is a shortcut in your Startup folder, or with **Always Run as Administrator** on, a scheduled task: a shortcut cannot ask for that. |
-| **Always Run as Administrator** | **Also a ticked item**: the tick says that PasteJump starts as administrator when you sign in. Whether it is running as administrator *now* is said by the information that appears when the pointer rests on the icon. Turning it on needs the privileges it grants, so PasteJump relaunches under a UAC prompt once and the elevated copy registers the task — one prompt for both halves. This is the fix for the case in [Another clipboard manager](coexisting.md) where `Ctrl`+`V` does nothing in one application. |
+| **Always Run as Administrator** | **Also a ticked item**: the tick says that PasteJump starts as administrator when you sign in. Whether it is running as administrator *now* is said by the information that appears when the pointer rests on the icon. Turning it on needs the privileges it grants, so PasteJump relaunches under a UAC prompt once and the elevated copy registers the task — one prompt for both halves. If the password you give is another account's, nothing is changed: PasteJump would run as that account, with its clips. This is the fix for the case in [Troubleshooting](troubleshooting.md) where `Ctrl`+`V` does nothing in one application. |
 | **Restart PasteJump** | Stops and starts it, keeping elevation if it had it. |
 | **Exit PasteJump** | Closes it. Your clips are on disk and are still there next time. |
 
-**A row in bold is a way back from an off state** — *Resume Capture* and *Enable PasteJump* appear that way, and both are bold when both apply, because a paused-and-disabled PasteJump genuinely has two things to switch back on.
+***Resume Capture* and *Enable PasteJump* are in bold**, being the way back from an off state, and both are when both apply, because a paused-and-disabled PasteJump genuinely has two things to switch back on. So are *About* and any row that is ticked.
 
 ## Knowing it has started
 
@@ -82,11 +82,11 @@ Under **Settings, System**, **Say So When PasteJump Starts** offers three answer
 
 - **Every time it starts** — The default. Useful if you stop and start PasteJump yourself and want to see that each restart took.
 - **Only after an update** — Silent from day to day, and says so once after the version changes — which is the one moment the program has genuinely become something else.
-- **Never** — Say nothing, which is what every release before this one did.
+- **Never** — Say nothing.
 
 > **Note**
 >
-> The notice tells you if PasteJump started **paused** or **disabled**, rather than simply claiming to be running. Pausing persists across a restart, so this is the one place that state is easy to miss.
+> The notice tells you if PasteJump started **paused**, rather than simply claiming to be running. Pausing persists across a restart, so this is the one place that state is easy to miss.
 
 ## The notification after a copy
 
@@ -100,9 +100,9 @@ Right-click the icon and choose **Check for Updates…**. PasteJump reads a smal
 
 It happens **only when you ask**. Nothing checks at start-up: a clipboard manager that contacts a server the moment you sign in is doing something you did not request, and it would put a network round trip in front of the tray icon appearing.
 
-When a newer release exists you are offered it. Where the download can be fetched unattended, PasteJump can download and verify the archive for you; otherwise it opens the download page, because replacing a running program is not something it will do behind your back.
+When a newer release exists you are offered it. **Update** downloads it, checks it against its published SHA256 and installs it when PasteJump restarts, which it asks about first; your clips and settings are left alone. Say no to restarting and the download is kept for the next time you check. **Open Page** shows the release in your browser instead.
 
-**Which releases you are offered is a setting**, under **Settings, System, Update Channel** — Stable, Stable (delayed one week), or Developer. The three are described in [Settings](settings.md).
+**Which releases you are offered is a setting**, under **Settings, System, Update Channel** — Stable, Stable (delayed 1 week), or Developer (includes pre-releases). The three are described in [Settings](settings.md).
 
 > **Note**
 >

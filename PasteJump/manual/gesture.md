@@ -18,14 +18,14 @@ Every key below works while `Ctrl` is still down. You never have to look at the 
 
 *The overlay through seven of its states, as stepping, searching, filtering, marking and the `X` cycle would show them. Everything here happens while `Ctrl` is still held.*
 
-There is also a **narrated tour of every window** as a video, which a help file cannot play: this viewer is the old Internet Explorer engine, with no support for HTML5 video. It is published beside the manual instead — [on the PasteJump website](https://pastejump.sourceforge.io/) — and attached to each release on GitHub.
+There is also a **tour of every window** as a video with captions, which a help file cannot play: this viewer is the old Internet Explorer engine, with no support for HTML5 video. It is [on the PasteJump website](https://pastejump.sourceforge.io/).
 
 ## Moving through clips
 
 | Key | Action |
 | --- | --- |
-| **V ↓ →** | Step to an older clip. Tap again to keep going back. |
-| **C ↑ ←** | Step back towards a newer clip. |
+| **V ↓ →** | Step to an older clip. Tap again to keep going back. In the thumbnails view `↓` goes to the tile below, a whole row on. |
+| **C ↑ ←** | Step back towards a newer clip. In the thumbnails view `↑` goes to the tile above. |
 | **A Home** | Jump straight back to the newest clip. This is the way out of "I have tapped `V` two hundred times and cannot get back" — one key, however deep you are. |
 | **End** | Jump to the oldest clip in the stack. |
 | **Tab** | Show the next [channel](channels.md), once you have added one. |
@@ -38,15 +38,15 @@ The arrow keys and `Home` are alternatives, not replacements: the letters are th
 
 **The overlay has three views** — one clip at a time, a list, or thumbnails — and `W` switches between them for one paste. See [The overlay's views](views.md).
 
-`H` is the one key whose meaning changed. In Clipjump it opened the clip in an editor, which reads as "help" to almost everybody; it now opens the history window, and the editor answers to `O`.
+`H` is the one letter whose meaning changed. In Clipjump it opened the clip in an editor, which reads as "help" to almost everybody; it now opens the history window, and the editor answers to `O`.
 
 ## Pasting
 
 | Key | Action |
 | --- | --- |
 | **release Ctrl** | Paste the clip being shown. |
-| **Enter** | Paste and stay open, for pasting several clips in a row. |
-| **+ Shift** | Press `Shift` *after* the overlay is already open, then release, to delete the clip once it has been pasted. This is called paste popping. |
+| **Enter** | Paste and stay open, on the next older clip, for pasting several in a row. With clips marked, below, it pastes those joined. |
+| **+ Shift** | Press `Shift` *after* the overlay is already open, then release, to delete the clip once it has been pasted. This is called paste popping, and it takes a pinned clip too: only Delete All leaves those. |
 | **Z** | Cycle the paste format: Original, Plain text, Collapse whitespace, Sentence case, Unindent. |
 | **S** | Put the clip on the Windows clipboard *without* pasting it. |
 
@@ -69,11 +69,11 @@ Once it has a key — `J` below — that key marks the clip being shown. Mark as
 
 **This is not the same as `Enter`.** `Enter` pastes clips one after another as separate pastes, which leaves the application to decide what happens between them — in a spreadsheet, separate cells. Joining produces a single clip, so it lands as a single paste.
 
-- **Order** — The order you marked them in, not the order they sit in the stack. Marking a clip that is already marked moves it to the *end*, which is how you correct a sequence without starting again.
+- **Order** — The order you marked them in, not the order they sit in the stack. Marking a marked clip takes the mark off; once more puts it at the *end*, which is how you correct a sequence without starting again.
 - **What goes between** — A new line by default. Change it in [Settings, History](settings.md) — a space, a comma, a tab, or any text you like.
 - **Images** — Left out, because two pictures cannot be concatenated into one. They still count towards **JOIN *n*** while marked, so the number always says how many clips you chose.
 - **Marks last one gesture** — They are cleared when the gesture ends, however it ends. A mark surviving into the next `Ctrl`+`V` would make an ordinary paste produce something you assembled minutes earlier.
-- **With Shift** — Paste popping deletes *every* marked clip, since it deletes what was pasted.
+- **With Shift** — Paste popping deletes every marked clip that was pasted. A picture among them, which could not be, stays.
 
 The same thing is available without the gesture: select several rows in the [history window](history-window.md) and press Copy.
 
@@ -90,10 +90,10 @@ The same thing is available without the gesture: select several rows in the [his
 | Key | Action |
 | --- | --- |
 | **P Space** | Pin or unpin. Pinned clips sort first and survive Delete All. The gesture still opens on the newest clip; the pinned ones are a step the other way. |
-| **M Q** | Move this clip to the front of the stack, so it is what the next `Ctrl`+`V` offers first. |
+| **M Q** | Move this clip to the front of the stack, so it is what the next `Ctrl`+`V` offers first. A pinned one too, which it otherwise is not. |
 | **N** | Move this clip to the next [channel](channels.md). |
 | **T** | Edit tags. Tags are searchable during the gesture. |
-| **O** | Open the clip in an external editor. Text and images use separate editors, both set under [Settings, System](settings.md). |
+| **O** | Open the clip in an external editor. Text and images use separate editors, both set under [Settings, System](settings.md). What opens is a copy in your temporary folder: saving it does not change the clip. |
 | **E** | Export the clip to a file. |
 | **H** | Open the [clipboard history window](history-window.md). This **ends the gesture**, for the same reason `F1` does — and more so, since that window has a search box of its own. |
 | **F1** | Show the key list in a window. This **ends the gesture** — see below. |
@@ -123,7 +123,7 @@ It combines with search: narrow to images, then `F` and type to search within th
 
 > **Note**
 >
-> If **Store Images** is off under [Settings, Capture](settings.md), the images filter will always be empty — nothing is recording them.
+> If **Store Images** is off under [Settings, Capture](settings.md), nothing new comes in for the images filter. It still shows the pictures that were there before.
 
 ## Search
 
@@ -138,7 +138,7 @@ It combines with search: narrow to images, then `F` and type to search within th
 
 > **Note**
 >
-> **While the search box is open, every letter and digit is part of the query.** None of the lettered actions fires — so typing *output* searches for "output" rather than opening the clip in an editor and pinning it on the way past. Press `Ctrl`+`F` to close the search first if you want one of those keys. The arrows are the only way to step through matches, because they are the one pair that can never be part of what you are typing.
+> **While the search box is open, every letter and digit is part of the query.** None of the lettered actions fires — so typing *output* searches for "output" rather than opening the clip in an editor and pinning it on the way past. Press `Ctrl`+`F` to close the search first if you want one of those keys. The arrows are the only keys that step through matches, because they are the one pair that can never be part of what you are typing. The mouse wheel does it too.
 
 ![The overlay in search mode, showing the query and a match count](../help/images/overlay-search.png)
 
@@ -148,11 +148,11 @@ Search is the exception to "keep `Ctrl` held": releasing it while searching does
 
 ## Working without holding Ctrl
 
-Search is not the only way to put `Ctrl` down. `L` **locks the overlay open**: the overlay says **LOCKED**, releasing `Ctrl` no longer pastes anything, and every key goes on working with both hands free. It is the answer to browsing a long stack, reading a preview properly, or tagging a clip without keeping a finger on a modifier.
+Search is not the only way to put `Ctrl` down. `L` **locks the overlay open**: the overlay says **LOCKED**, releasing `Ctrl` no longer pastes anything, and every key goes on working with both hands free. It is the answer to browsing a long stack, or reading a preview properly, without keeping a finger on a modifier. The keys that open a window of their own — `T`, `O`, `E`, `H`, `F1` — close the overlay as they always do.
 
 ![The overlay with a LOCKED chip, and a footer offering Enter to paste and Esc to close](../help/images/overlay-locked.png)
 
-*Locked: the chip says so, and the footer swaps to the two keys that now end the session.*
+*Locked: the chip says so, and the footer names the keys that take over from letting go of `Ctrl`.*
 
 | Key | Action |
 | --- | --- |
@@ -162,7 +162,7 @@ Search is not the only way to put `Ctrl` down. `L` **locks the overlay open**: t
 
 > **Note**
 >
-> A locked session ends the way a search does — with `Enter` or `Esc`, not by letting go. The footer swaps to say so while the lock is on, because "release `Ctrl` to paste" stops being true.
+> Letting go of `Ctrl` no longer ends a locked session; `Esc` does. `Enter` pastes and leaves it open, unless you chose something else with `X`: then `Enter` does that and the overlay closes. In a search it is different: there `Enter` pastes the match and closes the overlay.
 
 ## Typing a clip out instead of pasting it
 
@@ -196,7 +196,7 @@ Above about two thousand characters, PasteJump says how much it is about to type
 
 > **Note**
 >
-> If a window drops characters because they arrive faster than a person could type them, set `typeOutCharDelayMs` in `PasteJump.json` — milliseconds of pause between batches of twenty characters. It is not on a tab because it is a repair for one stubborn application rather than a preference.
+> If a window drops characters because they arrive faster than a person could type them, set `typeOutCharDelayMs` in `PasteJump.json` — milliseconds of pause after each character. It is not on a tab because it is a repair for one stubborn application rather than a preference.
 
 ## Every key, without leaving the overlay
 
@@ -224,7 +224,7 @@ Unlike `F1`, which opens a window and therefore has to end the session first, th
 
 > **Warning**
 >
-> **Delete All asks first.** Three taps of `X` reaches it, and releasing `Ctrl` commits whatever mode you are in, so it is reachable by accident. It is the only irreversible thing the gesture can do, and it is the only one that prompts. Pinned clips survive it.
+> **Delete All asks first.** Three taps of `X` reaches it, and releasing `Ctrl` commits whatever mode you are in, so it is reachable by accident. A clip deleted during the gesture is gone from the clips for good, though the history still has it; this is the only way of deleting that asks, because it takes them all. Pinned clips survive it.
 
 ## Moving the gesture off Ctrl+V
 
@@ -252,7 +252,7 @@ That is the point of it: a clipboard picker in a fixed corner of the screen make
 | **Windows Terminal** | Centred on the window |
 | **The new Outlook, Microsoft Teams** | Centred on the window |
 | **Fork, xplorer²** | Centred on the window |
-| **The Start menu, and anything always-on-top** | A corner of the screen |
+| **The Start menu, and anything always-on-top that shows Windows no caret** | A corner of the screen |
 
 Note that this does not divide neatly into old and new: **ConEmu exposes a caret and Windows Terminal does not**, though both are console hosts. It depends on how the text is drawn, not on how modern the program is.
 
@@ -260,9 +260,9 @@ Note that this does not divide neatly into old and new: **ConEmu exposes a caret
 
 > **Note**
 >
-> **The Start menu is a third case.** Windows draws it above every ordinary window, PasteJump's overlay included, so there is no position on top of it that you could see. The overlay steps aside to a corner of the screen instead. The same applies to anything else Windows keeps above other windows, and to an application you have pinned always-on-top — PasteJump would rather sit beside a window you deliberately pinned than cover it.
+> **The Start menu is a third case.** Windows draws it above every ordinary window, PasteJump's overlay included, so there is no position on top of it that you could see. The overlay steps aside to a corner of the screen instead. The same applies to anything else Windows keeps above other windows, and to an application you have pinned always-on-top, unless it tells Windows where its caret is — PasteJump would rather sit beside a window you deliberately pinned than cover it.
 
-**All of that is the default, and you can choose differently.** [Settings, Appearance, Where the Overlay Appears](settings.md) offers six answers: automatically as described above; at the caret with the *pointer* as the fallback, which is what PasteJump did before; always at the pointer; always centred on the window; in the bottom-right corner, where Windows puts its own notifications; or pinned to a fixed position of your own. Only the pinned position and the corner override the Start menu rule, on the grounds that somebody who names a place has said what they want.
+**All of that is the default, and you can choose differently.** [Settings, Appearance, Where the Overlay Appears](settings.md) offers six answers: automatically as described above; at the caret with the *pointer* as the fallback, which is what PasteJump did before; always at the pointer; always centred on the window; in the bottom-right corner, where Windows puts its own notifications; or pinned to a fixed position of your own. The Start menu rule applies to the two that centre it, automatically and always centred. The others put it where they say, on the grounds that somebody who names a place has said what they want.
 
 **The copy notification uses the same mechanism**, chosen separately under [Settings, Appearance, Show a Brief Notification](settings.md). It stays at the mouse pointer by default, which is a sound default in its own right — a copy is often made with the mouse, so the pointer is where you were looking — but the same problem applies to a copy made from the keyboard, and now the same answers do too.
 
@@ -272,9 +272,9 @@ Note that this does not divide neatly into old and new: **ConEmu exposes a caret
 
 *The row under the preview reads left to right as **what the clip is, the facts about it, and when it was copied**: `Text · 6 lines, 119 characters` with the date and time at the far right. A picture says `Image` and gives its resolution, a file copy says `Files`. Those are the same words the Clipboard History window uses, so one clip never reads two ways — and the date is local time, which is often the quickest way to tell two similar clips apart.*
 
-*Each part is yours to switch off on the Appearance tab: **What Kind of Clip It Is**, the per-kind details and sizes, and **When It Was Copied**. The row survives on its own if you switch the others off. A clip PasteJump cannot describe is left unlabelled rather than called "Other", since its preview already says `[binary data]`.*
+*Each part is yours to switch off on the Appearance tab: **What Kind of Clip It Is**, the per-kind details and sizes, and **When It Was Copied**. The row survives on its own if you switch the others off. A clip PasteJump cannot describe is left unlabelled rather than called "Other", since its preview already names the format it holds, as `[binary: …]`.*
 
-**A copied text file shows its contents too.** The path stays on top, the first lines of the file appear beneath it in a muted colour, and the facts row gives the line count and the file's size on disk — the same treatment a copied image file gets, where a thumbnail appears instead. Only the first file of a copy is read, only the first few kilobytes of it, never a file on a network share, and only for extensions that are plainly text: the overlay is redrawn on every tap of the trigger key, so nothing here may be slow. What a paste puts on the clipboard is still the path, which is why the contents are dimmed.
+**A copied text file shows its contents too.** The path stays on top, the first lines of the file appear beneath it in a muted colour, and the facts row gives the line count and the file's size on disk — the same treatment a copied image file gets, where a thumbnail appears instead. Only the first text file of a copy is read, only the first few kilobytes of it, never one at a `\\server` path, and only for extensions that are plainly text: the overlay is redrawn on every tap of the trigger key, so nothing here may be slow. What a paste puts on the clipboard is still the path, which is why the contents are dimmed.
 
 For text, the counts are of what PasteJump **stored** rather than of what it is showing you — the preview on screen is elided to fit. If the clip was longer than **Characters Kept per Entry** allows, both numbers carry a `+`: what you copied is bigger than anything that was kept, and saying so beats a confident wrong count.
 
@@ -285,9 +285,11 @@ For text, the counts are of what PasteJump **stored** rather than of what it is 
 - A banner when `X` has put you in Cancel, Delete or Delete All.
 - A row of key reminders along the bottom, which names the keys *you* have bound rather than the defaults. An action you switch off is left out of it.
 
+When the top line is too long for the overlay, the application's name is left out first and the tags next. What changes the meaning of a key never is.
+
 ## Showing less of it
 
-Most of that is description, and it is all optional. **Settings, Appearance, What the Overlay Shows** has a switch for each: the position in the stack, the paste format, tags, the source application, the `PINNED` marker and the key reminder. Everything is on to begin with.
+Most of that is description, and it is all optional. **Settings, Appearance, What the Overlay Shows** has a switch for each: the position in the stack, what kind of clip it is, when it was copied, the paste format, tags, the source application, the `PINNED` marker and the key reminder. Everything is on to begin with.
 
 The row under the preview is chosen **per kind of clip**, because the three do not report the same thing — text gives lines and characters, an image its resolution in pixels, a copied file its line count. A small grid pairs *details* and *size* against *Text*, *Image* and *File*, so you can keep resolutions for pictures and drop character counts for text. Anything that is neither text nor an image follows the File column.
 
@@ -297,9 +299,9 @@ The row under the preview is chosen **per kind of clip**, because the three do n
 
 > **Warning**
 >
-> **Four things cannot be switched off, and that is deliberate.** The `POP` chip, the **JOIN** count, the kind filter, and the Cancel / Delete / Delete All banner all change *what releasing `Ctrl` will do*. Hiding one of those would not make the overlay tidier — it would arm a deletion you cannot see, which is the one thing this overlay exists to prevent. The preview is not optional either: an overlay that says nothing about the clip is not quieter, it is broken.
+> **Six things cannot be switched off, and that is deliberate.** The `POP` and `LOCKED` chips, the **JOIN** count, the kind filter, the channel's name, and the Cancel / Delete / Delete All banner all say *what releasing `Ctrl` will do*, or which clips you are looking at. Hiding one of those would not make the overlay tidier — it would arm a deletion you cannot see, which is the one thing this overlay exists to prevent. The preview is not optional either: an overlay that says nothing about the clip is not quieter, it is broken.
 
-Switching off both the details and the size removes the row under the preview entirely, rather than leaving an empty strip. Turning off the position still leaves **No matching clips** when a search finds nothing, since in that case it is the only thing there is to say.
+With everything in it switched off — the kind, the details, the size and the time — the row under the preview goes entirely, rather than leaving an empty strip. Turning off the position still leaves **No matching clips** when a search finds nothing, since in that case it is the only thing there is to say.
 
 ## Other keys are held back while the overlay is open
 
@@ -308,11 +310,11 @@ Any key that has no meaning above is **swallowed** for as long as the overlay is
 Two things are always let through:
 
 - **The modifiers themselves.** The application is tracking them, and eating a release would leave it believing `Ctrl` is still held.
-- **Anything with `Alt` or the Windows key held**, so `Alt`+`Tab` and the shell's own shortcuts keep working. Switching away abandons the gesture, which also makes this the way out if the overlay ever seems stuck.
+- **Anything with `Alt` or the Windows key held**, so `Alt`+`Tab` and the shell's own shortcuts keep working. Switching away does not end the gesture: let go of `Ctrl` in the other window and the clip is pasted there. `Esc` is the way out.
 
-Releasing `Ctrl` ends the session, so the keyboard is never held for longer than you hold the key yourself.
+Releasing `Ctrl` ends the session, so the keyboard is never held for longer than you hold the key yourself — unless you are searching or have locked the overlay, and then `Esc` gives it back.
 
-Along the bottom is a muted reminder of the keys worth knowing when you have lost your place: `A` back to the newest, stepping, delete, locking the overlay open, cancel, and `?` for the full list. Turn it off under **Settings, Appearance** once the gesture is in your fingers.
+Along the bottom is a muted reminder of the keys worth knowing when you have lost your place: `A` back to the newest, stepping, delete, locking the overlay open, `K` to filter, cancel, and `?` for the full list. While you search, or the overlay is locked, it names the keys that work then. Turn it off under **Settings, Appearance** once the gesture is in your fingers.
 
 `F1` is deliberately not in that row any more. It still opens the key card, and the card and the `?` list both name it — but `?` answers the same question better, without opening a window or ending the session, so it takes the slot.
 

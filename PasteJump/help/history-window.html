@@ -88,7 +88,8 @@ With <b>more than one row selected</b> it reads <b>Copy Joined</b> instead &mdas
 being shown. See below.</td></tr>
 
 <tr><td class="name">Clear History / Clear Clips</td>
-<td>Empties the store being shown. Asks first, and says plainly that the other store is not affected.</td></tr>
+<td>Empties the store being shown &mdash; all of it, whatever the search box and the filters leave on show. Pinned clips
+stay. Asks first, and says plainly that the other store is not affected.</td></tr>
 </table>
 
 <h2>Joining several entries into one</h2>
@@ -129,8 +130,8 @@ typed.</td></tr>
 joining cannot be what was meant.</td></tr>
 </table>
 
-<p>The same thing works during the gesture, without opening this window: press <code>J</code> to mark clips and
-release <code>Ctrl</code>. See <a href="gesture.html">the gesture</a>.</p>
+<p>The same thing works during the gesture, without opening this window, once you have given it a letter on the Keys tab
+of Settings: mark the clips and release <code>Ctrl</code>. See <a href="gesture.html">the gesture</a>.</p>
 
 <h2>Size and layout are remembered</h2>
 
@@ -177,7 +178,7 @@ under <b>All programs</b> only.</div>
 
 <p>Once you have added a <a href="channels.html">channel</a>, the Clips view gains a list of them in the toolbar.
 It opens on the channel new copies go to, which is what <code>Ctrl</code>+<code>V</code> opens on too, and <b>All
-channels</b> shows the lot. <b>Clear Clips</b> clears what is on show and no more, and asks first, naming it. Looking at
+channels</b> shows the lot. <b>Clear Clips</b> clears the channel on show and no other, and asks first, naming it. Looking at
 a channel here does not change where copies go. Copying a clip of another channel leaves it there and adds it to the one
 <code>Ctrl</code>+<code>V</code> opens on, so that is what you paste next.</p>
 
@@ -207,14 +208,14 @@ the Clips view, once there is more than one.</td></tr>
 <p>Right-clicking a row that is not part of the selection selects it first, so the menu always acts on
 what you pointed at. Right-clicking <i>inside</i> a selection of several rows leaves that selection alone.</p>
 
-<p>Everything in the menu is also a button or a control in the toolbar. Nothing is reachable only by
-right-clicking.</p>
+<p>Everything in the menu is also a button or a control in the toolbar, except <b>Move to Channel</b>. During the
+gesture that is <code>N</code>.</p>
 
 <h2>Searching</h2>
 
 <p>The box on the right filters the list as you type, with a &#x2715; at its end to clear it. <code>Ctrl</code>+<code>K</code>,
-<code>Ctrl</code>+<code>E</code> or <code>Ctrl</code>+<code>F</code> jumps to it; <code>Esc</code> clears
-it. History search is full-text and matches on word prefixes, so <code>conn</code> finds
+<code>Ctrl</code>+<code>E</code> or <code>Ctrl</code>+<code>F</code> jumps to it; <code>Enter</code> goes from it to the
+list; <code>Esc</code> clears it, and closes the window when it is empty. History search is full-text and matches on word prefixes, so <code>conn</code> finds
 <code>connection</code>. Symbols, emoji, and Chinese, Japanese or Thai text are found anywhere in an
 entry.</p>
 
@@ -238,15 +239,16 @@ only when the tooltip appears, so scrolling a long list costs nothing.</p>
 
 <h3>Zooming a picture</h3>
 
-<p>A picture opens <b>fitted</b> to the pane and never enlarged beyond its own size, so what you see is what was
-copied. The row of controls underneath changes that.</p>
+<p>A picture opens <b>fitted</b> to the pane: made smaller if it has to be, never larger than it is. The row of controls
+underneath changes that.</p>
 
 <table>
 <tr><th>Control</th><th>What it does</th></tr>
 <tr><td class="key">Fit</td><td>Back to fitting the pane. Also <code>0</code>.</td></tr>
 <tr><td class="key">100%</td><td>One screen pixel per image pixel, which is the setting to judge sharpness by.
-Also <code>1</code>, or a double-click on the picture.</td></tr>
-<tr><td class="key">&minus; / +</td><td>Out and in, a quarter at a time, starting from whatever you are looking at.</td></tr>
+Also <code>1</code>. A double-click on the picture goes between this and Fit.</td></tr>
+<tr><td class="key">&minus; / +</td><td>Out and in, a quarter at a time, starting from whatever you are looking at. The keys
+<code>&minus;</code> and <code>+</code> do the same.</td></tr>
 <tr><td class="key">Ctrl + scroll</td><td>Zooms around the pointer, so the detail under it stays under it.</td></tr>
 <tr><td class="key">drag</td><td>Pans, whenever the picture is larger than the pane. The pointer becomes a hand when there is something to move, so you can tell before you try.</td></tr>
 </table>
@@ -257,8 +259,8 @@ Changing rows returns to Fit: a zoom is something you did to one picture, not a 
 
 <h2>Removing duplicates</h2>
 
-<p>Importing from Clipjump was not idempotent before this version: the dialog said entries already
-imported were skipped, and nothing checked. Anyone who ran the import more than once has a copy of every
+<p>In its first versions PasteJump imported from Clipjump again what was there already: the dialog said such entries
+were skipped, and nothing checked. Anyone who ran the import more than once has a copy of every
 entry per run &mdash; four runs meant four of everything.</p>
 
 <p><b>Remove Duplicates</b> repairs that. It asks first, and it is precise about what counts as a
@@ -274,7 +276,8 @@ something was copied.</td></tr>
 <tr><td class="name">In Clips</td>
 <td>A clip is judged by its content, which is the same test the gesture uses to recognise a re-copy. The
 newest of each set is kept, and a pinned clip always wins &mdash; its position in the stack is what you
-navigate by, and a pin is a deliberate act.</td></tr>
+navigate by, and a pin is a deliberate act. Every channel is gone through, each by itself, and not only the one on
+show.</td></tr>
 </table>
 
 <div class="shot">
@@ -295,8 +298,13 @@ date tells you something true.</p>
 which is why it is not the default. It applies to history only: a clip is judged by content already, so the
 confirmation for <b>Clips</b> does not offer the choice at all.</p>
 
-<p>Imports from this version onwards cannot create duplicates in the first place, so this is a repair
+<p>Imports no longer create duplicates in the first place, so this is a repair
 tool rather than routine maintenance. Running it on a healthy store reports that it found nothing.</p>
+
+<h2>Sorting</h2>
+
+<p>Click a column's heading to sort by it, and again to turn the order round. This is how the largest entries are found,
+or everything of one kind. It lasts until the window closes.</p>
 
 <h2>Row density</h2>
 

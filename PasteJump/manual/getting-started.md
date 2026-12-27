@@ -13,7 +13,7 @@ Every release offers the same program in two shapes. They differ only in whether
 | File | What is in it | Needs |
 | --- | --- | --- |
 | **…`-win-x64-unpacked.zip`** | **Take this one** unless you have a reason not to. The whole program with the .NET runtime beside it, plus the manual, the licence and a readme. Nothing to install. | Nothing |
-| **…`-win-x64-net10.zip`** | PasteJump's own files only, 15 of them, about 3 MB. The shape where a .NET security update reaches PasteJump from Windows rather than from a new release. | The .NET 10 Desktop Runtime |
+| **…`-win-x64-net10.zip`** | PasteJump's own files only, 15 of them, about 4 MB. The shape where a .NET security update reaches PasteJump from Windows rather than from a new release. | The .NET 10 Desktop Runtime |
 
 > **Note**
 >
@@ -23,7 +23,7 @@ Windows 10 or 11, 64-bit. There is no 32-bit build and no installer.
 
 ## First run
 
-**Unzip it wherever you like and run `PasteJump.exe`.** Nothing is written outside the folder you unzipped into, unless you move the data location yourself.
+**Unzip it wherever you like and run `PasteJump.exe`.** Everything it keeps goes into the folder you unzipped into, unless it cannot write there or you choose another place yourself.
 
 > **Note**
 >
@@ -41,9 +41,9 @@ PasteJump then puts an icon in the notification area next to the clock and waits
 
 ![The paste overlay showing a text clip and its position in the stack](../help/images/overlay.png)
 
-*What you see at step 3: the clip about to be pasted, where it sits in the stack, and the keys available while `Ctrl` is still held.*
+*What you see while `Ctrl` is held: the clip about to be pasted, where it sits in the stack, and the keys you can use.*
 
-One tap of `V` with `Ctrl` held is an ordinary paste, exactly as before, so the chord you already use has not changed meaning. The overlay only appears from the second tap onwards.
+A quick `Ctrl`+`V` is an ordinary paste, exactly as before, so the chord you already use has not changed meaning. The overlay is there only for as long as you hold `Ctrl`.
 
 `Esc` cancels while the overlay is up and pastes nothing. [The gesture](gesture.md) is the one page worth reading in full — everything else in this manual supports what is on it.
 

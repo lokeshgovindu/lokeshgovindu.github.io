@@ -27,7 +27,7 @@ An entry or a clip already imported is recognised and left where it is, so a sec
 
 > **Warning**
 >
-> **This was not true before this version.** The dialog claimed it while nothing actually checked, so each run inserted a fresh copy of everything — four runs meant four of every entry. If your history looks four times too long, use **Remove Duplicates** in the [history window](history-window.md); it is there for exactly this.
+> **This was not true in the first versions.** The dialog claimed it while nothing actually checked, so each run inserted a fresh copy of everything — four runs meant four of every entry. If your history looks four times too long, use **Remove Duplicates** in the [history window](history-window.md); it is there for exactly this.
 
 ## What cannot be recovered
 

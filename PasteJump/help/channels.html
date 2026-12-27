@@ -97,7 +97,8 @@ pointer on the tray icon.</p>
 <p>Channels on the left, secrets on the right. The one new copies go to now says so.</p>
 </div>
 
-<p>The Channels window adds, renames and removes them. <b>Removing a channel does not remove its clips</b>: they go to
+<p>The Channels window adds, renames and removes them; a double-click on one opens it. Default is always there, and can
+be neither renamed nor removed. <b>Removing a channel does not remove its clips</b>: they go to
 the front of Default. If that takes Default over its limit on the number of clips, its oldest ones go, and you are told
 how many before you agree. The same if you let new copies go to a collection that already holds more than the limit, or
 move several clips to a channel that has no room for them. In the <a href="history-window.html">history window</a> the
@@ -107,13 +108,15 @@ everything copied, whichever channel it went to.</p>
 
 <h2 id="secrets">Secrets</h2>
 
-<p>For passwords and anything else you paste but would rather not see. Add one in the same window: a name, and the
-password. It then has a place at the end of the round <code>Tab</code> makes. The overlay shows the name and a row of
-dots, always eight, so the length is not given away either. Search finds a secret by its name.</p>
+<p>For passwords and anything else you paste but would rather not see. Add one in the same window: a name of
+up to 60 characters, and the password. It then has a place at the end of the round <code>Tab</code> makes. The overlay shows the name and a row of
+dots, always eight, so the length is not given away either. Once you are on the secrets, search finds one by its
+name.</p>
 
 <table>
-<tr><td class="name">Kept encrypted</td><td>With your Windows login. The database, its daily backups, and any copy of
-them are useless to another Windows account or on another PC. The names are <i>not</i> encrypted.</td></tr>
+<tr><td class="name">Kept encrypted</td><td>The passwords are, with your Windows login: another Windows account cannot
+read them, and nor can another PC, from the database, its daily backups or any copy of them. The names are <i>not</i>
+encrypted, and neither are your clips and history.</td></tr>
 <tr><td class="name">One line</td><td>Up to 8,192 characters, but on one line. Pasting more than one into the box is
 refused and says so, rather than keeping the first and losing the rest.</td></tr>
 <tr><td class="name">Never copied in</td><td>Copying something never adds it to the secrets, and a secret is never in
@@ -140,7 +143,7 @@ straight after you have pasted one. A secret cannot be deleted, edited or export
 </div>
 
 <div class="warn">
-<p><b>This is not a password manager.</b> The encryption keeps a stolen copy of the database closed. It cannot keep out
+<p><b>This is not a password manager.</b> The encryption keeps the passwords in a stolen copy of the database closed. It cannot keep out
 a program running as you, which can ask Windows for the same key. And there is no way to carry secrets to another PC or
 to recover them after Windows is reinstalled, so do not let this be the only place a password is written down.</p>
 </div>
@@ -153,7 +156,8 @@ in a private window, so those copies are left out too. The setting is <b>Leave O
 Capture tab. A program that does not mark its copies &mdash; some browser extensions do not &mdash; can be named on the
 <a href="settings.html">Excluded Apps</a> tab instead.</p>
 
-<p><b>You can still paste it.</b> A copy that was left out, for either reason, comes first when the overlay opens: it says
+<p><b>You can still paste it.</b> A copy that was left out comes first when the overlay opens, whatever the reason: it was
+marked private, came from an excluded program, was made while PasteJump was paused, or could not be saved. It says
 <i>On the clipboard</i> and which program it came from, with dots in place of the text. So <code>Ctrl</code>+<code>V</code>
 pastes what you have just copied, as it always does. It is gone as soon as something else is copied.</p>
 

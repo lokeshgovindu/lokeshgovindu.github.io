@@ -15,7 +15,7 @@ Hold `Ctrl`, tap `V` to step back through what you have copied, release to paste
 ## What it does
 
 - **Keeps everything you copy** — Text with all its clipboard formats, images and file lists, in a searchable store beside the program.
-- **Pastes without a window** — The gesture is the chord you already use. One tap is an ordinary paste; the overlay appears from the second.
+- **Pastes without a window** — The gesture is the chord you already use. A quick `Ctrl`+`V` is an ordinary paste; keep `Ctrl` held to choose.
 - **Shows the stack your way** — One clip at a time, a numbered list, or thumbnails with a picture of every screenshot — and `W` switches for a single paste.
 - **Searches mid-gesture** — Press `F` while the overlay is up and type.
 - **Takes the mouse too** — Scroll through clips with the wheel, click the one you want, right-click for every action, and rest the pointer on anything for a tooltip. Only while the overlay is open.

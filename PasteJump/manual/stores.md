@@ -28,7 +28,7 @@ History stores a flattened record of the same copy — the text, or one image �
 - Clearing history does **not** shorten what `Ctrl`+`V` offers.
 - A clip pushed out of the stack by the count limit is still in history. You can find it and copy it back, but what comes back is the flattened version.
 - **Copy** in the history window puts the entry on the clipboard *and* adds it to the stack as the newest clip, so `Ctrl`+`V` offers it first. That is what makes an archive worth having rather than merely searchable. Formatting survives only while a clip is still in the stack.
-- **Copy** in the Clips view replays every format and moves that clip to the front — the same thing `M` does during the gesture.
+- **Copy** in the Clips view replays every format and moves that clip to the front, as `M` does during the gesture. A clip of another [channel](channels.md) stays where it is, and a copy of it goes to the front of the one `Ctrl`+`V` opens on.
 
 > **Note**
 >

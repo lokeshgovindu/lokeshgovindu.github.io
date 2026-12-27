@@ -22,7 +22,7 @@ Deliberate. Only `Ctrl`+`V` opens the gesture, and any extra modifier is left to
 
 Three likely causes:
 
-- **The window is running as administrator.** A non-elevated keyboard hook cannot see keystrokes in elevated windows, so the gesture cannot start there. This is a Windows security boundary, not a setting.
+- **The window is running as administrator.** A non-elevated keyboard hook cannot see keystrokes in elevated windows, so the gesture cannot start there. **Always Run as Administrator** on the tray menu gets past that.
 - **Another program's hook is ahead of ours.** As above.
 - **Security policy is intercepting that application's keyboard.** See the next section.
 
@@ -91,13 +91,16 @@ PasteJump keeps a one-line-per-decision account of what capture did, in `logs\ca
 | **STORED clip …** | A new clip was added. |
 | **ENRICHED clip …** | The same copy was published again with more formats, so the clip was upgraded in place. |
 | **SUPPRESSED as a repeat** | You copied the same thing twice; this is what shows the "Same as the last copy" notice. |
-| **skipped: …** | An excluded application, our own write, or a failed read. |
+| **read … nothing read** | Another program had the clipboard open, or was too slow to hand over what is on it. It is tried again. |
+| **skipped: …** | An excluded application, a copy marked as private, or our own write. |
 | **UNEXPECTED …** | Something went wrong that PasteJump has no answer for, such as a full disk. It carries on, and this line is the one to send when reporting it. |
 | **settings: NOT SAVED** | The settings file could not be written. What you changed applies until PasteJump closes. |
 
+`logs\gesture.log` beside it is the same for the keyboard and the mouse: what the gesture did with `V`, `Ctrl`, `Shift`, `Alt` and the Windows key, and in which program. Any other key is written down only as *other*, so nothing you typed can be read from it. Both files start again when they are full, at 512 KB and 2 MB.
+
 ## A clip says `[binary: something]`
 
-That is a clip which is not text, an image or files, and the name is the clipboard format it holds. A common one is `System.Drawing.Bitmap`, which means the program put a .NET object on the clipboard instead of a picture — PasteJump stored faithfully what it was given, and the format name is there so the reason is visible on the row rather than only in the database.
+That is a clip which is not text, a picture or files, and the name is the clipboard format it holds: something one program copies for itself or its own kind, such as shapes in a drawing. PasteJump cannot show it, but it is kept as it was given, and pasting it hands it back to a program that understands it.
 
 ## A copy was not recorded
 
@@ -119,11 +122,7 @@ Check the tray icon. Blue with pause bars means capture is paused; grey means Pa
 
 ![The start-up notice reporting that capture is paused](../help/images/startup-notice-paused.png)
 
-And if the whole program was switched off, it says that instead, naming what it means for the chord:
-
-![The start-up notice reporting that PasteJump is disabled](../help/images/startup-notice-disabled.png)
-
-Both are undone from the tray menu, where the row that switches the state back on is shown in bold:
+Disabling does not: PasteJump always starts switched on. Both are undone from the tray menu, where the row that switches the state back on is shown in bold:
 
 ![The tray menu, showing Pause Capture and Disable PasteJump](../help/images/tray-menu.png)
 
@@ -141,6 +140,23 @@ PasteJump keeps a copy of its database for each of the last seven days in `data\
 
 Clips copied after that backup was taken are not in it. Pictures are not part of the backup, but they are not lost either: they live in `data\blobs`, which a restore leaves alone, so a restored clip's picture is still there.
 
+## What a message means
+
+| Message | What to do |
+| --- | --- |
+| **The clips cannot be reached** | The folder they are kept in is on a drive that is not connected, or cannot be written to. Connect it and choose OK. PasteJump does not start without it, since an empty stack from somewhere else would look as though everything was lost. |
+| **There are no clips where you keep them** | The folder you chose for them is empty. It has been moved or renamed, or another drive has its letter now. Put it back and choose OK. Cancel starts with no clips, in that folder; the ones you had are still wherever the folder went. |
+| **PasteJump cannot tell where your clips are** | `data-location.json`, beside `PasteJump.exe`, is damaged or in use by another program. If you edited it by hand, a folder is written with two backslashes: `D:\\Clips`. Put it right and choose OK. |
+| **The settings cannot be reached** | The same for the settings, when they are kept apart from the clips. Cancel starts PasteJump with the default ones. Yours are not touched, and are back once PasteJump is started with that drive connected. |
+| **Some settings could not be read** | What could be read is used, and the rest is at its default, so look through Settings. No clips are deleted because of it. The message says what becomes of the file: a damaged one is kept under another name when the settings are next saved, and one that could not even be opened is left as it is. |
+| **The settings could not be saved** | They apply until PasteJump closes. Usually the disk is full, or the file is read-only. After **The settings cannot be reached** it means that your own are not written over: start PasteJump again. |
+| **PasteJump reconnected its keyboard** | Nothing. On a very busy PC Windows can stop sending PasteJump the keys; it noticed, and `Ctrl`+`V` works again. Said once each time it runs. |
+| **PasteJump ran into a problem** | Something failed that it has no better answer for. It carries on. If it keeps happening, the capture log above has the line to send. |
+
+## PasteJump is gone after an update was cut off
+
+The last step of an update takes under a second. If the power fails in it, `PasteJump.exe` may be missing, or not start. Your clips and settings are not touched by an update. In PasteJump's folder is one called `.update`: copy everything that is in its `incoming` folder into PasteJump's own, replacing what is there. That completes the update. Or download PasteJump again and unzip it there.
+
 ## Where the data is
 
-`data\pastejump.db` and `data\blobs`, beside the executable by default, or under `%LOCALAPPDATA%\PasteJump` if you moved them. The settings are `PasteJump.json` in whichever location **Store Settings In** names; the two pointers themselves live in `data-location.json` beside the executable. The Advanced tab shows all of these resolved.
+`data\pastejump.db` and `data\blobs`, beside the executable by default, or under `%LOCALAPPDATA%\PasteJump` if you moved them there or PasteJump cannot write to its own folder. The settings are `PasteJump.json` in whichever location **Store Settings In** names; the two pointers themselves live in `data-location.json` beside the executable. The Advanced tab shows all of these resolved.

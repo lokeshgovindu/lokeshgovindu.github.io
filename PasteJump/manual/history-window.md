@@ -28,7 +28,7 @@ Clips view adds a **Pin** button and renames **Clear History** to **Clear Clips*
 | **Copy** | Puts the selected entry back on the clipboard **and** adds it to the stack as the newest clip, so `Ctrl`+`V` offers it first. `Enter`, or a double-click, does the same. With **more than one row selected** it reads **Copy Joined** instead — see below. |
 | **Delete** | Removes the selected rows from whichever store is shown. The `Delete` key does the same. |
 | **Remove Duplicates** | Collapses entries that are an exact duplicate of another, keeping one of each. Acts on the store being shown. See below. |
-| **Clear History / Clear Clips** | Empties the store being shown. Asks first, and says plainly that the other store is not affected. |
+| **Clear History / Clear Clips** | Empties the store being shown — all of it, whatever the search box and the filters leave on show. Pinned clips stay. Asks first, and says plainly that the other store is not affected. |
 
 ## Joining several entries into one
 
@@ -47,7 +47,7 @@ Select several rows — `Ctrl`+click, or `Shift`+click for a run — and Copy ch
 - **Images are left out** — And counted, so the status line can say so. Two pictures cannot be concatenated into one, and a file copy *does* join — its text is the paths, which is one of the more useful cases.
 - **Double-click still copies one** — A plain click collapses the selection to the row under the pointer, so by then there is only one row and joining cannot be what was meant.
 
-The same thing works during the gesture, without opening this window: press `J` to mark clips and release `Ctrl`. See [the gesture](gesture.md).
+The same thing works during the gesture, without opening this window, once you have given it a letter on the Keys tab of Settings: mark the clips and release `Ctrl`. See [the gesture](gesture.md).
 
 ## Size and layout are remembered
 
@@ -73,7 +73,7 @@ In the search box, `from:excel` does the same and goes with other words: `from:e
 
 ## Showing one channel
 
-Once you have added a [channel](channels.md), the Clips view gains a list of them in the toolbar. It opens on the channel new copies go to, which is what `Ctrl`+`V` opens on too, and **All channels** shows the lot. **Clear Clips** clears what is on show and no more, and asks first, naming it. Looking at a channel here does not change where copies go. Copying a clip of another channel leaves it there and adds it to the one `Ctrl`+`V` opens on, so that is what you paste next.
+Once you have added a [channel](channels.md), the Clips view gains a list of them in the toolbar. It opens on the channel new copies go to, which is what `Ctrl`+`V` opens on too, and **All channels** shows the lot. **Clear Clips** clears the channel on show and no other, and asks first, naming it. Looking at a channel here does not change where copies go. Copying a clip of another channel leaves it there and adds it to the one `Ctrl`+`V` opens on, so that is what you paste next.
 
 ![The history window in the Clips view, with a list of channels in the toolbar](../help/images/history-channels.png)
 
@@ -95,11 +95,11 @@ Right-clicking a row opens a menu of the things that apply to it:
 
 Right-clicking a row that is not part of the selection selects it first, so the menu always acts on what you pointed at. Right-clicking *inside* a selection of several rows leaves that selection alone.
 
-Everything in the menu is also a button or a control in the toolbar. Nothing is reachable only by right-clicking.
+Everything in the menu is also a button or a control in the toolbar, except **Move to Channel**. During the gesture that is `N`.
 
 ## Searching
 
-The box on the right filters the list as you type, with a ✕ at its end to clear it. `Ctrl`+`K`, `Ctrl`+`E` or `Ctrl`+`F` jumps to it; `Esc` clears it. History search is full-text and matches on word prefixes, so `conn` finds `connection`. Symbols, emoji, and Chinese, Japanese or Thai text are found anywhere in an entry.
+The box on the right filters the list as you type, with a ✕ at its end to clear it. `Ctrl`+`K`, `Ctrl`+`E` or `Ctrl`+`F` jumps to it; `Enter` goes from it to the list; `Esc` clears it, and closes the window when it is empty. History search is full-text and matches on word prefixes, so `conn` finds `connection`. Symbols, emoji, and Chinese, Japanese or Thai text are found anywhere in an entry.
 
 The status line at the bottom says how many rows are shown against how many exist, and says so explicitly when it is showing a subset rather than leaving two numbers to be compared. How many rows are loaded at once is under **Settings, History**.
 
@@ -113,13 +113,13 @@ The line above the preview carries the facts — **#18 · Image · 895 × 462 ·
 
 ### Zooming a picture
 
-A picture opens **fitted** to the pane and never enlarged beyond its own size, so what you see is what was copied. The row of controls underneath changes that.
+A picture opens **fitted** to the pane: made smaller if it has to be, never larger than it is. The row of controls underneath changes that.
 
 | Control | What it does |
 | --- | --- |
 | **Fit** | Back to fitting the pane. Also `0`. |
-| **100%** | One screen pixel per image pixel, which is the setting to judge sharpness by. Also `1`, or a double-click on the picture. |
-| **− / +** | Out and in, a quarter at a time, starting from whatever you are looking at. |
+| **100%** | One screen pixel per image pixel, which is the setting to judge sharpness by. Also `1`. A double-click on the picture goes between this and Fit. |
+| **− / +** | Out and in, a quarter at a time, starting from whatever you are looking at. The keys `−` and `+` do the same. |
 | **Ctrl + scroll** | Zooms around the pointer, so the detail under it stays under it. |
 | **drag** | Pans, whenever the picture is larger than the pane. The pointer becomes a hand when there is something to move, so you can tell before you try. |
 
@@ -127,12 +127,12 @@ The readout on the right says the scale in force — **Fit · 83%** while fittin
 
 ## Removing duplicates
 
-Importing from Clipjump was not idempotent before this version: the dialog said entries already imported were skipped, and nothing checked. Anyone who ran the import more than once has a copy of every entry per run — four runs meant four of everything.
+In its first versions PasteJump imported from Clipjump again what was there already: the dialog said such entries were skipped, and nothing checked. Anyone who ran the import more than once has a copy of every entry per run — four runs meant four of everything.
 
 **Remove Duplicates** repairs that. It asks first, and it is precise about what counts as a duplicate:
 
 - **In History** — An entry is judged by its timestamp, its kind, its text *and* its image. Two screenshots taken in the same second are therefore not mistaken for one another, even though both preview as `[image]`. The oldest of each set is kept, because a history entry is a record of when something was copied.
-- **In Clips** — A clip is judged by its content, which is the same test the gesture uses to recognise a re-copy. The newest of each set is kept, and a pinned clip always wins — its position in the stack is what you navigate by, and a pin is a deliberate act.
+- **In Clips** — A clip is judged by its content, which is the same test the gesture uses to recognise a re-copy. The newest of each set is kept, and a pinned clip always wins — its position in the stack is what you navigate by, and a pin is a deliberate act. Every channel is gone through, each by itself, and not only the one on show.
 
 ![The Remove Duplicates confirmation, with the Ignore time option](../help/images/remove-duplicates.png)
 
@@ -142,7 +142,11 @@ Importing from Clipjump was not idempotent before this version: the dialog said 
 
 It removes far more than the ordinary sweep, since a phrase you paste every day collapses to a single entry, which is why it is not the default. It applies to history only: a clip is judged by content already, so the confirmation for **Clips** does not offer the choice at all.
 
-Imports from this version onwards cannot create duplicates in the first place, so this is a repair tool rather than routine maintenance. Running it on a healthy store reports that it found nothing.
+Imports no longer create duplicates in the first place, so this is a repair tool rather than routine maintenance. Running it on a healthy store reports that it found nothing.
+
+## Sorting
+
+Click a column's heading to sort by it, and again to turn the order round. This is how the largest entries are found, or everything of one kind. It lasts until the window closes.
 
 ## Row density
 
