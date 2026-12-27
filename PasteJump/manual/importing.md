@@ -15,7 +15,7 @@ On first run PasteJump looks for a Clipjump installation and offers to import. Y
 ## What comes across
 
 - **History** — Every entry, with its original timestamp, and images with their picture. Imported rows are tagged `clipjump-12.5` so they can be told apart from your own later.
-- **Clips** — The clip files, newest first and capped at your **Clips Kept in the Stack** setting, so imported clips can actually be pasted with the gesture rather than only searched.
+- **Clips** — The clip files, newest first, so imported clips can actually be pasted with the gesture rather than only searched. They go behind the clips you have, and only as many as your **Clips Kept in the Stack** setting leaves room for; the summary says how many were left out.
 
 > **Note**
 >
@@ -23,7 +23,7 @@ On first run PasteJump looks for a Clipjump installation and offers to import. Y
 
 ## Running it more than once is safe
 
-An entry already imported is recognised and left alone, so a second run adds nothing and the summary reports those as *already present* rather than as failures. That also makes a cancelled import resumable: run it again and it picks up where it stopped.
+An entry or a clip already imported is recognised and left where it is, so a second run adds nothing and the summary reports those as *already present* rather than as failures. That also makes a cancelled import resumable: run it again and it picks up where it stopped.
 
 > **Warning**
 >

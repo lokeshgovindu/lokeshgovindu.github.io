@@ -29,6 +29,10 @@
         <param name="Local" value="mouse.html">
         </OBJECT>
     <LI> <OBJECT type="text/sitemap">
+        <param name="Name" value="Channels and secrets">
+        <param name="Local" value="channels.html">
+        </OBJECT>
+    <LI> <OBJECT type="text/sitemap">
         <param name="Name" value="Clips and history">
         <param name="Local" value="stores.html">
         </OBJECT>

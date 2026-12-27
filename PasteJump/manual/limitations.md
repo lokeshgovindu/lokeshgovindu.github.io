@@ -21,7 +21,7 @@
 
 Clipjump had these. They were audited and dropped rather than missed:
 
-- **Channels** — multiple independent clipboard stacks — and the Channel Organizer. Consequently `PitSwap` does not exist and the `X` cycle has no Move or Copy stages, since those moved clips *between* channels. Clipjump's `Up` and `Down` were channel keys; with channels gone they were free, and here they step through clips instead.
+- **`PitSwap`**, and the Move and Copy stages of the `X` cycle. [Channels](channels.md) themselves are here, on `Tab` and `N`: Clipjump's `Up` and `Down` were its channel keys, and here those step through clips. A channel that new copies do not go to does what Clipjump's `pit` and its `_` channels were for.
 - **The plugin system** and its public messaging API. Replaced by five built-in paste formats.
 - **Localisation.** English only.
 - **Action Mode**, copy-file-path, hold-clip, one-time-stop and incognito. A per-process ignore list covers the case that actually matters — see **Settings, Excluded Apps**.

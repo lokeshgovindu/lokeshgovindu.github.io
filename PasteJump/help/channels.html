@@ -1,0 +1,168 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Channels and secrets</title>
+<meta name="description" content="A channel is a separate stack of clips. Keep work apart from everything else, or keep the snippets you paste every week where new copies cannot bury them. Secrets are a channel of their own:&#x2026;">
+<link rel="stylesheet" type="text/css" href="styles.css">
+<link rel="stylesheet" type="text/css" href="../site-nav.css">
+<link rel="icon" type="image/png" sizes="256x256" href="../pastejump-256.png">
+<script src="../site-shots.js" defer></script>
+</head>
+<body>
+<nav class="site-toc">
+  <a class="brand" href="../index.html">
+    <img src="../pastejump-256.png?v=301ec00a" alt="" width="32" height="32">
+    <b>PasteJump<span>Clipboard manager</span></b>
+  </a>
+  <ol>
+      <li><a href="overview.html">PasteJump</a></li>
+      <li><a href="getting-started.html">Getting started</a></li>
+      <li><a href="gesture.html">The gesture</a></li>
+      <li><a href="views.html">The overlay&#x27;s views</a></li>
+      <li><a href="mouse.html">Using the mouse</a></li>
+      <li><a href="channels.html" aria-current="page">Channels and secrets</a></li>
+      <li><a href="stores.html">Clips and history</a></li>
+      <li><a href="history-window.html">The history window</a></li>
+      <li><a href="themes.html">Themes</a></li>
+      <li><a href="settings.html">Settings</a></li>
+      <li><a href="tray-icon.html">The tray icon</a></li>
+      <li><a href="settings-reference.html">Settings reference</a></li>
+      <li><a href="importing.html">Importing from Clipjump</a></li>
+      <li><a href="coexisting.html">Another clipboard manager</a></li>
+      <li><a href="troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="limitations.html">Limits and omissions</a></li>
+  </ol>
+  <div class="away">
+    <a href="../about.html">About &amp; contact</a>
+    <a href="https://sourceforge.net/projects/pastejump/files/latest/download" target="_blank" rel="noopener">Download the latest release</a>
+    <a href="https://sourceforge.net/projects/pastejump/files/" target="_blank" rel="noopener">All files and checksums</a>
+    <a href="https://sourceforge.net/projects/pastejump/" target="_blank" rel="noopener">The project on SourceForge</a>
+    <a href="https://sourceforge.net/p/pastejump/tickets/" target="_blank" rel="noopener">Report a problem</a>
+  </div>
+</nav>
+<main>
+
+<h1>Channels and secrets</h1>
+<p class="lead">A channel is a separate stack of clips. Keep work apart from everything else, or keep the snippets you
+paste every week where new copies cannot bury them. Secrets are a channel of their own: passwords, encrypted, shown by
+name only.</p>
+
+<p>There is one channel, <b>Default</b>, until you add another, and until then nothing on the overlay mentions them.
+Add one from <b>Channels and Secrets&hellip;</b> on the <a href="tray-icon.html">tray menu</a>.</p>
+
+<h2 id="switching">Going from one to another</h2>
+
+<table>
+<tr><th>Key</th><th>Action</th></tr>
+<tr><td class="key">Tab</td><td>Show the next channel, and round again. Works while searching too, keeping what you
+typed.</td></tr>
+<tr><td class="key">N</td><td>Move this clip to the next channel and follow it there. Press again to move it on. The
+letter can be changed on the Keys tab of Settings.</td></tr>
+</table>
+
+<p>The channel's name is on the overlay's top line. An empty channel says so, and letting go of <code>Ctrl</code>
+there pastes whatever is on the Windows clipboard, so a plain <code>Ctrl</code>+<code>V</code> still works.</p>
+
+<div class="shot shot-inline">
+<img src="images/overlay-channel.png?v=9f4005c6" alt="The overlay with the name Snippets, and the key Tab beside it, on its top line">
+<p>The channel on show, and the key for the next one.</p>
+</div>
+
+<h2 id="kinds">Two kinds of channel</h2>
+
+<p>When you add a channel you choose whether new copies go to it.</p>
+
+<table>
+<tr><th>New copies go here</th><th>What it is for</th></tr>
+<tr><td class="name">On</td><td>A second working stack. Once you switch to it, what you copy lands in it and the next
+<code>Ctrl</code>+<code>V</code> opens on it, until you switch away. Only the channel you finish on counts: going
+past one on the way to another changes nothing.</td></tr>
+<tr><td class="name">Off</td><td>A collection, such as snippets. You visit it to paste; the next
+<code>Ctrl</code>+<code>V</code> is back where you were. Clips get in only when you move them in with
+<code>N</code> or from the history window, and the limit on the number of clips never removes any.</td></tr>
+</table>
+
+<p>Once there is more than one channel, the copy notification says which one a copy went to, and so does resting the
+pointer on the tray icon.</p>
+
+<div class="shot">
+<img src="images/channel-editor.png?v=293ca02c" alt="The channel dialog: a name, and whether new copies go to the channel">
+<p>A name, and the one question that decides which kind it is.</p>
+</div>
+
+<h2 id="managing">Managing channels</h2>
+
+<div class="shot">
+<img src="images/channels-window.png?v=b38b2f6f" alt="The Channels window: a list of channels on the left and a list of secrets on the right, each with its own buttons">
+<p>Channels on the left, secrets on the right. The one new copies go to now says so.</p>
+</div>
+
+<p>The Channels window adds, renames and removes them. <b>Removing a channel does not remove its clips</b>: they go to
+the front of Default. If that takes Default over its limit on the number of clips, its oldest ones go, and you are told
+how many before you agree. The same if you let new copies go to a collection that already holds more than the limit, or
+move several clips to a channel that has no room for them. In the <a href="history-window.html">history window</a> the
+Clips view shows one channel at a time, chosen
+beside the kind filter, and right-clicking a selection offers <b>Move to Channel</b>. History itself is one record of
+everything copied, whichever channel it went to.</p>
+
+<h2 id="secrets">Secrets</h2>
+
+<p>For passwords and anything else you paste but would rather not see. Add one in the same window: a name, and the
+password. It then has a place at the end of the round <code>Tab</code> makes. The overlay shows the name and a row of
+dots, always eight, so the length is not given away either. Search finds a secret by its name.</p>
+
+<table>
+<tr><td class="name">Kept encrypted</td><td>With your Windows login. The database, its daily backups, and any copy of
+them are useless to another Windows account or on another PC. The names are <i>not</i> encrypted.</td></tr>
+<tr><td class="name">One line</td><td>Up to 8,192 characters, but on one line. Pasting more than one into the box is
+refused and says so, rather than keeping the first and losing the rest.</td></tr>
+<tr><td class="name">Never copied in</td><td>Copying something never adds it to the secrets, and a secret is never in
+the clips, the history or the search index.</td></tr>
+<tr><td class="name">Taken back</td><td>Pasting puts it on the clipboard for three seconds, marked so that Windows'
+own clipboard history and other clipboard programs leave it alone. Then what was there before comes back. If you have
+copied something else by then, that is left as it is. If what was there before was itself a password from a password
+manager, it is cleared after another thirty seconds, since the manager can no longer do that itself. A copy from a
+private browser window looks the same to PasteJump, so that is cleared too.</td></tr>
+<tr><td class="name">By hand</td><td><code>S</code> puts it on the clipboard for thirty seconds, to paste
+yourself.</td></tr>
+<tr><td class="name">Never by accident</td><td>The gesture always opens on your clips, never on the secrets, even
+straight after you have pasted one. A secret cannot be deleted, edited or exported from the overlay.</td></tr>
+</table>
+
+<div class="shot shot-inline">
+<img src="images/overlay-secret.png?v=a714b18d" alt="The overlay on a secret: its name, and a row of eight dots">
+<p>What the overlay shows of a secret: its name, and eight dots whatever the password.</p>
+</div>
+
+<div class="shot">
+<img src="images/secret-editor.png?v=8efa1d46" alt="The secret dialog: a name, a password box and a box to show what is typed">
+<p>The password is hidden as you type it unless you ask, and an existing one is never shown.</p>
+</div>
+
+<div class="warn">
+<p><b>This is not a password manager.</b> The encryption keeps a stolen copy of the database closed. It cannot keep out
+a program running as you, which can ask Windows for the same key. And there is no way to carry secrets to another PC or
+to recover them after Windows is reinstalled, so do not let this be the only place a password is written down.</p>
+</div>
+
+<h2 id="private">Copies marked private</h2>
+
+<p>KeePass, KeePassXC and Bitwarden's desktop program mark what they copy, asking not to have it kept. PasteJump
+respects that and records nothing: no clip, no history, no notification. Browsers put a similar mark on what is copied
+in a private window, so those copies are left out too. The setting is <b>Leave Out Copies Marked as Private</b>, on the
+Capture tab. A program that does not mark its copies &mdash; some browser extensions do not &mdash; can be named on the
+<a href="settings.html">Excluded Apps</a> tab instead.</p>
+
+<p><b>You can still paste it.</b> A copy that was left out, for either reason, comes first when the overlay opens: it says
+<i>On the clipboard</i> and which program it came from, with dots in place of the text. So <code>Ctrl</code>+<code>V</code>
+pastes what you have just copied, as it always does. It is gone as soon as something else is copied.</p>
+
+<div class="shot shot-inline">
+<img src="images/overlay-unrecorded.png?v=6f7f76ff" alt="The overlay saying On the clipboard, copied in keepass.exe, not recorded, with a row of dots">
+<p>A copy that was left out, first in the overlay and ready to paste.</p>
+</div>
+
+
+</main>
+</body>
+</html>

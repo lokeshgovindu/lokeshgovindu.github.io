@@ -49,11 +49,11 @@ One tap of `V` with `Ctrl` held is an ordinary paste, exactly as before, so the 
 
 ## Where your clips are kept
 
-In a `data` folder **beside the executable**, so a copy on a USB stick carries its own history, and deleting the folder PasteJump lives in takes the history with it. If the program folder is not writable — which is what unzipping under `C:\Program Files` means in practice — choose a different location under **Settings, System**. [Clips and history](stores.md) explains the two places what you copy is kept, which is the easiest thing here to confuse.
+In a `data` folder **beside the executable**, so a copy on a USB stick carries its own history, and deleting the folder PasteJump lives in takes the history with it. If that folder cannot be written to — which is what unzipping under `C:\Program Files` means in practice — PasteJump keeps them in your user profile instead. You can choose another place under **Settings, System**. [Clips and history](stores.md) explains the two places what you copy is kept, which is the easiest thing here to confuse.
 
 ## Starting it with Windows
 
-**Use the tray menu's *Run at Startup*** rather than putting a shortcut in the Startup folder. It registers a scheduled task, and that is also what makes *Always Run as Administrator* possible without a UAC prompt at every sign-in. Both are ticked items in the menu, so they answer the question as well as setting it — see [The tray icon](tray-icon.md).
+**Use the tray menu's *Run at Startup***, which puts a shortcut in your Startup folder and takes it out again. *Always Run as Administrator*, below it, uses a scheduled task instead, because a shortcut would bring up a UAC prompt at every sign-in. Both are ticked items in the menu, so they answer the question as well as setting it — see [The tray icon](tray-icon.md).
 
 ## Coming from Clipjump
 

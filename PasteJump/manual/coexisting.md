@@ -35,4 +35,4 @@ Two settings exist that would give each program a chord of its own, and they fix
 
 If you are not sure which program is interfering, choose **Disable PasteJump** from the tray menu. That uninstalls the keyboard hook and releases the history hotkey, so `Ctrl`+`V` behaves exactly as if PasteJump were not running — while leaving it available to re-enable from the same menu.
 
-Note that **Pause capture** is a different thing: it stops recording but the gesture still works. The tray icon distinguishes the two, amber for paused and grey for disabled.
+Note that **Pause capture** is a different thing: it stops recording but the gesture still works. The tray icon distinguishes the two, blue for paused and grey for disabled.

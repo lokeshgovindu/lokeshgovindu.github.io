@@ -20,6 +20,7 @@
       <li><a href="gesture.html">The gesture</a></li>
       <li><a href="views.html">The overlay&#x27;s views</a></li>
       <li><a href="mouse.html">Using the mouse</a></li>
+      <li><a href="channels.html">Channels and secrets</a></li>
       <li><a href="stores.html">Clips and history</a></li>
       <li><a href="history-window.html">The history window</a></li>
       <li><a href="themes.html">Themes</a></li>
@@ -57,6 +58,33 @@ does, because it is the menu's default item.</td></tr>
 the menu, open Settings, or do nothing. <b>Right-clicking always opens the menu</b> whatever that is set to,
 which is the one convention every tray program shares and the way back from any choice made there.</p>
 
+<h2>Pointing at it</h2>
+
+<p>Rest the pointer on the icon and a small window says how things are, without a click:</p>
+
+<div class="shot shot-inline">
+<img src="images/tray-popup.png?v=5488483e" alt="The window the tray icon opens: the version, watching the clipboard, and lines for Ctrl+V, the newest clip, today, history, channels and secrets">
+<p>What resting the pointer on the icon shows.</p>
+</div>
+
+<table>
+<tr><th>Line</th><th>What it tells you</th></tr>
+<tr><td class="name">PasteJump and its version</td><td>All four parts, as a bug report needs it.</td></tr>
+<tr><td class="name">Watching the clipboard</td><td>Or <b>Paused</b> or <b>Disabled</b>, with how to switch it back on. Also
+says when PasteJump is running as administrator.</td></tr>
+<tr><td class="name">Ctrl+V</td><td>How many clips your key reaches now &mdash; and in which
+<a href="channels.html">channel</a>, once there is more than one.</td></tr>
+<tr><td class="name">Newest clip</td><td>When it was copied, what kind it is and from which program: the quickest way to
+see that copies are arriving.</td></tr>
+<tr><td class="name">Today, History</td><td>Copies made since midnight, and how many entries the history holds, with its
+shortcut if you have set one. Not shown when no history is kept.</td></tr>
+<tr><td class="name">Channels, Secrets</td><td>How many clips are in each, and how many secrets there are, once you have
+any.</td></tr>
+</table>
+
+<p>It never shows <i>what</i> you copied, since it opens whenever the pointer comes to rest there. A screen reader reads a
+shorter version of the same.</p>
+
 <h2>What the colour means</h2>
 
 <p>The icon reports the state by colour <i>and</i> by glyph, so it still reads in greyscale and for anyone who
@@ -64,8 +92,8 @@ would not distinguish the colours:</p>
 
 <table>
 <tr><th>Icon</th><th>Meaning</th></tr>
-<tr><td class="name">Blue</td><td>Running normally: watching the clipboard, and the gesture works.</td></tr>
-<tr><td class="name">Amber, with pause bars</td><td>Capture is paused. Nothing new is recorded, but the
+<tr><td class="name">Orange</td><td>Running normally: watching the clipboard, and the gesture works.</td></tr>
+<tr><td class="name">Blue, with pause bars</td><td>Capture is paused. Nothing new is recorded, but the
 gesture still pastes from the clips already held.</td></tr>
 <tr><td class="name">Grey</td><td>Disabled. The keyboard hook is uninstalled, so
 <code>Ctrl</code>+<code>V</code> passes straight through as if PasteJump were not running.</td></tr>
@@ -82,12 +110,10 @@ nothing is happening.</p>
 <h2>The menu</h2>
 
 <div class="shot">
-<img src="images/tray-menu.png?v=cfe12636" alt="The tray menu, with Run at Startup and Always Run as Administrator ticked">
+<img src="images/tray-menu.png?v=3c94dde4" alt="The tray menu, with Run at Startup and Always Run as Administrator ticked">
 <p>Right-click the icon. The two ticked items are states rather than actions &mdash; the tick is read from the
 machine each time the menu opens, not from a saved preference, so it tells you what is really set up.</p>
 </div>
-
-<table><h2>The menu</h2>
 
 <table>
 <tr><th>Item</th><th>What it does</th></tr>
@@ -96,6 +122,8 @@ machine each time the menu opens, not from a saved preference, so it tells you w
 report.</td></tr>
 <tr><td class="name">Clipboard History&hellip;</td><td>The history window. The default item, so a double-click on the
 icon opens it. See <a href="history-window.html">The history window</a>.</td></tr>
+<tr><td class="name">Channels and Secrets&hellip;</td><td>Adds and removes <a href="channels.html">channels and
+secrets</a>. This is the only way to them until you have a second channel.</td></tr>
 <tr><td class="name">Pause Capture (keep pasting)</td><td>Stops recording new clips; the gesture keeps working
 on the clips already held. Reads <b>Resume Capture</b> while paused, in bold.</td></tr>
 <tr><td class="name">Settings&hellip;</td><td>Every option, tab by tab. See <a href="settings.html">Settings</a>.</td></tr>
@@ -108,9 +136,11 @@ below.</td></tr>
 <tr><td class="name">Disable PasteJump (Ctrl+V passes through)</td><td>Uninstalls the keyboard hook, so the
 chord behaves as it would with PasteJump closed. Reads <b>Enable PasteJump</b> while disabled, in bold.</td></tr>
 <tr><td class="name">Run at Startup</td><td><b>A ticked item</b>, not a command: the tick is the answer to
-"does this start with Windows". It registers a scheduled task rather than a Startup-folder shortcut.</td></tr>
-<tr><td class="name">Always Run as Administrator</td><td><b>Also a ticked item</b>, and the tick is the only
-thing in the program that answers "am I elevated right now". Turning it on needs the privileges it grants, so
+"does this start with Windows". It is a shortcut in your
+Startup folder, or with <b>Always Run as Administrator</b> on, a scheduled task: a shortcut cannot ask for that.</td></tr>
+<tr><td class="name">Always Run as Administrator</td><td><b>Also a ticked item</b>: the tick says that PasteJump
+starts as administrator when you sign in. Whether it is running as administrator <i>now</i> is said by the information
+that appears when the pointer rests on the icon. Turning it on needs the privileges it grants, so
 PasteJump relaunches under a UAC prompt once and the elevated copy registers the task &mdash; one prompt for
 both halves. This is the fix for the case in
 <a href="coexisting.html">Another clipboard manager</a> where <code>Ctrl</code>+<code>V</code> does nothing in
@@ -130,7 +160,7 @@ PasteJump genuinely has two things to switch back on.</p>
 announces itself instead, briefly, in the corner:</p>
 
 <div class="shot shot-inline">
-<img src="images/startup-notice.png?v=28280861" alt="The notice shown when PasteJump starts, naming the version and the paste chord">
+<img src="images/startup-notice.png?v=04870a9e" alt="The notice shown when PasteJump starts, naming the version and the paste chord">
 <p>The version you are running and the chord to paste with. It never takes focus, so it cannot interrupt
 whatever you happen to be typing as you sign in.</p>
 </div>
@@ -173,7 +203,7 @@ program is not something it will do behind your back.</p>
 
 <p><b>Which releases you are offered is a setting</b>, under <b>Settings, System, Update Channel</b> &mdash;
 Stable, Stable (delayed one week), or Developer. The three are described in
-<a href="settings-reference.html">Settings reference</a>.</p>
+<a href="settings.html">Settings</a>.</p>
 
 <div class="note">
 <p><b>Only one copy runs at a time, per signed-in user.</b> Starting PasteJump when it is already running

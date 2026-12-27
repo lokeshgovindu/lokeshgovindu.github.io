@@ -20,6 +20,7 @@
       <li><a href="gesture.html">The gesture</a></li>
       <li><a href="views.html">The overlay&#x27;s views</a></li>
       <li><a href="mouse.html">Using the mouse</a></li>
+      <li><a href="channels.html">Channels and secrets</a></li>
       <li><a href="stores.html">Clips and history</a></li>
       <li><a href="history-window.html">The history window</a></li>
       <li><a href="themes.html">Themes</a></li>
@@ -95,8 +96,8 @@ Paste Mode tab of Settings.</p>
 
 <p><b>The fix is to run PasteJump as administrator.</b> Right-click the tray icon and tick <b>Always Run
 as Administrator</b>. PasteJump asks Windows for permission once, registers a logon task so it starts
-elevated from then on, and restarts itself. The tick is also how you tell at a glance whether it is
-running elevated now.</p>
+elevated from then on, and restarts itself. Rest the pointer on the tray icon to see
+whether it is running as administrator now.</p>
 
 <p>If you would rather not run it elevated, the clipboard history window is unaffected: open it from the
 tray, select the clip you want, press <b>Copy</b>, then paste with your own Ctrl+V in the application. Your
@@ -181,6 +182,10 @@ was upgraded in place.</td></tr>
 <tr><td class="name">SUPPRESSED as a repeat</td><td>You copied the same thing twice; this is what shows the
 &quot;Same as the last copy&quot; notice.</td></tr>
 <tr><td class="name">skipped: &hellip;</td><td>An excluded application, our own write, or a failed read.</td></tr>
+<tr><td class="name">UNEXPECTED &hellip;</td><td>Something went wrong that PasteJump has no answer for, such as a full
+disk. It carries on, and this line is the one to send when reporting it.</td></tr>
+<tr><td class="name">settings: NOT SAVED</td><td>The settings file could not be written. What you changed applies until
+PasteJump closes.</td></tr>
 </table>
 
 <div class="note"><b>What it does not contain</b> Nothing you copied. It records kinds, byte and format counts, the
@@ -207,11 +212,12 @@ Pick a different combination under <b>Settings, Paste Mode, Open History With</b
 <h2>PasteJump will not start, or seems to start and vanish</h2>
 
 <p>An instance is already running &mdash; check the notification area. A second copy would install a
-second keyboard hook and fight the first over the clipboard, so it exits quietly instead.</p>
+second keyboard hook and fight the first over the clipboard, so it closes again, and the one that is running shows a
+brief notification saying so.</p>
 
 <h2>Nothing is being recorded at all</h2>
 
-<p>Check the tray icon. Amber with pause bars means capture is paused; grey means PasteJump is disabled.
+<p>Check the tray icon. Blue with pause bars means capture is paused; grey means PasteJump is disabled.
 Also check <b>Watch the Clipboard</b> under <b>Settings, Capture</b>, and whether the application you are
 copying from is on the <b>Excluded Apps</b> list.</p>
 
@@ -219,19 +225,19 @@ copying from is on the <b>Excluded Apps</b> list.</p>
 shown at start-up says so rather than simply reporting that PasteJump is running:</p>
 
 <div class="shot shot-inline">
-<img src="images/startup-notice-paused.png?v=c041f497" alt="The start-up notice reporting that capture is paused">
+<img src="images/startup-notice-paused.png?v=7dc99253" alt="The start-up notice reporting that capture is paused">
 </div>
 
 <p>And if the whole program was switched off, it says that instead, naming what it means for the chord:</p>
 
 <div class="shot shot-inline">
-<img src="images/startup-notice-disabled.png?v=36c597f1" alt="The start-up notice reporting that PasteJump is disabled">
+<img src="images/startup-notice-disabled.png?v=faca9441" alt="The start-up notice reporting that PasteJump is disabled">
 </div>
 
 <p>Both are undone from the tray menu, where the row that switches the state back on is shown in bold:</p>
 
 <div class="shot">
-<img src="images/tray-menu.png?v=cfe12636" alt="The tray menu, showing Pause Capture and Disable PasteJump">
+<img src="images/tray-menu.png?v=3c94dde4" alt="The tray menu, showing Pause Capture and Disable PasteJump">
 </div>
 
 <h2>This manual opens with every page blank</h2>

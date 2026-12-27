@@ -20,6 +20,7 @@
       <li><a href="gesture.html">The gesture</a></li>
       <li><a href="views.html">The overlay&#x27;s views</a></li>
       <li><a href="mouse.html">Using the mouse</a></li>
+      <li><a href="channels.html">Channels and secrets</a></li>
       <li><a href="stores.html">Clips and history</a></li>
       <li><a href="history-window.html">The history window</a></li>
       <li><a href="themes.html">Themes</a></li>
@@ -87,7 +88,7 @@ publishes a SHA256 for each file if you want to check what you downloaded agains
 corner:</p>
 
 <div class="shot shot-inline">
-<img src="images/startup-notice.png?v=28280861" alt="The notice shown when PasteJump starts">
+<img src="images/startup-notice.png?v=04870a9e" alt="The notice shown when PasteJump starts">
 <p>The version you are running and the chord to paste with. It never takes focus, so it cannot interrupt what
 you are typing. How often it appears is yours to choose &mdash; see <a href="tray-icon.html">The tray
 icon</a>.</p>
@@ -125,15 +126,15 @@ manual supports what is on it.</p>
 <h2>Where your clips are kept</h2>
 
 <p>In a <code>data</code> folder <b>beside the executable</b>, so a copy on a USB stick carries its own
-history, and deleting the folder PasteJump lives in takes the history with it. If the program folder is not
-writable &mdash; which is what unzipping under <code>C:\Program Files</code> means in practice &mdash; choose
-a different location under <b>Settings, System</b>. <a href="stores.html">Clips and history</a> explains the
+history, and deleting the folder PasteJump lives in takes the history with it. If that folder cannot be
+written to &mdash; which is what unzipping under <code>C:\Program Files</code> means in practice &mdash; PasteJump
+keeps them in your user profile instead. You can choose another place under <b>Settings, System</b>. <a href="stores.html">Clips and history</a> explains the
 two places what you copy is kept, which is the easiest thing here to confuse.</p>
 
 <h2>Starting it with Windows</h2>
 
-<p><b>Use the tray menu's <i>Run at Startup</i></b> rather than putting a shortcut in the Startup folder. It
-registers a scheduled task, and that is also what makes <i>Always Run as Administrator</i> possible without a
+<p><b>Use the tray menu's <i>Run at Startup</i></b>, which puts a shortcut in your Startup folder and takes it out
+again. <i>Always Run as Administrator</i>, below it, uses a scheduled task instead, because a shortcut would bring up a
 UAC prompt at every sign-in. Both are ticked items in the menu, so they answer the question as well as setting
 it &mdash; see <a href="tray-icon.html">The tray icon</a>.</p>
 

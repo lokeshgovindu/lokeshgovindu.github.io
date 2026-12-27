@@ -33,9 +33,10 @@ PasteJump is portable: unzip it and run it. The download to take carries the .NE
 - **[The gesture](gesture.md)** — Every key that works while `Ctrl` is held. The one page worth reading in full.
 - **[The overlay's views](views.md)** — One clip, a list, or thumbnails, and switching between them.
 - **[Using the mouse](mouse.md)** — The wheel, clicking a clip, the right-click menu and tooltips.
+- **[Channels and secrets](channels.md)** — Separate stacks of clips, and passwords you can paste without showing them.
 - **[Clips and history](stores.md)** — PasteJump keeps what you copy in two places. Confusing them is the easiest mistake to make here.
 - **[The history window](history-window.md)** — Searching, copying back, deleting, and removing duplicates.
-- **[Themes](themes.md)** — Nineteen of them, or write your own.
+- **[Themes](themes.md)** — Twenty of them, or write your own.
 - **[Settings](settings.md)** — Every option, tab by tab.
 - **[The tray icon](tray-icon.md)** — The menu, what the colour means, and checking for updates.
 - **[Settings reference](settings-reference.md)** — Every setting by its name in the file, with its default. For editing the JSON by hand.

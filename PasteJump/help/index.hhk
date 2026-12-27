@@ -225,5 +225,37 @@
         <param name="Name" value="restoring from a backup">
         <param name="Local" value="troubleshooting.html">
         </OBJECT>
+    <LI> <OBJECT type="text/sitemap">
+        <param name="Name" value="channels">
+        <param name="Local" value="channels.html">
+        </OBJECT>
+    <LI> <OBJECT type="text/sitemap">
+        <param name="Name" value="Tab, next channel">
+        <param name="Local" value="channels.html">
+        </OBJECT>
+    <LI> <OBJECT type="text/sitemap">
+        <param name="Name" value="N, move to the next channel">
+        <param name="Local" value="channels.html">
+        </OBJECT>
+    <LI> <OBJECT type="text/sitemap">
+        <param name="Name" value="secrets">
+        <param name="Local" value="channels.html">
+        </OBJECT>
+    <LI> <OBJECT type="text/sitemap">
+        <param name="Name" value="passwords">
+        <param name="Local" value="channels.html">
+        </OBJECT>
+    <LI> <OBJECT type="text/sitemap">
+        <param name="Name" value="snippets">
+        <param name="Local" value="channels.html">
+        </OBJECT>
+    <LI> <OBJECT type="text/sitemap">
+        <param name="Name" value="KeePass, private copies">
+        <param name="Local" value="channels.html">
+        </OBJECT>
+    <LI> <OBJECT type="text/sitemap">
+        <param name="Name" value="tooltip, tray icon">
+        <param name="Local" value="tray-icon.html">
+        </OBJECT>
 </UL>
 </BODY></HTML>

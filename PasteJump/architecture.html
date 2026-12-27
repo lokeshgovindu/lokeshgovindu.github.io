@@ -383,8 +383,8 @@ footer {
     <p><strong>The keyboard hook is machine-wide and on a deadline.</strong> A
     <code>WH_KEYBOARD_LL</code> callback blocks every keystroke on the computer until it returns, and
     Windows silently discards a hook that outlives <code>LowLevelHooksTimeout</code> &mdash; leaving an app
-    that looks healthy and has gone deaf. So nothing in the callback sleeps, prompts, parses or draws;
-    it decides, queues, and returns.</p>
+    that looks healthy and has gone deaf. So the hook has a thread of its own, which passes ordinary
+    typing on by itself and asks the UI thread only about keys the gesture may take, for a limited time.</p>
 
     <p><strong>Swallowing a keystroke takes it away from everyone.</strong> With no session open, exactly one
     chord is consumed &mdash; <code>Ctrl</code> plus the trigger &mdash; and nothing else, swept over all 256
@@ -588,7 +588,7 @@ classDiagram
     +PassThroughPaste()
     +ShowOverlay(PasteOverlayModel)
     +HideOverlay()
-    +RequestDeleteAllConfirmation(int, Action)
+    +RequestDeleteAllConfirmation(int, string, Action)
     +NoteClipDeleted()
   }
 
@@ -599,6 +599,10 @@ classDiagram
     +DeleteAllUnpinned()
     +SetPinned(long, bool)
     +MoveToFront(long)
+    +Channels ClipChannel[]
+    +OpenChannel(ClipChannel, bool stay)
+    +EndVisit()
+    +MoveToChannel(long, ClipChannel)
   }
 
   class PasteOverlayModel {
@@ -610,6 +614,8 @@ classDiagram
     +PasteKindFilter KindFilter
     +int MarkedCount
     +bool PopOnPaste
+    +string ChannelName
+    +bool IsSecret
   }
 
   class PasteJumpPasteHost {
@@ -731,6 +737,7 @@ sequenceDiagram
         <tr><td>Settle window, restarting</td><td class="num">120 ms &times; 4</td><td>One copy stored as two clips, or announced as a repeat of itself.</td></tr>
         <tr><td>Sequence number unchanged</td><td class="num">&mdash;</td><td>Paying to open the clipboard for a duplicate notification.</td></tr>
         <tr><td>Excluded process, checked <em>first</em></td><td class="num">&mdash;</td><td>Pulling a password manager's clipboard into memory before deciding to discard it.</td></tr>
+        <tr><td>Marked private by the source, before anything is logged</td><td class="num"><code>PrivateSkipCount</code></td><td>A password from KeePass or Bitwarden stored in the clear, or its length and hash prefix written to <code>capture.log</code>.</td></tr>
         <tr><td>Bookkeeping-only payloads</td><td class="num">2 retries, 350 ms</td><td>An 8-byte <code>DataObject</code> stored as a <code>[binary]</code> clip &mdash; and, worse, promoting an unrelated old blob to the front of the stack.</td></tr>
         <tr><td><code>IsOwnWrite(SelfWriteKey)</code></td><td class="num">5 s TTL</td><td>A paste being captured straight back as a new clip. Content-addressed, so there is no timing race.</td></tr>
         <tr><td><code>IsEchoOfOwnWrite</code></td><td class="num">1 s</td><td>The <em>second</em> notification for one paste falling through to the duplicate branch, which announces itself.</td></tr>
@@ -746,9 +753,10 @@ sequenceDiagram
   <span class="view-label">View 5 &mdash; <span>sequence: the gesture, end to end</span></span>
   <div class="col">
     <h2>From keystroke to paste, and back again</h2>
-    <p>This is the whole product in one diagram. Note where the work happens: the hook thread decides and
-    returns, and every consequence &mdash; the overlay, the clipboard write, the keystroke &mdash; runs on
-    the UI thread through <code>Dispatcher.BeginInvoke</code>. Note also the last two messages: our own
+    <p>This is the whole product in one diagram. Note where the work happens: the hook thread asks and
+    returns the answer, the recognizer and the controller decide on the UI thread, and every consequence &mdash;
+    the overlay, the clipboard write, the keystroke &mdash; comes after the answer, through
+    <code>Dispatcher.BeginInvoke</code>. Note also the last two messages: our own
     paste comes back round as a clipboard change, and the capture path has to recognise it. That return
     edge is where the bug reported this morning lived.</p>
   </div>
@@ -914,6 +922,7 @@ erDiagram
   clip ||--o{ clip_format : "one row per clipboard format"
   clip ||--o{ clip_tag : "tagged"
   tag  ||--o{ clip_tag : "applied to clips"
+  channel ||--o{ clip : "which stack, none for Default"
   history ||--|| history_fts : "FTS5, external content"
   clip {
     INTEGER id PK
@@ -924,6 +933,7 @@ erDiagram
     TEXT source_exe
     INTEGER total_bytes
     TEXT content_hash "identity"
+    INTEGER channel_id FK "0 is Default"
   }
   clip_format {
     INTEGER clip_id FK
@@ -931,6 +941,16 @@ erDiagram
     TEXT format_name
     BLOB data "small payloads inline"
     TEXT blob_hash "large payloads in blobs, deflated"
+  }
+  channel {
+    INTEGER id PK
+    TEXT name
+    INTEGER takes_copies "0 means visited, never captured into"
+  }
+  secret {
+    INTEGER id PK
+    TEXT name "not encrypted"
+    BLOB cipher "DPAPI, this account on this machine"
   }
   history {
     INTEGER id PK
@@ -941,7 +961,7 @@ erDiagram
   }
 </pre>
     </div>
-    <figcaption><b>Format ids are not durable.</b> Ids from <code>RegisterClipboardFormat</code> are stable
+    <figcaption><b>A secret is not a clip.</b> It has a table of its own rather than a flag on <code>clip</code>, because clips are previewed, indexed, hashed, evicted, exported and repaired by a dozen methods, and a flag would have to be honoured by every one of them and by every one added later. <b>Format ids are not durable.</b> Ids from <code>RegisterClipboardFormat</code> are stable
     only for the Windows session, so a payload stores the <em>name</em> and is re-registered on write.
     Persisting the number alone would attach today's bytes to an unrelated format tomorrow.</figcaption>
   </figure>
@@ -990,9 +1010,16 @@ erDiagram
 
   <figure>
     <div class="plate">
-      <img src="images/arch-threads.svg?v=dd6e2406" alt="The hook thread translates the key, runs the recognizer and controller, queues its side effects and returns inside the LowLevelHooksTimeout budget; the UI thread then shows the overlay, writes the clipboard, waits the settle delay and calls SendInput.">
+      <img src="images/arch-threads.svg?v=31fb7e30" alt="The hook thread sorts the key, asks the UI thread when the gesture may take it, and returns inside the LowLevelHooksTimeout budget; the UI thread decides, and afterwards shows the overlay, writes the clipboard, waits the settle delay and calls SendInput.">
     </div>
-    <figcaption><b>The hook decides; the Dispatcher does.</b> A watchdog on a 250&nbsp;ms timer covers the
+    <figcaption><b>Typing never waits for this program.</b> With no session open, <code>KeyRouting</code> lets
+    every key through on the hook thread, except the trigger with <code>Ctrl</code> held. That one, and every key in
+    an open session, is a question to the UI thread (<code>HookQuestion</code>), which has 200&nbsp;ms to begin on it.
+    When it is too busy, the trigger goes on and pastes as it would without PasteJump, and a key pressed in an open
+    overlay is still kept from the program underneath. While it waits, the hook thread goes on serving the hook,
+    because the UI thread may be sending the paste keystroke, and that call returns only when every hook has seen it.
+    Until 2026-12-26 the hook was on the UI thread, and a copy being stored while the disk was busy held up the whole
+    keyboard. A watchdog on a 250&nbsp;ms timer covers the
     case where Windows drops the hook anyway &mdash; and it cannot ask <code>IsInstalled</code>, because a
     discarded hook leaves that reporting <code>true</code> for ever. It reasons from evidence instead: has
     anything been heard since Ctrl went down, and is a session still open while Ctrl is physically up.</figcaption>

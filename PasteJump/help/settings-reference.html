@@ -20,6 +20,7 @@
       <li><a href="gesture.html">The gesture</a></li>
       <li><a href="views.html">The overlay&#x27;s views</a></li>
       <li><a href="mouse.html">Using the mouse</a></li>
+      <li><a href="channels.html">Channels and secrets</a></li>
       <li><a href="stores.html">Clips and history</a></li>
       <li><a href="history-window.html">The history window</a></li>
       <li><a href="themes.html">Themes</a></li>
@@ -58,9 +59,10 @@ wherever you have moved the data location, under <b>Settings, System</b>.
 
 <div class="note">
 <p><b>PasteJump reads the file at start-up and writes it on OK or Apply.</b> So edit it while PasteJump is not
-running, or your change will be overwritten the next time the dialog saves. A value it cannot parse is
-replaced with the default rather than rejected, and a key it does not recognise is ignored and left alone
-&mdash; so an old file from a newer version keeps its unknown keys rather than losing them.</p>
+running, or your change will be overwritten the next time the dialog saves. A value it cannot read takes
+its default, and PasteJump says so when it starts; the others are not affected. The file as you left it is kept as
+<code>PasteJump.json.unreadable</code> the next time the settings are saved. A key it does not recognise is ignored,
+and is gone after the next save.</p>
 </div>
 
 <div class="note">
@@ -70,7 +72,7 @@ is therefore the way to reset one setting, and deleting the whole file resets ev
 
 <!-- BEGIN GENERATED TABLE -->
 
-<p><b>82 settings</b>, grouped by the tab of the Settings dialog each one appears on, and in the dialog's own order.</p>
+<p><b>83 settings</b>, grouped by the tab of the Settings dialog each one appears on, and in the dialog's own order.</p>
 
 <h2>Capture</h2>
 
@@ -81,6 +83,7 @@ is therefore the way to reset one setting, and deleting the whole file resets ev
 <tr><td class="name"><code>MonitorClipboard</code></td><td>bool</td><td><code>true</code></td><td>Watch the clipboard at all.</td></tr>
 <tr><td class="name"><code>AllowDuplicateClips</code></td><td>bool</td><td><i>type default</i></td><td>Record an identical copy as a new clip rather than promoting the existing one.</td></tr>
 <tr><td class="name"><code>StoreImages</code></td><td>bool</td><td><code>true</code></td><td>Store images from the clipboard.</td></tr>
+<tr><td class="name"><code>SkipPrivateCopies</code></td><td>bool</td><td><code>true</code></td><td>Leave out copies the application marked as private, which is how KeePass, Bitwarden and other password managers ask clipboard programs not to keep a password.</td></tr>
 </table>
 
 <h2>History</h2>
@@ -108,7 +111,7 @@ is therefore the way to reset one setting, and deleting the whole file resets ev
 <tr><td class="name"><code>ResetFormatterOnEntry</code></td><td>bool</td><td><i>type default</i></td><td>Revert to the default formatter on each entry.</td></tr>
 <tr><td class="name"><code>DefaultFormatterId</code></td><td>string</td><td><i>computed</i></td><td>Formatter id applied to every paste unless the user cycles it with <code>Z</code>.</td></tr>
 <tr><td class="name"><code>PasteKeystroke</code></td><td>PasteKeystroke</td><td><code>CtrlV</code></td><td>Chord sent to make the target application paste.</td></tr>
-<tr><td class="name"><code>WarnAboutClipboardManagerConflict</code></td><td>bool</td><td><code>true</code></td><td>Offer to switch to Shift+Insert at start-up when another clipboard manager is detected.</td></tr>
+<tr><td class="name"><code>WarnAboutClipboardManagerConflict</code></td><td>bool</td><td><code>true</code></td><td>Say so at start-up when another clipboard manager is running.</td></tr>
 <tr><td class="name"><code>WarnAboutFilteredKeyboard</code></td><td>bool</td><td><code>true</code></td><td>Say so when the keyboard hook is receiving nothing in one application while working in the others.</td></tr>
 <tr><td class="name"><code>TypeOutMaxChars</code></td><td>int</td><td><code>10000</code></td><td>The longest clip the type-out action - unbound by default - will type out, in characters.</td></tr>
 </table>
@@ -172,8 +175,8 @@ is therefore the way to reset one setting, and deleting the whole file resets ev
 <tr><td class="name"><code>PasteSettleDelayMs</code></td><td>int</td><td><code>25</code></td><td>Gap in milliseconds between putting a clip on the clipboard and sending Ctrl+V.</td></tr>
 <tr><td class="name"><code>PasteSettleDelayPerApp</code></td><td>string</td><td><i>empty</i></td><td>Per-application overrides for PasteSettleDelayMs, as <code>name=ms</code> pairs: <code>winword.exe=80;ms-teams.exe=100</code>.</td></tr>
 <tr><td class="name"><code>RunAtLogon</code></td><td>bool</td><td><i>type default</i></td><td>Start with Windows via a shortcut in the user's Startup folder.</td></tr>
-<tr><td class="name"><code>TextEditor</code></td><td>string</td><td><i>computed</i></td><td>External editor used by the <code>H</code> key on a text clip.</td></tr>
-<tr><td class="name"><code>ImageEditor</code></td><td>string</td><td><i>computed</i></td><td>External editor used by the <code>H</code> key on an image clip.</td></tr>
+<tr><td class="name"><code>TextEditor</code></td><td>string</td><td><i>computed</i></td><td>External editor used by the <code>O</code> key on a text clip.</td></tr>
+<tr><td class="name"><code>ImageEditor</code></td><td>string</td><td><i>computed</i></td><td>External editor used by the <code>O</code> key on an image clip.</td></tr>
 <tr><td class="name"><code>HistoryHotkey</code></td><td>string</td><td><i>empty</i></td><td>System-wide hotkey that opens the clipboard history window, e.g. <code>Ctrl+Shift+H</code>.</td></tr>
 </table>
 

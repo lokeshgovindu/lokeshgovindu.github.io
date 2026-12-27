@@ -267,6 +267,7 @@ footer a { color: var(--muted); text-decoration: underline; }
       <li><a href="help/gesture.html">The gesture</a></li>
       <li><a href="help/views.html">The overlay&#x27;s views</a></li>
       <li><a href="help/mouse.html">Using the mouse</a></li>
+      <li><a href="help/channels.html">Channels and secrets</a></li>
       <li><a href="help/stores.html">Clips and history</a></li>
       <li><a href="help/history-window.html">The history window</a></li>
       <li><a href="help/themes.html">Themes</a></li>
@@ -341,7 +342,7 @@ footer a { color: var(--muted); text-decoration: underline; }
             mark and the name, which directly below the hero made the page look as if it had repeated itself.
         -->
         <figure class="demo-gif">
-            <img src="tour.gif?v=5c7cce0c" alt="The overlay stepping back through clips while Ctrl is held, then pasting on release">
+            <img src="tour.gif?v=a51def1b" alt="The overlay stepping back through clips while Ctrl is held, then pasting on release">
             <figcaption>Hold <kbd>Ctrl</kbd>, tap <kbd>V</kbd> to walk back, release to paste. The overlay is
             there so you <em>can</em> look, not because you must.</figcaption>
         </figure>
@@ -370,8 +371,8 @@ footer a { color: var(--muted); text-decoration: underline; }
             history window, the themes and the settings. Generated from the program itself rather than recorded, so what you see is what it does.
         </p>
         <figure class="demo-video">
-            <video controls preload="metadata" poster="help/images/history-window.png?v=6797ca86" width="960">
-                <source src="PasteJump-tour.mp4?v=65f6069e" type="video/mp4">
+            <video controls preload="metadata" poster="help/images/history-window.png?v=c3d43e54" width="960">
+                <source src="PasteJump-tour.mp4?v=46c206ed" type="video/mp4">
                 <p>Your browser cannot play this video.
                    <a href="PasteJump-tour.mp4">Download it instead</a> (2.8 MB, MP4).</p>
             </video>
@@ -437,6 +438,20 @@ footer a { color: var(--muted); text-decoration: underline; }
                 </p>
             </div>
             <div class="card">
+                <h3>Channels</h3>
+                <p>
+                    Separate stacks of clips, one <kbd>Tab</kbd> apart: work and everything else, or a collection of
+                    snippets that new copies never bury. <kbd>N</kbd> moves a clip to the next one.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Passwords, unseen</h3>
+                <p>
+                    Keep a password as a secret: encrypted with your Windows login, shown by name only, and off the
+                    clipboard again three seconds after you paste it. What KeePass and Bitwarden's desktop program copy is not stored.
+                </p>
+            </div>
+            <div class="card">
                 <h3>Paste formats</h3>
                 <p>
                     <kbd>Z</kbd> cycles Original, Plain text, Collapse whitespace, Sentence case and Unindent, so the
@@ -493,7 +508,7 @@ footer a { color: var(--muted); text-decoration: underline; }
 <section>
     <div class="wrap split">
         <figure>
-            <img src="help/images/history-window.png?v=6797ca86" alt="The history window, showing the searchable archive with a preview pane">
+            <img src="help/images/history-window.png?v=c3d43e54" alt="The history window, showing the searchable archive with a preview pane">
             <figcaption>The archive: search, preview, copy back, remove duplicates.</figcaption>
         </figure>
         <div>
@@ -511,7 +526,7 @@ footer a { color: var(--muted); text-decoration: underline; }
 
 <section>
     <div class="wrap">
-        <h2>Nineteen themes, or write your own</h2>
+        <h2>Twenty themes, or write your own</h2>
         <p class="lede">
             Light, Dark, Same&nbsp;as&nbsp;Windows, and eighteen more &mdash; applied as you step through the list, so
             you can see one rather than imagine it. A theme is a small JSON file of named colours that inherits
@@ -520,19 +535,19 @@ footer a { color: var(--muted); text-decoration: underline; }
 
         <div class="gallery">
             <figure>
-                <img src="help/images/theme-catppuccin-mocha.png?v=561cc0e8" alt="PasteJump under the Catppuccin Mocha theme">
+                <img src="help/images/theme-catppuccin-mocha.png?v=17293b01" alt="PasteJump under the Catppuccin Mocha theme">
                 <figcaption>Catppuccin Mocha</figcaption>
             </figure>
             <figure>
-                <img src="help/images/theme-monokai.png?v=1e04c4c3" alt="PasteJump under the Monokai theme">
+                <img src="help/images/theme-monokai.png?v=b2e142e5" alt="PasteJump under the Monokai theme">
                 <figcaption>Monokai</figcaption>
             </figure>
             <figure>
-                <img src="help/images/theme-sepia.png?v=7b53fa13" alt="PasteJump under the Sepia theme">
+                <img src="help/images/theme-sepia.png?v=a159b9b7" alt="PasteJump under the Sepia theme">
                 <figcaption>Sepia</figcaption>
             </figure>
             <figure>
-                <img src="help/images/theme-github-light.png?v=d6163b9c" alt="PasteJump under the GitHub Light theme">
+                <img src="help/images/theme-github-light.png?v=c1bb524a" alt="PasteJump under the GitHub Light theme">
                 <figcaption>GitHub Light</figcaption>
             </figure>
         </div>
@@ -549,7 +564,7 @@ footer a { color: var(--muted); text-decoration: underline; }
     <div class="wrap">
         <h2>Download</h2>
         <p class="lede">
-            Three shapes of the same build. Take the first one unless you have a reason not to.
+            Two shapes of the same build. Take the first one unless you have a reason not to.
         </p>
 
         <div class="scroller">
@@ -562,14 +577,14 @@ footer a { color: var(--muted); text-decoration: underline; }
                 </tr>
                 <tr>
                     <td class="name">…-win-x64-unpacked.zip</td>
-                    <td>The whole program, 254 files, nothing to install. Portable &mdash; put the folder on a USB stick and its data goes with it. <strong>Take this one</strong> unless you have a reason not to.</td>
-                    <td>60&nbsp;MB</td>
+                    <td>The whole program with .NET beside it, nothing to install. Portable &mdash; put the folder on a USB stick and its data goes with it. <strong>Take this one</strong> unless you have a reason not to.</td>
+                    <td>64&nbsp;MB</td>
                     <td>Nothing</td>
                 </tr>
                 <tr>
                     <td class="name">…-win-x64-net10.zip</td>
-                    <td>PasteJump's own files only, 15 of them.</td>
-                    <td>3.3&nbsp;MB</td>
+                    <td>PasteJump's own files only.</td>
+                    <td>4&nbsp;MB</td>
                     <td>.NET 10 Desktop Runtime</td>
                 </tr>
             </table>
@@ -579,8 +594,7 @@ footer a { color: var(--muted); text-decoration: underline; }
             <p style="margin: 0;">
                 <strong>Windows will warn you on first run.</strong> The download is not signed with a paid
                 certificate, so SmartScreen reports an unknown publisher &mdash; choose <em>More info</em> and
-                <em>Run anyway</em>. Every release carries a SHA256 so you can check you got what was published, and
-                the whole source is here to read.
+                <em>Run anyway</em>. Every release carries a SHA256 so you can check you got what was published.
             </p>
         </div>
     </div>
@@ -602,9 +616,10 @@ footer a { color: var(--muted); text-decoration: underline; }
         <div>
             <h2>What you download</h2>
             <p class="lede">
-                One ZIP holding a single self-contained <code>PasteJump.exe</code>, the manual as a
-                <code>.chm</code>, the licence and the third-party notices. No .NET runtime is needed, nothing is
-                installed, and nothing is written outside the folder you unpack it into and your own profile.
+                One ZIP holding a folder: the program with the .NET runtime beside it, the manual as a
+                <code>.chm</code>, the licence and the readme. Nothing has to be installed first, and nothing is written
+                outside the folder you unpack it into and your own profile. The third-party notices are in the program
+                itself, under About.
             </p>
             <p class="lede">
                 Every archive is published with a SHA256 beside it, so what you download can be checked against what
@@ -644,8 +659,10 @@ footer a { color: var(--muted); text-decoration: underline; }
                 for it.
             </p>
             <p class="lede">
-                Password managers are excluded by default, and you can add any program to that list &mdash; while it is
-                in the foreground, nothing is recorded at all.
+                What KeePass, KeePassXC and Bitwarden's desktop program copy is not kept: they mark it as private, and
+                PasteJump respects that. Any other program can be put on a list, and while it is in the foreground
+                nothing is recorded at all. Passwords you want to paste can be kept as secrets, encrypted with your
+                Windows login and shown by name only.
             </p>
         </div>
     </div>

@@ -19,6 +19,7 @@ getting-started.html
 gesture.html
 views.html
 mouse.html
+channels.html
 stores.html
 history-window.html
 settings.html
@@ -32,6 +33,14 @@ limitations.html
 styles.css
 
 images\about.png
+images\tray-popup.png
+images\channels-window.png
+images\channel-editor.png
+images\secret-editor.png
+images\history-channels.png
+images\overlay-channel.png
+images\overlay-secret.png
+images\overlay-unrecorded.png
 images\credits.png
 images\theme-catppuccin-mocha.png
 images\theme-github-light.png
@@ -70,5 +79,10 @@ images\tray-menu.png
 images\history-filtered.png
 images\overlay-key-list.png
 images\overlay-locked.png
+images\action-menu.png
+images\overlay-list.png
+images\overlay-list-beside.png
+images\overlay-thumbnails.png
+images\settings-style.png
 
 [INFOTYPES]

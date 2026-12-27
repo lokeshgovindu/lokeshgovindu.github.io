@@ -20,6 +20,7 @@
       <li><a href="gesture.html">The gesture</a></li>
       <li><a href="views.html">The overlay&#x27;s views</a></li>
       <li><a href="mouse.html">Using the mouse</a></li>
+      <li><a href="channels.html">Channels and secrets</a></li>
       <li><a href="stores.html">Clips and history</a></li>
       <li><a href="history-window.html">The history window</a></li>
       <li><a href="themes.html">Themes</a></li>
@@ -77,7 +78,7 @@ takes you to the control you can actually change.</p>
 <h2>Capture</h2>
 
 <div class="shot">
-<img src="images/settings-capture.png?v=09554a88" alt="The Capture tab of the Settings dialog">
+<img src="images/settings-capture.png?v=bca0f743" alt="The Capture tab of the Settings dialog">
 <p>Recording, and how many clips the gesture can reach.</p>
 </div>
 
@@ -88,18 +89,22 @@ PasteJump inert but resident; the gesture still pastes from clips already held. 
 capture on the tray menu.</td></tr>
 <tr><td class="name">Store Images</td><td>Keep images from the clipboard. Off keeps the database
 small.</td></tr>
+<tr><td class="name">Leave Out Copies Marked as Private</td><td>On &mdash; the default &mdash; respects the mark
+KeePass, Bitwarden and other password managers put on what they copy, and records nothing.
+<code>Ctrl</code>+<code>V</code> still pastes it. See <a href="channels.html#private">Channels and secrets</a>.</td></tr>
 <tr><td class="name">Record a Repeated Copy as a New Clip</td><td>Off &mdash; the default &mdash; means
 re-copying something you already have promotes the existing clip to the front instead of adding a second
 one.</td></tr>
 <tr><td class="name">Clips Kept in the Stack</td><td>How many clips <code>Ctrl</code>+<code>V</code> can
 reach. Pinned clips are exempt. The limit can be switched off, but leaving it on is wise: images arrive
-uncompressed, so a handful of screenshots costs more than thousands of text clips.</td></tr>
+uncompressed, so a handful of screenshots costs more than thousands of text clips. With
+<a href="channels.html">channels</a>, each has this many of its own.</td></tr>
 </table>
 
 <h2>History</h2>
 
 <div class="shot">
-<img src="images/settings-history.png?v=2f227e22" alt="The History tab of the Settings dialog">
+<img src="images/settings-history.png?v=42e42d70" alt="The History tab of the Settings dialog">
 <p>The archive: how long entries are kept, how much of each one, and the Clipjump import.</p>
 </div>
 
@@ -125,9 +130,10 @@ the box restores a new line, since joining with nothing would run the clips toge
 <tr><td class="name">History List Density</td><td>Row spacing in the history window: Compact fits the most rows,
 Roomy is the easiest to hit with a mouse. The same control appears in that window's own toolbar, and each follows
 the other while both are open.</td></tr>
-<tr><td class="name">Ask about importing Clipjump history at start-up</td><td>PasteJump offers the import once, the
-first time it finds a Clipjump installation, then remembers that it asked. Tick this to be asked again next time
-&mdash; useful if the offer was dismissed before you had decided.</td></tr>
+<tr><td class="name">Ask about importing Clipjump history at start-up</td><td>On its very first start,
+while it holds no clips and no history, PasteJump offers to import a Clipjump installation it finds, and then remembers
+that it asked. Tick this to be asked again at the next start. Once there is anything in the clips or the history it is
+not asked, ticked or not: use the button below.</td></tr>
 <tr><td class="name">Import Clipjump History</td><td>See <a href="importing.html">Importing from
 Clipjump</a>.</td></tr>
 </table>
@@ -135,7 +141,7 @@ Clipjump</a>.</td></tr>
 <h2>Paste Mode</h2>
 
 <div class="shot">
-<img src="images/settings-paste-mode.png?v=71c3793d" alt="The Paste Mode tab of the Settings dialog">
+<img src="images/settings-paste-mode.png?v=e73f7b9d" alt="The Paste Mode tab of the Settings dialog">
 <p>How the gesture behaves. The two controls at the top are greyed out &mdash; they are disabled in this release.</p>
 </div>
 
@@ -148,8 +154,15 @@ offered, because the trigger doubles as "step to an older clip".</td></tr>
 <td>What PasteJump sends to make the focused application paste. Not the same setting as the one above:
 one is what we <i>listen for</i>, the other what we <i>send</i>. Both are greyed out pending more work
 &mdash; see <a href="coexisting.html">Running alongside another clipboard manager</a>.</td></tr>
-<tr><td class="name">Warn when another clipboard manager is running</td><td>Shows a notification at
+<tr><td class="name">Tell Me When Another Clipboard Manager Is Running</td><td>Shows a notification at
 start-up if a known rival is detected. It is a guess based on process names, and it says so.</td></tr>
+<tr><td class="name">Tell Me When PasteJump Cannot See The Keyboard In A Program</td><td>On some managed computers
+the keyboard does not reach other programs while one particular program is in front, usually a browser. PasteJump
+cannot change that, but it says which program it is, once, instead of leaving <code>Ctrl</code>+<code>V</code> looking
+broken there. See <a href="troubleshooting.html">Troubleshooting</a>.</td></tr>
+<tr><td class="name">Longest Clip To Type Out (characters)</td><td>For <b>Type the clip out</b>, which has no key until
+you give it one on the <b>Keys</b> tab. Typing is far slower than pasting, so a clip longer than this is refused rather
+than left half typed. 100 to 1,000,000. See <a href="gesture.html">the gesture</a>.</td></tr>
 <tr><td class="name">Open History With</td><td>An optional system-wide shortcut for the history window,
 for example <code>Ctrl</code>+<code>Shift</code>+<code>H</code>. Empty by default, deliberately: a global
 hotkey takes that chord away from every other application on the desktop.</td></tr>
@@ -216,7 +229,7 @@ from the list's, because large tiles usually want fewer.</td></tr>
 <h2>Keys</h2>
 
 <div class="shot">
-<img src="images/settings-keys.png?v=6ae422a4" alt="The Keys tab of the Settings dialog">
+<img src="images/settings-keys.png?v=c8327975" alt="The Keys tab of the Settings dialog">
 <p>Which letter fires each action during the gesture, and which actions are switched off.</p>
 </div>
 
@@ -267,6 +280,7 @@ answers "what else fires this action" and this list answers "what is fixed".</p>
 <tr><td class="key">&uarr; &larr;</td><td>Step back to a newer clip</td></tr>
 <tr><td class="key">Home</td><td>Jump to the newest clip</td></tr>
 <tr><td class="key">End</td><td>Jump to the oldest clip</td></tr>
+<tr><td class="key">Tab</td><td>Show the next channel, once there is more than one</td></tr>
 <tr><td class="key">1 &ndash; 9</td><td>Jump that many clips at once, numpad included</td></tr>
 <tr><td class="key">&minus;</td><td>Reverse the direction the number keys jump in, numpad included</td></tr>
 <tr><td class="key">Space</td><td>Pin or unpin the clip</td></tr>
@@ -277,6 +291,8 @@ answers "what else fires this action" and this list answers "what is fixed".</p>
 <tr><td class="key">Shift</td><td>Hold it, then release <code>Ctrl</code>, to delete the clip after pasting</td></tr>
 <tr><td class="key">Esc</td><td>Cancel and restore the previous clipboard</td></tr>
 <tr><td class="key">F1</td><td>Show the key list</td></tr>
+<tr><td class="key">,</td><td>Open Settings, with <code>Ctrl</code> held</td></tr>
+<tr><td class="key">? or /</td><td>Show every key at the bottom of the overlay</td></tr>
 </table>
 
 <p><code>Esc</code> matters most of all: a session that could not be cancelled would present as a dead
@@ -285,7 +301,7 @@ keyboard.</p>
 <h2>Excluded Apps</h2>
 
 <div class="shot">
-<img src="images/settings-excluded-apps.png?v=cb58131b" alt="The Excluded Apps tab of the Settings dialog">
+<img src="images/settings-excluded-apps.png?v=1d3084b5" alt="The Excluded Apps tab of the Settings dialog">
 <p>Processes whose copies are never recorded. Browse to one, or pick it from the running windows.</p>
 </div>
 
@@ -296,8 +312,8 @@ knowing where it is installed. Only the file name is added, so the exclusion app
 runs &mdash; not just to the copy running now.</p>
 </div>
 
-<p>Processes listed here are ignored: while one of them is in the foreground, nothing it copies is
-recorded. Password managers are the obvious case. Add one by browsing to it, by picking from the list of
+<p>Processes listed here are ignored: nothing they copy is recorded, and neither is anything else copied while one of
+them is in the foreground. <code>Ctrl</code>+<code>V</code> still pastes it, until something else is copied. Password managers are the obvious case. Add one by browsing to it, by picking from the list of
 running windows, or by typing the executable name.</p>
 
 <h2>Appearance</h2>
@@ -309,7 +325,7 @@ running windows, or by typing the executable name.</p>
 
 <table>
 <tr><th>Setting</th><th>What it does</th></tr>
-<tr><td class="name">Theme</td><td>Light, Dark, Same as Windows &mdash; the default &mdash; or any of seventeen
+<tr><td class="name">Theme</td><td>Light, Dark, Same as Windows &mdash; the default &mdash; or any of eighteen
 others, or one you write yourself. <b>It applies as you move through the list</b>, so you can judge it; Cancel puts
 the old one back. See <a href="themes.html">Themes</a>. Note the tray icon does not follow this &mdash; it follows
 the Windows <i>taskbar</i> colour, which is a separate Windows setting.</td></tr>
@@ -356,9 +372,10 @@ no position on top of one that could be seen.</td></tr>
 required: one without the other would track the caret in one axis and not the other, so a half-filled
 position is refused rather than half-honoured &mdash; and left empty it falls back to <b>Automatically</b>
 rather than pinning the overlay to the corner of the screen.</td></tr>
-<tr><td class="name">Show a Key Reminder Along the Bottom</td><td>One muted line across the foot of the
-overlay naming the keys worth knowing when you have lost your place: <code>A</code> back to the newest clip,
-stepping, <code>X</code> to delete, <code>Esc</code> to cancel, and <code>F1</code> for the full list. On by
+<tr><td class="name">The Key Reminder Along the Bottom</td><td>One muted line across the foot of the
+overlay naming the keys worth knowing when you have lost your place: <code>A</code> or
+<code>Home</code> back to the newest clip, stepping, <code>Del</code> to delete, <code>L</code> to lock the overlay open,
+<code>K</code> to filter, <code>Esc</code> to cancel, and <code>?</code> for every key. On by
 default, because a gesture with no window and no menu has nowhere else to advertise itself. Turn it off once
 it is in your fingers.</td></tr>
 <tr><td class="name">Show a Brief Notification</td><td>A small popup near the cursor confirming a copy was
@@ -377,7 +394,7 @@ notification is off, or when the copy happened on a monitor you were not looking
 <h2>System</h2>
 
 <div class="shot">
-<img src="images/settings-system.png?v=73a647aa" alt="The System tab of the Settings dialog">
+<img src="images/settings-system.png?v=7b45b5ed" alt="The System tab of the Settings dialog">
 <p>Start-up, the paste timing, the external editors, and where the data lives.</p>
 </div>
 
@@ -386,6 +403,9 @@ notification is off, or when the copy happened on a monitor you were not looking
 <tr><td class="name">Start PasteJump When I Sign In</td><td>Adds a shortcut to your Startup folder. No
 scheduled task and no elevation, so it cannot see keystrokes in windows running as
 administrator.</td></tr>
+<tr><td class="name">Say So When PasteJump Starts</td><td>A brief notice in the corner naming the version and the key
+that opens the gesture: at every start, only after an update, or never. PasteJump has no window at start-up, so this is
+the only sign that it is running. It never takes the keyboard. <b>Show Me</b> shows it now.</td></tr>
 <tr><td class="name">Left-Clicking the Tray Icon</td><td>What the left button does: open the clipboard history
 (the default, and what PasteJump has always done), open the menu, open settings, or nothing. Many tray programs
 open their menu on a left click, so which one feels right depends on what you are used to. <b>Right-clicking
@@ -395,8 +415,9 @@ is the way back from any choice made here.</td></tr>
 Stable (delayed 1 week), or Developer. Stable is the default and never offers a pre-release; choose Developer
 to be told about pre-releases as they appear. If no stable release exists yet, the check says so rather than
 claiming nothing has been published. The delayed channel holds a
-release back for a week so somebody else meets a bad one first. Nothing is ever downloaded or installed for
-you; the check reports and opens the release page. See <a href="overview.html">Overview</a>.</td></tr>
+release back for a week so somebody else meets a bad one first. The check only
+tells you: nothing is downloaded or installed until you press <b>Update</b>. See <a href="tray-icon.html">The tray
+icon</a>.</td></tr>
 <tr><td class="name">Longer for particular programs</td><td>Per-application overrides for the pause below. The delay
 is a property of the program you are pasting <i>into</i> rather than of PasteJump, so raising the global value to
 cure one application slowed every paste everywhere. Add a program with <b>Add from running programs&hellip;</b> and edit
@@ -414,9 +435,9 @@ served from that stale cache.</td></tr>
 <tr><td class="name">Editor for Text Clips / Image Clips</td><td>What the <code>O</code> key opens. Two
 settings, because Notepad opening a bitmap is useless.</td></tr>
 <tr><td class="name">Store Clips In</td><td>Where the database and the image blobs live. Three choices: the
-PasteJump folder (the default, and what keeps a portable copy self-contained), your user profile &mdash; move
-it there when the program folder is not writable, which unzipping under <code>C:\Program Files</code> is the
-usual way to discover &mdash; or <b>A folder I choose&hellip;</b>, for a second drive or somewhere with room for
+PasteJump folder (the default, and what keeps a portable copy self-contained), your user profile &mdash; used by
+itself when the program folder cannot be written to, as under <code>C:\Program Files</code> &mdash;
+or <b>A folder I choose&hellip;</b>, for a second drive or somewhere with room for
 years of images. That last one reveals a box and a Browse button; the folder is created and tested for writing
 before the change is accepted, so a path that cannot be used is refused rather than leaving PasteJump unable
 to open its database after the restart.</td></tr>
@@ -426,13 +447,14 @@ moving: keeping it beside the program is what lets a portable copy carry its own
 
 <div class="note">
 <p><b>The two locations are independent, and moving either needs a restart.</b> PasteJump restarts,
-copies that half across, and leaves the old copy in place for you to delete. They cannot live in the
+copies that half across, and leaves the old copy in place for you to delete. Your own themes go with the settings. If
+there are clips in the new place already, PasteJump uses those and says so before you agree. They cannot live in the
 settings file, because one of them decides where that file is &mdash; they are in
 <code>data-location.json</code> beside the executable, along with the folder you chose if you chose one.</p>
 </div>
 
 <div class="shot">
-<img src="images/settings-custom-folder.png?v=d3b67b91" alt="The System tab with both halves set to a folder of your own">
+<img src="images/settings-custom-folder.png?v=c61e0962" alt="The System tab with both halves set to a folder of your own">
 <p>Choosing <b>A folder I choose&hellip;</b> reveals the path and a Browse button. Each half is independent, so the
 clips can live on another drive while the settings stay beside the program.</p>
 </div>
@@ -447,7 +469,7 @@ safe either.</p>
 <h2>Advanced</h2>
 
 <div class="shot">
-<img src="images/settings-advanced.png?v=893438ce" alt="The Advanced tab of the Settings dialog">
+<img src="images/settings-advanced.png?v=3c7fa158" alt="The Advanced tab of the Settings dialog">
 <p>Every setting with the value a fresh install would have. Changed rows are banded and carry a Reset button.</p>
 </div>
 
@@ -469,7 +491,7 @@ application rather than settings that change what the program does:</p>
 <tr><td class="name">overlayDeletedFlashMs</td><td>How many milliseconds the overlay shows <b>DELETED</b> after the
 <code>Delete</code> key. <code>0</code> never shows it.</td></tr>
 <tr><td class="name">typeOutCharDelayMs</td><td>Milliseconds of pause between batches of twenty characters when a
-clip is typed out with <code>Y</code>. <code>0</code>, the default, types them back to back, which is what nearly
+clip is typed out. <code>0</code>, the default, types them back to back, which is what nearly
 everything accepts; raise it only for a window that drops input arriving faster than a person could type.</td></tr>
 </table>
 

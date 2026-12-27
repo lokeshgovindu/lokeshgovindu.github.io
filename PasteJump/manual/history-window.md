@@ -65,6 +65,20 @@ It combines with the search box — **Images** plus a search term finds pictures
 
 *The list narrowed to **Images**. The status line names the filter while one is on.*
 
+## Showing one program
+
+PasteJump keeps which program each copy was made in, and the control beside the kind filter shows only what came from one: **All programs**, or any that has something to show. Right-click a row for **Show Only From** its program. The line above the preview and the row's tooltip say where it came from.
+
+In the search box, `from:excel` does the same and goes with other words: `from:excel budget`. Any part of the name will do, either the one you know or the name of its file, so `from:edge` and `from:msedge` both find what you copied in Edge.
+
+## Showing one channel
+
+Once you have added a [channel](channels.md), the Clips view gains a list of them in the toolbar. It opens on the channel new copies go to, which is what `Ctrl`+`V` opens on too, and **All channels** shows the lot. **Clear Clips** clears what is on show and no more, and asks first, naming it. Looking at a channel here does not change where copies go. Copying a clip of another channel leaves it there and adds it to the one `Ctrl`+`V` opens on, so that is what you paste next.
+
+![The history window in the Clips view, with a list of channels in the toolbar](../help/images/history-channels.png)
+
+*The Clips view with the list of channels in the toolbar. What does not fit goes on a second line.*
+
 ## The row menu
 
 Right-clicking a row opens a menu of the things that apply to it:
@@ -73,9 +87,11 @@ Right-clicking a row opens a menu of the things that apply to it:
 | --- | --- |
 | **Copy** | The same as the Copy button — and it reads **Copy Joined** when several rows are selected. |
 | **Pin** | Pins or unpins, in the Clips view. History entries cannot be pinned, so the item is not there at all in that view. |
+| **Move to Channel** | Files the selected clips under another channel, keeping their order. In the Clips view, once there is more than one. |
 | **Delete** | Removes the selected rows, saying how many when there are several. |
 | **Show Only…** | Sets the Kind filter to the kind of the selected row. |
-| **Show All Kinds** | Clears the filter. Only there while one is on. |
+| **Show Only From…** | Sets the program filter to the program the selected row came from. |
+| **Show All…** | Clears the filters. Only there while one is on. |
 
 Right-clicking a row that is not part of the selection selects it first, so the menu always acts on what you pointed at. Right-clicking *inside* a selection of several rows leaves that selection alone.
 
@@ -83,7 +99,7 @@ Everything in the menu is also a button or a control in the toolbar. Nothing is 
 
 ## Searching
 
-The box on the right filters the list as you type, with a ✕ at its end to clear it. `Ctrl`+`K`, `Ctrl`+`E` or `Ctrl`+`F` jumps to it; `Esc` clears it. History search is full-text and matches on word prefixes, so `conn` finds `connection`.
+The box on the right filters the list as you type, with a ✕ at its end to clear it. `Ctrl`+`K`, `Ctrl`+`E` or `Ctrl`+`F` jumps to it; `Esc` clears it. History search is full-text and matches on word prefixes, so `conn` finds `connection`. Symbols, emoji, and Chinese, Japanese or Thai text are found anywhere in an entry.
 
 The status line at the bottom says how many rows are shown against how many exist, and says so explicitly when it is showing a subset rather than leaving two numbers to be compared. How many rows are loaded at once is under **Settings, History**.
 

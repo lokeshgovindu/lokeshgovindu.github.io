@@ -14,13 +14,13 @@
 
 > **Note**
 >
-> **PasteJump reads the file at start-up and writes it on OK or Apply.** So edit it while PasteJump is not running, or your change will be overwritten the next time the dialog saves. A value it cannot parse is replaced with the default rather than rejected, and a key it does not recognise is ignored and left alone — so an old file from a newer version keeps its unknown keys rather than losing them.
+> **PasteJump reads the file at start-up and writes it on OK or Apply.** So edit it while PasteJump is not running, or your change will be overwritten the next time the dialog saves. A value it cannot read takes its default, and PasteJump says so when it starts; the others are not affected. The file as you left it is kept as `PasteJump.json.unreadable` the next time the settings are saved. A key it does not recognise is ignored, and is gone after the next save.
 
 > **Note**
 >
 > **Anything missing from the file takes its default**, which is what the table below lists. Deleting a key is therefore the way to reset one setting, and deleting the whole file resets everything.
 
-**82 settings**, grouped by the tab of the Settings dialog each one appears on, and in the dialog's own order.
+**83 settings**, grouped by the tab of the Settings dialog each one appears on, and in the dialog's own order.
 
 ## Capture
 
@@ -31,6 +31,7 @@
 | **`MonitorClipboard`** | bool | `true` | Watch the clipboard at all. |
 | **`AllowDuplicateClips`** | bool | *type default* | Record an identical copy as a new clip rather than promoting the existing one. |
 | **`StoreImages`** | bool | `true` | Store images from the clipboard. |
+| **`SkipPrivateCopies`** | bool | `true` | Leave out copies the application marked as private, which is how KeePass, Bitwarden and other password managers ask clipboard programs not to keep a password. |
 
 ## History
 
@@ -56,7 +57,7 @@
 | **`ResetFormatterOnEntry`** | bool | *type default* | Revert to the default formatter on each entry. |
 | **`DefaultFormatterId`** | string | *computed* | Formatter id applied to every paste unless the user cycles it with `Z`. |
 | **`PasteKeystroke`** | PasteKeystroke | `CtrlV` | Chord sent to make the target application paste. |
-| **`WarnAboutClipboardManagerConflict`** | bool | `true` | Offer to switch to Shift+Insert at start-up when another clipboard manager is detected. |
+| **`WarnAboutClipboardManagerConflict`** | bool | `true` | Say so at start-up when another clipboard manager is running. |
 | **`WarnAboutFilteredKeyboard`** | bool | `true` | Say so when the keyboard hook is receiving nothing in one application while working in the others. |
 | **`TypeOutMaxChars`** | int | `10000` | The longest clip the type-out action - unbound by default - will type out, in characters. |
 
@@ -116,8 +117,8 @@
 | **`PasteSettleDelayMs`** | int | `25` | Gap in milliseconds between putting a clip on the clipboard and sending Ctrl+V. |
 | **`PasteSettleDelayPerApp`** | string | *empty* | Per-application overrides for PasteSettleDelayMs, as `name=ms` pairs: `winword.exe=80;ms-teams.exe=100`. |
 | **`RunAtLogon`** | bool | *type default* | Start with Windows via a shortcut in the user's Startup folder. |
-| **`TextEditor`** | string | *computed* | External editor used by the `H` key on a text clip. |
-| **`ImageEditor`** | string | *computed* | External editor used by the `H` key on an image clip. |
+| **`TextEditor`** | string | *computed* | External editor used by the `O` key on a text clip. |
+| **`ImageEditor`** | string | *computed* | External editor used by the `O` key on an image clip. |
 | **`HistoryHotkey`** | string | *empty* | System-wide hotkey that opens the clipboard history window, e.g. `Ctrl+Shift+H`. |
 
 ## Advanced

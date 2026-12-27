@@ -20,6 +20,7 @@
       <li><a href="gesture.html">The gesture</a></li>
       <li><a href="views.html">The overlay&#x27;s views</a></li>
       <li><a href="mouse.html">Using the mouse</a></li>
+      <li><a href="channels.html">Channels and secrets</a></li>
       <li><a href="stores.html">Clips and history</a></li>
       <li><a href="history-window.html">The history window</a></li>
       <li><a href="themes.html">Themes</a></li>
@@ -63,8 +64,9 @@ does not exist, which is the state that explains itself rather than failing late
 <code>clipjump-12.5</code> so they can be told apart from your own later.</td></tr>
 
 <tr><td class="name">Clips</td>
-<td>The clip files, newest first and capped at your <b>Clips Kept in the Stack</b> setting, so imported
-clips can actually be pasted with the gesture rather than only searched.</td></tr>
+<td>The clip files, newest first, so imported clips can actually be pasted with the gesture rather than only
+searched. They go behind the clips you have, and only as many as your <b>Clips Kept in the Stack</b> setting
+leaves room for; the summary says how many were left out.</td></tr>
 </table>
 
 <div class="note">
@@ -75,7 +77,7 @@ was, and whatever had already been imported is kept.</p>
 
 <h2>Running it more than once is safe</h2>
 
-<p>An entry already imported is recognised and left alone, so a second run adds nothing and the summary
+<p>An entry or a clip already imported is recognised and left where it is, so a second run adds nothing and the summary
 reports those as <i>already present</i> rather than as failures. That also makes a cancelled import
 resumable: run it again and it picks up where it stopped.</p>
 

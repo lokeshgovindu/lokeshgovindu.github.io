@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-label="Timeline showing the hook thread returning within its budget while every side effect is queued onto the UI thread via BeginInvoke, where the clipboard write, settle delay and SendInput happen.">
-  <title>The hook thread decides and returns; the Dispatcher does the work</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-label="Timeline showing the hook thread asking the UI thread and returning within its budget, while the overlay, the clipboard write, the settle delay and SendInput come afterwards on the UI thread.">
+  <title>The hook thread asks and returns; the UI thread decides, and does the work afterwards</title>
   <defs>
     <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#DCE7ED"/>
@@ -14,13 +14,13 @@
   <line x1="20" y1="96" x2="880" y2="96" stroke="#A8451A" stroke-width="1.5"/>
 
   <rect x="60" y="76" width="150" height="40" rx="2" fill="#241812" stroke="#A8451A" stroke-width="1.2"/>
-  <text x="135" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#F0C4AE">translate key</text>
+  <text x="135" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#F0C4AE">sort the key</text>
 
   <rect x="226" y="76" width="170" height="40" rx="2" fill="#241812" stroke="#A8451A" stroke-width="1.2"/>
-  <text x="311" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#F0C4AE">recognizer + controller</text>
+  <text x="311" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#F0C4AE">ask, 200 ms to begin</text>
 
   <rect x="412" y="76" width="150" height="40" rx="2" fill="#241812" stroke="#A8451A" stroke-width="1.2"/>
-  <text x="487" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#F0C4AE">queue effects</text>
+  <text x="487" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#F0C4AE">take the answer</text>
 
   <rect x="578" y="76" width="120" height="40" rx="2" fill="#0F2B2E" stroke="#2E7D88" stroke-width="1.2"/>
   <text x="638" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#7FD3DE">return</text>
@@ -32,12 +32,12 @@
   <text x="379" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#E8845A">must finish inside LowLevelHooksTimeout &#8212; overrun and Windows discards the hook silently</text>
 
   <!-- BeginInvoke -->
-  <path d="M 487 116 L 487 210" fill="none" stroke="#DCE7ED" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
-  <text x="500" y="188" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#8CA6B4">Dispatcher.BeginInvoke</text>
+  <path d="M 311 116 L 311 210" fill="none" stroke="#DCE7ED" stroke-width="1.4" stroke-dasharray="5 4" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+  <text x="324" y="188" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#8CA6B4">only for a key the gesture may take; recognizer + controller answer</text>
 
   <!-- UI lane -->
   <text x="20" y="240" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600" fill="#7FD3DE">UI THREAD</text>
-  <text x="20" y="260" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#8CA6B4">where anything slow, modal or visible happens</text>
+  <text x="20" y="260" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#8CA6B4">decides, answers, and then does everything slow, modal or visible</text>
   <line x1="20" y1="290" x2="880" y2="290" stroke="#2E7D88" stroke-width="1.5"/>
 
   <rect x="60" y="270" width="140" height="40" rx="2" fill="#0F2B2E" stroke="#2E7D88" stroke-width="1.2"/>

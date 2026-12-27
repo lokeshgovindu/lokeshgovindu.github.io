@@ -13,14 +13,33 @@
 
 What a left click does is a setting, under **Settings, System** — it can open the history, open the menu, open Settings, or do nothing. **Right-clicking always opens the menu** whatever that is set to, which is the one convention every tray program shares and the way back from any choice made there.
 
+## Pointing at it
+
+Rest the pointer on the icon and a small window says how things are, without a click:
+
+![The window the tray icon opens: the version, watching the clipboard, and lines for Ctrl+V, the newest clip, today, history, channels and secrets](../help/images/tray-popup.png)
+
+*What resting the pointer on the icon shows.*
+
+| Line | What it tells you |
+| --- | --- |
+| **PasteJump and its version** | All four parts, as a bug report needs it. |
+| **Watching the clipboard** | Or **Paused** or **Disabled**, with how to switch it back on. Also says when PasteJump is running as administrator. |
+| **Ctrl+V** | How many clips your key reaches now — and in which [channel](channels.md), once there is more than one. |
+| **Newest clip** | When it was copied, what kind it is and from which program: the quickest way to see that copies are arriving. |
+| **Today, History** | Copies made since midnight, and how many entries the history holds, with its shortcut if you have set one. Not shown when no history is kept. |
+| **Channels, Secrets** | How many clips are in each, and how many secrets there are, once you have any. |
+
+It never shows *what* you copied, since it opens whenever the pointer comes to rest there. A screen reader reads a shorter version of the same.
+
 ## What the colour means
 
 The icon reports the state by colour *and* by glyph, so it still reads in greyscale and for anyone who would not distinguish the colours:
 
 | Icon | Meaning |
 | --- | --- |
-| **Blue** | Running normally: watching the clipboard, and the gesture works. |
-| **Amber, with pause bars** | Capture is paused. Nothing new is recorded, but the gesture still pastes from the clips already held. |
+| **Orange** | Running normally: watching the clipboard, and the gesture works. |
+| **Blue, with pause bars** | Capture is paused. Nothing new is recorded, but the gesture still pastes from the clips already held. |
 | **Grey** | Disabled. The keyboard hook is uninstalled, so `Ctrl`+`V` passes straight through as if PasteJump were not running. |
 
 > **Note**
@@ -33,20 +52,19 @@ The icon reports the state by colour *and* by glyph, so it still reads in greysc
 
 *Right-click the icon. The two ticked items are states rather than actions — the tick is read from the machine each time the menu opens, not from a saved preference, so it tells you what is really set up.*
 
-## The menu
-
 | Item | What it does |
 | --- | --- |
 | **About PasteJump…** | Version, build stamp, the credits and the third-party notices. **Copy Details** there puts the version and environment on the clipboard, which is what to paste into a bug report. |
 | **Clipboard History…** | The history window. The default item, so a double-click on the icon opens it. See [The history window](history-window.md). |
+| **Channels and Secrets…** | Adds and removes [channels and secrets](channels.md). This is the only way to them until you have a second channel. |
 | **Pause Capture (keep pasting)** | Stops recording new clips; the gesture keeps working on the clips already held. Reads **Resume Capture** while paused, in bold. |
 | **Settings…** | Every option, tab by tab. See [Settings](settings.md). |
 | **Help…** | This manual. |
 | **Paste-Mode Keys…** | A card listing every key that works while the gesture is open. The same list as [The gesture](gesture.md), in a window you can leave open while you learn them. |
 | **Check for Updates…** | Asks the website whether a newer release exists. See below. |
 | **Disable PasteJump (Ctrl+V passes through)** | Uninstalls the keyboard hook, so the chord behaves as it would with PasteJump closed. Reads **Enable PasteJump** while disabled, in bold. |
-| **Run at Startup** | **A ticked item**, not a command: the tick is the answer to "does this start with Windows". It registers a scheduled task rather than a Startup-folder shortcut. |
-| **Always Run as Administrator** | **Also a ticked item**, and the tick is the only thing in the program that answers "am I elevated right now". Turning it on needs the privileges it grants, so PasteJump relaunches under a UAC prompt once and the elevated copy registers the task — one prompt for both halves. This is the fix for the case in [Another clipboard manager](coexisting.md) where `Ctrl`+`V` does nothing in one application. |
+| **Run at Startup** | **A ticked item**, not a command: the tick is the answer to "does this start with Windows". It is a shortcut in your Startup folder, or with **Always Run as Administrator** on, a scheduled task: a shortcut cannot ask for that. |
+| **Always Run as Administrator** | **Also a ticked item**: the tick says that PasteJump starts as administrator when you sign in. Whether it is running as administrator *now* is said by the information that appears when the pointer rests on the icon. Turning it on needs the privileges it grants, so PasteJump relaunches under a UAC prompt once and the elevated copy registers the task — one prompt for both halves. This is the fix for the case in [Another clipboard manager](coexisting.md) where `Ctrl`+`V` does nothing in one application. |
 | **Restart PasteJump** | Stops and starts it, keeping elevation if it had it. |
 | **Exit PasteJump** | Closes it. Your clips are on disk and are still there next time. |
 
@@ -84,7 +102,7 @@ It happens **only when you ask**. Nothing checks at start-up: a clipboard manage
 
 When a newer release exists you are offered it. Where the download can be fetched unattended, PasteJump can download and verify the archive for you; otherwise it opens the download page, because replacing a running program is not something it will do behind your back.
 
-**Which releases you are offered is a setting**, under **Settings, System, Update Channel** — Stable, Stable (delayed one week), or Developer. The three are described in [Settings reference](settings-reference.md).
+**Which releases you are offered is a setting**, under **Settings, System, Update Channel** — Stable, Stable (delayed one week), or Developer. The three are described in [Settings](settings.md).
 
 > **Note**
 >

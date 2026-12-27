@@ -36,7 +36,7 @@ Endpoint data-loss-prevention policy can route one application's keyboard input 
 >
 > PasteJump notices this and says so, once per application per run, naming the application. If you would rather it stayed quiet, turn off **Tell Me When PasteJump Cannot See The Keyboard In A Program** on the Paste Mode tab of Settings.
 
-**The fix is to run PasteJump as administrator.** Right-click the tray icon and tick **Always Run as Administrator**. PasteJump asks Windows for permission once, registers a logon task so it starts elevated from then on, and restarts itself. The tick is also how you tell at a glance whether it is running elevated now.
+**The fix is to run PasteJump as administrator.** Right-click the tray icon and tick **Always Run as Administrator**. PasteJump asks Windows for permission once, registers a logon task so it starts elevated from then on, and restarts itself. Rest the pointer on the tray icon to see whether it is running as administrator now.
 
 If you would rather not run it elevated, the clipboard history window is unaffected: open it from the tray, select the clip you want, press **Copy**, then paste with your own Ctrl+V in the application. Your own keystrokes still reach it — it is only PasteJump that is prevented from seeing them.
 
@@ -92,6 +92,8 @@ PasteJump keeps a one-line-per-decision account of what capture did, in `logs\ca
 | **ENRICHED clip …** | The same copy was published again with more formats, so the clip was upgraded in place. |
 | **SUPPRESSED as a repeat** | You copied the same thing twice; this is what shows the "Same as the last copy" notice. |
 | **skipped: …** | An excluded application, our own write, or a failed read. |
+| **UNEXPECTED …** | Something went wrong that PasteJump has no answer for, such as a full disk. It carries on, and this line is the one to send when reporting it. |
+| **settings: NOT SAVED** | The settings file could not be written. What you changed applies until PasteJump closes. |
 
 ## A clip says `[binary: something]`
 
@@ -107,11 +109,11 @@ Another process already owns that chord; a registration that is refused is repor
 
 ## PasteJump will not start, or seems to start and vanish
 
-An instance is already running — check the notification area. A second copy would install a second keyboard hook and fight the first over the clipboard, so it exits quietly instead.
+An instance is already running — check the notification area. A second copy would install a second keyboard hook and fight the first over the clipboard, so it closes again, and the one that is running shows a brief notification saying so.
 
 ## Nothing is being recorded at all
 
-Check the tray icon. Amber with pause bars means capture is paused; grey means PasteJump is disabled. Also check **Watch the Clipboard** under **Settings, Capture**, and whether the application you are copying from is on the **Excluded Apps** list.
+Check the tray icon. Blue with pause bars means capture is paused; grey means PasteJump is disabled. Also check **Watch the Clipboard** under **Settings, Capture**, and whether the application you are copying from is on the **Excluded Apps** list.
 
 **Pausing survives a restart**, which is the easiest way to be caught out by this — so the notice shown at start-up says so rather than simply reporting that PasteJump is running:
 

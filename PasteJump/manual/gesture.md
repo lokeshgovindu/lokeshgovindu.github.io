@@ -28,6 +28,7 @@ There is also a **narrated tour of every window** as a video, which a help file 
 | **C ↑ ←** | Step back towards a newer clip. |
 | **A Home** | Jump straight back to the newest clip. This is the way out of "I have tapped `V` two hundred times and cannot get back" — one key, however deep you are. |
 | **End** | Jump to the oldest clip in the stack. |
+| **Tab** | Show the next [channel](channels.md), once you have added one. |
 | **1 – 9** | Jump that many clips at once. The numpad digits work too. |
 | **−** | Reverse the direction the number keys jump in. Numpad minus works too. |
 
@@ -88,8 +89,9 @@ The same thing is available without the gesture: select several rows in the [his
 
 | Key | Action |
 | --- | --- |
-| **P Space** | Pin or unpin. Pinned clips sort first and survive Delete All. |
+| **P Space** | Pin or unpin. Pinned clips sort first and survive Delete All. The gesture still opens on the newest clip; the pinned ones are a step the other way. |
 | **M Q** | Move this clip to the front of the stack, so it is what the next `Ctrl`+`V` offers first. |
+| **N** | Move this clip to the next [channel](channels.md). |
 | **T** | Edit tags. Tags are searchable during the gesture. |
 | **O** | Open the clip in an external editor. Text and images use separate editors, both set under [Settings, System](settings.md). |
 | **E** | Export the clip to a file. |
@@ -127,8 +129,8 @@ It combines with search: narrow to images, then `F` and type to search within th
 
 | Key | Action |
 | --- | --- |
-| **F** | Open search. `Ctrl` may then be released — just type to filter by clip content or by tag. |
-| **Ctrl+F** | Close search and go back to browsing. |
+| **F** | Open search. `Ctrl` may then be released — just type to filter by clip content or by tag. `from:excel` finds what was copied in Excel, by itself or with other words. |
+| **Ctrl+F** | Close search and go back to browsing. Let go of `Ctrl` first: held since the search was opened, it makes the `F` a letter of what you are looking for. |
 | **Down / Up** | Move between matches. Right and Left do the same. |
 | **Backspace** | Delete a character from the query. |
 | **Enter** | Paste the match. |
@@ -174,7 +176,7 @@ Some fields refuse a paste: a bank's card-number box that blocks `Ctrl`+`V` in s
 
 | Key | Action |
 | --- | --- |
-| **Y** | The default letter, once you have switched the action on. Types the clip's text into the window one keystroke at a time. Text clips only — a picture cannot be typed. **The clipboard is never touched.** Nothing of the clip is put on it and the previous contents are left alone, so this is also the way to hand over something you would rather not leave lying around for the next application to read. |
+| **The letter you gave it** | There is none until you choose one on the **Keys** tab. Types the clip's text into the window one keystroke at a time. Text clips only — a picture cannot be typed. **The clipboard is never touched.** Nothing of the clip is put on it and the previous contents are left alone, so this is also the way to hand over something you would rather not leave lying around for the next application to read. |
 
 > **Warning**
 >
@@ -211,10 +213,10 @@ Unlike `F1`, which opens a window and therefore has to end the session first, th
 | Key | Action |
 | --- | --- |
 | **Delete** | Delete the clip being shown, straight away, and carry on browsing. Nothing is pasted and the overlay stays up, so a run of presses walks forward through the stack clearing as it goes. The overlay says **DELETED** for about a second, and afterwards **releasing `Ctrl` pastes nothing** — deleting a clip is not a request to paste the one that moved up into its place. Step to another clip and releasing pastes again, so "delete this one, paste that one" still works in one gesture. How long that chip stays, or whether it appears at all, is `overlayDeletedFlashMs` in `PasteJump.json`: milliseconds, and `0` never shows it. |
-| **X** | Cycle what releasing `Ctrl` will do: Cancel, then Delete this clip, then Delete All. A coloured banner shows the current mode. Pressing `X` repeatedly cycles those three and never returns to pasting. |
+| **X** | Cycle what releasing `Ctrl` will do: Cancel, then Delete this clip, then Delete All. A coloured banner shows the current mode. Pressing `X` repeatedly cycles those three and never returns to pasting. While the overlay is locked or being searched, `Enter` does what the banner says instead. A click on a clip always pastes it. |
 | **Esc** | Cancel immediately and restore the previous clipboard. |
 
-`Delete` and `X` are different in kind. `Delete` acts at once; `X` only *arms* something for the moment you release `Ctrl`. Pressing `Delete` leaves what releasing `Ctrl` does entirely alone, so it will still paste whatever the overlay has moved on to.
+`Delete` and `X` are different in kind. `Delete` acts at once; `X` only *arms* something for the moment you release `Ctrl`. After `Delete`, releasing `Ctrl` pastes nothing, unless you have moved to another clip since.
 
 ![The overlay with the DELETE ALL banner showing](../help/images/overlay-delete-all.png)
 

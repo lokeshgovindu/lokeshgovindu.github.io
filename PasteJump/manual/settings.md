@@ -36,8 +36,9 @@ Matches whose *label* contains what you typed are listed first, so searching `th
 | --- | --- |
 | **Watch the Clipboard** | Record what you copy at all. Turning this off makes PasteJump inert but resident; the gesture still pastes from clips already held. Same thing as Pause capture on the tray menu. |
 | **Store Images** | Keep images from the clipboard. Off keeps the database small. |
+| **Leave Out Copies Marked as Private** | On — the default — respects the mark KeePass, Bitwarden and other password managers put on what they copy, and records nothing. `Ctrl`+`V` still pastes it. See [Channels and secrets](channels.html#private). |
 | **Record a Repeated Copy as a New Clip** | Off — the default — means re-copying something you already have promotes the existing clip to the front instead of adding a second one. |
-| **Clips Kept in the Stack** | How many clips `Ctrl`+`V` can reach. Pinned clips are exempt. The limit can be switched off, but leaving it on is wise: images arrive uncompressed, so a handful of screenshots costs more than thousands of text clips. |
+| **Clips Kept in the Stack** | How many clips `Ctrl`+`V` can reach. Pinned clips are exempt. The limit can be switched off, but leaving it on is wise: images arrive uncompressed, so a handful of screenshots costs more than thousands of text clips. With [channels](channels.md), each has this many of its own. |
 
 ## History
 
@@ -54,7 +55,7 @@ Matches whose *label* contains what you typed are listed first, so searching `th
 | **Preview Image Width (px)** | How large an image is decoded for the history preview pane. Higher is sharper and slower per row selected. |
 | **Separator When Joining Clips** | What goes between clips when several are copied as one — see [joining several entries](history-window.md). A new line by default. Write invisible characters as `\n`, `\r\n` or `\t`, and `\\` for a backslash; anything else is used literally, so `", "` or `" — "` work as typed. Emptying the box restores a new line, since joining with nothing would run the clips together. |
 | **History List Density** | Row spacing in the history window: Compact fits the most rows, Roomy is the easiest to hit with a mouse. The same control appears in that window's own toolbar, and each follows the other while both are open. |
-| **Ask about importing Clipjump history at start-up** | PasteJump offers the import once, the first time it finds a Clipjump installation, then remembers that it asked. Tick this to be asked again next time — useful if the offer was dismissed before you had decided. |
+| **Ask about importing Clipjump history at start-up** | On its very first start, while it holds no clips and no history, PasteJump offers to import a Clipjump installation it finds, and then remembers that it asked. Tick this to be asked again at the next start. Once there is anything in the clips or the history it is not asked, ticked or not: use the button below. |
 | **Import Clipjump History** | See [Importing from Clipjump](importing.md). |
 
 ## Paste Mode
@@ -67,7 +68,9 @@ Matches whose *label* contains what you typed are listed first, so searching `th
 | --- | --- |
 | **Hold Ctrl and Tap This Key *(disabled in this release)*** | The letter that opens the gesture. Only letters not already bound to a paste-mode action would be offered, because the trigger doubles as "step to an older clip". |
 | **Keystroke Sent to Paste *(disabled in this release)*** | What PasteJump sends to make the focused application paste. Not the same setting as the one above: one is what we *listen for*, the other what we *send*. Both are greyed out pending more work — see [Running alongside another clipboard manager](coexisting.md). |
-| **Warn when another clipboard manager is running** | Shows a notification at start-up if a known rival is detected. It is a guess based on process names, and it says so. |
+| **Tell Me When Another Clipboard Manager Is Running** | Shows a notification at start-up if a known rival is detected. It is a guess based on process names, and it says so. |
+| **Tell Me When PasteJump Cannot See The Keyboard In A Program** | On some managed computers the keyboard does not reach other programs while one particular program is in front, usually a browser. PasteJump cannot change that, but it says which program it is, once, instead of leaving `Ctrl`+`V` looking broken there. See [Troubleshooting](troubleshooting.md). |
+| **Longest Clip To Type Out (characters)** | For **Type the clip out**, which has no key until you give it one on the **Keys** tab. Typing is far slower than pasting, so a clip longer than this is refused rather than left half typed. 100 to 1,000,000. See [the gesture](gesture.md). |
 | **Open History With** | An optional system-wide shortcut for the history window, for example `Ctrl`+`Shift`+`H`. Empty by default, deliberately: a global hotkey takes that chord away from every other application on the desktop. |
 | **Reopen on the Clip I Was Last On** | Whether the gesture resumes where it left off rather than starting at the newest clip. A new copy always resets the position regardless. |
 | **Step Through Clips with the Mouse Wheel** | Whether the wheel moves through clips while the overlay is open, towards you for older and away for newer. On by default; the wheel is untouched outside the gesture. |
@@ -134,6 +137,7 @@ Scroll to the foot of the tab for **every** key that no set of bindings can take
 | **↑ ←** | Step back to a newer clip |
 | **Home** | Jump to the newest clip |
 | **End** | Jump to the oldest clip |
+| **Tab** | Show the next channel, once there is more than one |
 | **1 – 9** | Jump that many clips at once, numpad included |
 | **−** | Reverse the direction the number keys jump in, numpad included |
 | **Space** | Pin or unpin the clip |
@@ -144,6 +148,8 @@ Scroll to the foot of the tab for **every** key that no set of bindings can take
 | **Shift** | Hold it, then release `Ctrl`, to delete the clip after pasting |
 | **Esc** | Cancel and restore the previous clipboard |
 | **F1** | Show the key list |
+| **,** | Open Settings, with `Ctrl` held |
+| **? or /** | Show every key at the bottom of the overlay |
 
 `Esc` matters most of all: a session that could not be cancelled would present as a dead keyboard.
 
@@ -157,7 +163,7 @@ Scroll to the foot of the tab for **every** key that no set of bindings can take
 
 ***Add from running programs…** lists everything with a window open, so you can pick a program without knowing where it is installed. Only the file name is added, so the exclusion applies whenever that program runs — not just to the copy running now.*
 
-Processes listed here are ignored: while one of them is in the foreground, nothing it copies is recorded. Password managers are the obvious case. Add one by browsing to it, by picking from the list of running windows, or by typing the executable name.
+Processes listed here are ignored: nothing they copy is recorded, and neither is anything else copied while one of them is in the foreground. `Ctrl`+`V` still pastes it, until something else is copied. Password managers are the obvious case. Add one by browsing to it, by picking from the list of running windows, or by typing the executable name.
 
 ## Appearance
 
@@ -167,7 +173,7 @@ Processes listed here are ignored: while one of them is in the foreground, nothi
 
 | Setting | What it does |
 | --- | --- |
-| **Theme** | Light, Dark, Same as Windows — the default — or any of seventeen others, or one you write yourself. **It applies as you move through the list**, so you can judge it; Cancel puts the old one back. See [Themes](themes.md). Note the tray icon does not follow this — it follows the Windows *taskbar* colour, which is a separate Windows setting. |
+| **Theme** | Light, Dark, Same as Windows — the default — or any of eighteen others, or one you write yourself. **It applies as you move through the list**, so you can judge it; Cancel puts the old one back. See [Themes](themes.md). Note the tray icon does not follow this — it follows the Windows *taskbar* colour, which is a separate Windows setting. |
 | **Edit… / Duplicate… / Reload / Folder** | For working on themes: open this one's file, start a new one from the colours on screen, re-read the folder after saving an edit, or open the folder itself. Again, [Themes](themes.md) has the detail. |
 | **Overlay Font** | The font the paste overlay draws in. **(default)** is the built-in look, which is two fonts: the system UI font for the labels and `Consolas` for the clip's own text. Choosing a font applies it to **all** of the overlay, the clip text included — so pick a monospaced font if you want text previews to stay aligned. The list shows each font in its own face, and only fonts installed here; a name typed straight into the settings file is kept even if this machine lacks it, so a file can travel between machines. Colours are not here because they come from the [theme](themes.md). |
 | **Overlay Text Size** | 9 to 24. The whole overlay scales with it, keeping the one size difference it has always had: the detail line stays a point smaller than the clip's text. 12 is what it was designed at. Well above 24 it stops being a strip beside your work and starts covering what you are pasting into, which is why that is the ceiling. |
@@ -175,7 +181,7 @@ Processes listed here are ignored: while one of them is in the foreground, nothi
 | **Characters of Text Shown** | How much of a text clip the overlay shows before eliding it. About what is worth reading in the second the gesture lasts, so it is far smaller than the amount stored. |
 | **Where the Overlay Appears** | The overlay follows the text caret whenever the application tells Windows where it is. Most modern ones do not — see [Where the overlay appears](gesture.md) for which — and this chooses what happens then. **Automatically** centres it on the window being pasted into, which can never be on another monitor; **At the text caret, or the pointer** is what PasteJump did before, and puts it wherever the mouse was last left; **At the mouse pointer** uses the pointer even when there is a caret; **Centred on the window** ignores the caret entirely; **In the bottom-right corner** puts it where Windows puts its own notifications, on the monitor you are working on; and **At a fixed position** pins it to the coordinates below. Whatever you choose, the overlay steps aside from anything Windows draws above it, such as the Start menu — there is no position on top of one that could be seen. |
 | **Fixed Position (x, y)** | Only used when the setting above is **At a fixed position**. Physical pixels from the top-left of the primary monitor. Both halves are required: one without the other would track the caret in one axis and not the other, so a half-filled position is refused rather than half-honoured — and left empty it falls back to **Automatically** rather than pinning the overlay to the corner of the screen. |
-| **Show a Key Reminder Along the Bottom** | One muted line across the foot of the overlay naming the keys worth knowing when you have lost your place: `A` back to the newest clip, stepping, `X` to delete, `Esc` to cancel, and `F1` for the full list. On by default, because a gesture with no window and no menu has nowhere else to advertise itself. Turn it off once it is in your fingers. |
+| **The Key Reminder Along the Bottom** | One muted line across the foot of the overlay naming the keys worth knowing when you have lost your place: `A` or `Home` back to the newest clip, stepping, `Del` to delete, `L` to lock the overlay open, `K` to filter, `Esc` to cancel, and `?` for every key. On by default, because a gesture with no window and no menu has nowhere else to advertise itself. Turn it off once it is in your fingers. |
 | **Show a Brief Notification** | A small popup near the cursor confirming a copy was recorded, with its duration below — 1 to 10000 milliseconds, defaulting to 500. That is long enough to read the clip count and gone before it is in the way; raise it if you want to read the preview. It never takes focus, and it is suppressed while the paste overlay is open. |
 | **Where It Appears** | The same choices as **Where the Overlay Appears** above, because it is the same mechanism. The pointer is the default here and a sound one: a copy is often made with the mouse — select, then `Ctrl`+`C` — so the pointer is where you were looking. Choose one of the others if you copy from the keyboard, where the pointer may be anywhere, including on another screen. A fixed position uses the same coordinates as the overlay's. |
 | **Beep** | A short tone on each capture, with its pitch and length. Useful when the notification is off, or when the copy happened on a monitor you were not looking at. |
@@ -191,17 +197,18 @@ Processes listed here are ignored: while one of them is in the foreground, nothi
 | Setting | What it does |
 | --- | --- |
 | **Start PasteJump When I Sign In** | Adds a shortcut to your Startup folder. No scheduled task and no elevation, so it cannot see keystrokes in windows running as administrator. |
+| **Say So When PasteJump Starts** | A brief notice in the corner naming the version and the key that opens the gesture: at every start, only after an update, or never. PasteJump has no window at start-up, so this is the only sign that it is running. It never takes the keyboard. **Show Me** shows it now. |
 | **Left-Clicking the Tray Icon** | What the left button does: open the clipboard history (the default, and what PasteJump has always done), open the menu, open settings, or nothing. Many tray programs open their menu on a left click, so which one feels right depends on what you are used to. **Right-clicking always opens the menu** whatever this says — that is the one convention every tray program shares, and it is the way back from any choice made here. |
-| **Update Channel** | Which releases **Check for Updates** will offer: Stable, Stable (delayed 1 week), or Developer. Stable is the default and never offers a pre-release; choose Developer to be told about pre-releases as they appear. If no stable release exists yet, the check says so rather than claiming nothing has been published. The delayed channel holds a release back for a week so somebody else meets a bad one first. Nothing is ever downloaded or installed for you; the check reports and opens the release page. See [Overview](overview.md). |
+| **Update Channel** | Which releases **Check for Updates** will offer: Stable, Stable (delayed 1 week), or Developer. Stable is the default and never offers a pre-release; choose Developer to be told about pre-releases as they appear. If no stable release exists yet, the check says so rather than claiming nothing has been published. The delayed channel holds a release back for a week so somebody else meets a bad one first. The check only tells you: nothing is downloaded or installed until you press **Update**. See [The tray icon](tray-icon.md). |
 | **Longer for particular programs** |  |
 | **Pause Before Pasting (ms)** | The gap between putting a clip on the clipboard and sending the paste keystroke. Raise it if a particular application pastes the *previous* clip: Office, Electron shells and remote-desktop clients cache the clipboard, and a keystroke arriving too early can be served from that stale cache. |
 | **Editor for Text Clips / Image Clips** | What the `O` key opens. Two settings, because Notepad opening a bitmap is useless. |
-| **Store Clips In** | Where the database and the image blobs live. Three choices: the PasteJump folder (the default, and what keeps a portable copy self-contained), your user profile — move it there when the program folder is not writable, which unzipping under `C:\Program Files` is the usual way to discover — or **A folder I choose…**, for a second drive or somewhere with room for years of images. That last one reveals a box and a Browse button; the folder is created and tested for writing before the change is accepted, so a path that cannot be used is refused rather than leaving PasteJump unable to open its database after the restart. |
+| **Store Clips In** | Where the database and the image blobs live. Three choices: the PasteJump folder (the default, and what keeps a portable copy self-contained), your user profile — used by itself when the program folder cannot be written to, as under `C:\Program Files` — or **A folder I choose…**, for a second drive or somewhere with room for years of images. That last one reveals a box and a Browse button; the folder is created and tested for writing before the change is accepted, so a path that cannot be used is refused rather than leaving PasteJump unable to open its database after the restart. |
 | **Store Settings In** | Where `PasteJump.json` lives. Rarely worth moving: keeping it beside the program is what lets a portable copy carry its own configuration. |
 
 > **Note**
 >
-> **The two locations are independent, and moving either needs a restart.** PasteJump restarts, copies that half across, and leaves the old copy in place for you to delete. They cannot live in the settings file, because one of them decides where that file is — they are in `data-location.json` beside the executable, along with the folder you chose if you chose one.
+> **The two locations are independent, and moving either needs a restart.** PasteJump restarts, copies that half across, and leaves the old copy in place for you to delete. Your own themes go with the settings. If there are clips in the new place already, PasteJump uses those and says so before you agree. They cannot live in the settings file, because one of them decides where that file is — they are in `data-location.json` beside the executable, along with the folder you chose if you chose one.
 
 ![The System tab with both halves set to a folder of your own](../help/images/settings-custom-folder.png)
 
@@ -226,7 +233,7 @@ A setting whose **Where** says **Advanced** has no control on any tab and is edi
 | Name | What it does |
 | --- | --- |
 | **overlayDeletedFlashMs** | How many milliseconds the overlay shows **DELETED** after the `Delete` key. `0` never shows it. |
-| **typeOutCharDelayMs** | Milliseconds of pause between batches of twenty characters when a clip is typed out with `Y`. `0`, the default, types them back to back, which is what nearly everything accepts; raise it only for a window that drops input arriving faster than a person could type. |
+| **typeOutCharDelayMs** | Milliseconds of pause between batches of twenty characters when a clip is typed out. `0`, the default, types them back to back, which is what nearly everything accepts; raise it only for a window that drops input arriving faster than a person could type. |
 
 **Settings that hold several values are broken out.** Three of them do: the paste-mode key bindings, the per-application paste delays, and the excluded programs. Each appears as its parent row followed by one indented row per part — so every key binding is listed with the letter in force and the letter it ships with, an action you have switched off reads `(off)`, and each excluded program gets a line of its own. Those indented rows are detail rather than settings: they carry no Reset button, because putting one binding back would mean rewriting part of a stored string, and the tab that owns it already does that properly. The count at the bottom keeps them separate for the same reason.
 

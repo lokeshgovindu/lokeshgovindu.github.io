@@ -11,7 +11,7 @@
 | **What it is** | The clipboards the gesture pastes from. | A log of everything you have copied. |
 | **Reached by** | `Ctrl`+`V`, held. | The history window, from the tray icon or the optional global shortcut. |
 | **Holds** | **Every clipboard format** of each copy. | One preview, plus at most one image or one block of archived text. |
-| **Bounded by** | A clip count: **Maximum clips kept**. | A period: **Days of history to keep**. |
+| **Bounded by** | A clip count: **Clips Kept in the Stack**. | A period: **Days of History to Keep**. |
 | **Searchable** | By content and tags, during the gesture. | Full-text, in the history window. |
 | **Pinning** | Yes. | No. |
 | **Cleared by** | `X` three times, then release, during the gesture. Or **Clear Clips** in the history window's Clips view. | **Clear History** in the history window. |

@@ -11,6 +11,7 @@ are built from - so edit the HTML there, not the Markdown here.
 - [The gesture](gesture.md)
 - [The overlay's views](views.md)
 - [Using the mouse](mouse.md)
+- [Channels and secrets](channels.md)
 - [Clips and history](stores.md)
 - [The history window](history-window.md)
 - [Themes](themes.md)

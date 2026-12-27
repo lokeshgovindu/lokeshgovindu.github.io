@@ -20,6 +20,7 @@
       <li><a href="gesture.html">The gesture</a></li>
       <li><a href="views.html">The overlay&#x27;s views</a></li>
       <li><a href="mouse.html">Using the mouse</a></li>
+      <li><a href="channels.html">Channels and secrets</a></li>
       <li><a href="stores.html">Clips and history</a></li>
       <li><a href="history-window.html" aria-current="page">The history window</a></li>
       <li><a href="themes.html">Themes</a></li>
@@ -46,7 +47,7 @@
 the top-left chooses which.</p>
 
 <div class="shot">
-<img src="images/history-window.png?v=6797ca86" alt="The history window, History view">
+<img src="images/history-window.png?v=c3d43e54" alt="The history window, History view">
 <p>The History view. The row selected here is a copy of an image file, so the preview pane shows the
 picture below the path, and the line above names its resolution.</p>
 </div>
@@ -61,7 +62,7 @@ to be explained. See <a href="stores.html">Clips and history</a> for what each o
 button always names what it will actually empty.</p>
 
 <div class="shot">
-<img src="images/clips-view.png?v=679aa08a" alt="The same window switched to the Clips view">
+<img src="images/clips-view.png?v=bdd14b48" alt="The same window switched to the Clips view">
 <p>The Clips view: the same columns over the other store, with Pin added. The status line counts what the
 gesture can reach rather than what has been logged.</p>
 </div>
@@ -97,12 +98,12 @@ changes to <b>Copy Joined</b>. Pressing it produces a <b>single</b> clip contain
 once rather than several times. <code>Enter</code> does the same.</p>
 
 <div class="shot">
-<img src="images/history-joining.png?v=130f0133" alt="Three rows selected, with the button reading Copy Joined">
+<img src="images/history-joining.png?v=7f49f24f" alt="Three rows selected, with the button reading Copy Joined">
 <p>Three rows selected. The button says what it will do; nothing else on screen hints that joining exists.</p>
 </div>
 
 <div class="shot">
-<img src="images/history-joined.png?v=f4d80628" alt="The status line after joining, reporting what was left out">
+<img src="images/history-joined.png?v=630ddefc" alt="The status line after joining, reporting what was left out">
 <p>Afterwards the status line accounts for every row you selected, including any it could not use.</p>
 </div>
 
@@ -151,12 +152,39 @@ page whose name you remember &mdash; and the status line names the filter while 
 is never left looking like a history that has lost entries.</p>
 
 <div class="shot">
-<img src="images/history-filtered.png?v=42e460c8" alt="The history list narrowed to images, with the status line naming the filter">
+<img src="images/history-filtered.png?v=e7343e76" alt="The history list narrowed to images, with the status line naming the filter">
 <p>The list narrowed to <b>Images</b>. The status line names the filter while one is on.</p>
 </div>
 
 <div class="note"><b>Note</b> The filter is not remembered between openings. A window that opened with most
 of its rows hidden would read as data lost rather than as a filter still being on.</div>
+
+<h2>Showing one program</h2>
+
+<p>PasteJump keeps which program each copy was made in, and the control beside the kind filter shows only what came from
+one: <b>All programs</b>, or any that has something to show. Right-click a row for <b>Show Only From</b> its program. The
+line above the preview and the row's tooltip say where it came from.</p>
+
+<p>In the search box, <code>from:excel</code> does the same and goes with other words: <code>from:excel budget</code>. Any
+part of the name will do, either the one you know or the name of its file, so <code>from:edge</code> and
+<code>from:msedge</code> both find what you copied in Edge.</p>
+
+<div class="note"><b>Note</b> The history has kept the program only since version 2026.5. For older entries it is filled in
+where the clip is still there to say; for the rest, and for anything imported from Clipjump, it is not known, and they show
+under <b>All programs</b> only.</div>
+
+<h2>Showing one channel</h2>
+
+<p>Once you have added a <a href="channels.html">channel</a>, the Clips view gains a list of them in the toolbar.
+It opens on the channel new copies go to, which is what <code>Ctrl</code>+<code>V</code> opens on too, and <b>All
+channels</b> shows the lot. <b>Clear Clips</b> clears what is on show and no more, and asks first, naming it. Looking at
+a channel here does not change where copies go. Copying a clip of another channel leaves it there and adds it to the one
+<code>Ctrl</code>+<code>V</code> opens on, so that is what you paste next.</p>
+
+<div class="shot">
+<img src="images/history-channels.png?v=ad52d6c4" alt="The history window in the Clips view, with a list of channels in the toolbar">
+<p>The Clips view with the list of channels in the toolbar. What does not fit goes on a second line.</p>
+</div>
 
 <h2>The row menu</h2>
 
@@ -168,9 +196,12 @@ of its rows hidden would read as data lost rather than as a filter still being o
 when several rows are selected.</td></tr>
 <tr><td class="name">Pin</td><td>Pins or unpins, in the Clips view. History entries cannot be pinned, so
 the item is not there at all in that view.</td></tr>
+<tr><td class="name">Move to Channel</td><td>Files the selected clips under another channel, keeping their order. In
+the Clips view, once there is more than one.</td></tr>
 <tr><td class="name">Delete</td><td>Removes the selected rows, saying how many when there are several.</td></tr>
 <tr><td class="name">Show Only&hellip;</td><td>Sets the Kind filter to the kind of the selected row.</td></tr>
-<tr><td class="name">Show All Kinds</td><td>Clears the filter. Only there while one is on.</td></tr>
+<tr><td class="name">Show Only From&hellip;</td><td>Sets the program filter to the program the selected row came from.</td></tr>
+<tr><td class="name">Show All&hellip;</td><td>Clears the filters. Only there while one is on.</td></tr>
 </table>
 
 <p>Right-clicking a row that is not part of the selection selects it first, so the menu always acts on
@@ -184,7 +215,8 @@ right-clicking.</p>
 <p>The box on the right filters the list as you type, with a &#x2715; at its end to clear it. <code>Ctrl</code>+<code>K</code>,
 <code>Ctrl</code>+<code>E</code> or <code>Ctrl</code>+<code>F</code> jumps to it; <code>Esc</code> clears
 it. History search is full-text and matches on word prefixes, so <code>conn</code> finds
-<code>connection</code>.</p>
+<code>connection</code>. Symbols, emoji, and Chinese, Japanese or Thai text are found anywhere in an
+entry.</p>
 
 <p>The status line at the bottom says how many rows are shown against how many exist, and says so
 explicitly when it is showing a subset rather than leaving two numbers to be compared. How many rows are
